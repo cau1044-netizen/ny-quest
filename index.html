@@ -1165,6 +1165,30 @@
     </div>
     <button class="dev-toggle" id="devToggleBtn" type="button" aria-label="Служебный вход"></button>
   </div>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCR3Gc6LW0FzzxQDuMH4QIv0A9yiXlnZU8",
+    authDomain: "new-year-eafc3.firebaseapp.com",
+    databaseURL: "https://new-year-eafc3-default-rtdb.firebaseio.com",
+    projectId: "new-year-eafc3",
+    storageBucket: "new-year-eafc3.firebasestorage.app",
+    messagingSenderId: "465003031702",
+    appId: "1:465003031702:web:2e538570841ba82ad2e6b7",
+    measurementId: "G-T05863KPR2"
+  };
+
+  let dbRef = null;
+  try {
+    if (window.firebase && firebaseConfig.databaseURL) {
+      if (!firebase.apps.length) {
+        firebase.initializeApp(firebaseConfig);
+      }
+      dbRef = firebase.database().ref("questState");
+    }
+  } catch (e) {}
+</script>
 
   <script>
     const TOTAL_PERSONAL_CODES = 10;
@@ -1183,25 +1207,82 @@
     let state = loadState();
 
     function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (!Array.isArray(parsed.foundCodes)) parsed.foundCodes = [];
-          if (typeof parsed.globalTotal !== "number") parsed.globalTotal = 0;
-          if (!parsed.votes) parsed.votes = { ded: 0, santa: 0, choice: null };
-          if (typeof parsed.edisonSolved !== "boolean") parsed.edisonSolved = false;
-          return parsed;
+  const fallback = {
+    foundCodes: [],
+    globalTotal: 0,
+    votes: { ded: 0, santa: 0, choice: null },
+    edisonSolved: false
+  };
+
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return fallback;
+
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed.foundCodes)) parsed.foundCodes = [];
+    if (typeof parsed.globalTotal !== "number") parsed.globalTotal = 0;
+    parsed.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, parsed.globalTotal));
+    if (!parsed.votes || typeof parsed.votes !== "object") {
+      parsed.votes = { ded: 0, santa: 0, choice: null };
+    } else {
+      if (typeof parsed.votes.ded !== "number") parsed.votes.ded = 0;
+      if (typeof parsed.votes.santa !== "number") parsed.votes.santa = 0;
+      if (!("choice" in parsed.votes)) parsed.votes.choice = null;
+    }
+    if (typeof parsed.edisonSolved !== "boolean") parsed.edisonSolved = false;
+    return parsed;
+  } catch (e) {
+    return fallback;
+  }
+}
+
+function saveState() {
+  state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, state.globalTotal));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+
+  if (dbRef) {
+    try {
+      dbRef.set({
+        globalTotal: state.globalTotal,
+        votes: {
+          ded: state.votes.ded || 0,
+          santa: state.votes.santa || 0
         }
-      } catch (e) {}
-      return { foundCodes: [], globalTotal: 0, votes: { ded: 0, santa: 0, choice: null }, edisonSolved: false };
+      });
+    } catch (e) {}
+  }
+}
+
+function initCloudSync() {
+  if (!dbRef) return;
+
+  dbRef.on("value", function (snapshot) {
+    const cloud = snapshot.val();
+    if (!cloud) return;
+
+    if (typeof cloud.globalTotal === "number") {
+      state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, cloud.globalTotal));
+    }
+    if (cloud.votes && typeof cloud.votes === "object") {
+      const myChoice = state.votes ? state.votes.choice : null;
+      state.votes = {
+        ded: typeof cloud.votes.ded === "number" ? cloud.votes.ded : 0,
+        santa: typeof cloud.votes.santa === "number" ? cloud.votes.santa : 0,
+        choice: myChoice
+      };
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {}
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+
+    if (typeof updateHUD === "function") {
+      updateHUD();
     }
+  });
+}
 
     function roundRectPath(g, x, y, w, h, r) {
       const radius = Math.min(r, w * 0.5, h * 0.5);
