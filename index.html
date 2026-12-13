@@ -1310,6 +1310,7 @@ function initCloudSync() {
         state.foundCodes.push(codeNum);
         state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
         saveState();
+        updateHUD()
         openModal("QR-код найден!", "Точка №" + codeNum + " засчитана", "Твой личный прогресс: " + state.foundCodes.length + " из " + TOTAL_PERSONAL_CODES + ".");
       } else {
         openModal("Уже отсканировано", "Точка №" + codeNum + " уже есть", "Этот QR-код уже засчитан в твой личный прогресс.");
