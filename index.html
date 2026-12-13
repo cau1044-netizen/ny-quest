@@ -1242,13 +1242,13 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {}
 
-  if (dbRef) {
+  if (typeof dbRef !== "undefined" && dbRef) {
     try {
       dbRef.set({
         globalTotal: state.globalTotal,
         votes: {
-          ded: state.votes.ded || 0,
-          santa: state.votes.santa || 0
+          ded: (state.votes && state.votes.ded) || 0,
+          santa: (state.votes && state.votes.santa) || 0
         }
       });
     } catch (e) {}
@@ -1256,7 +1256,7 @@ function saveState() {
 }
 
 function initCloudSync() {
-  if (!dbRef) return;
+  if (typeof dbRef === "undefined" || !dbRef) return;
 
   dbRef.on("value", function (snapshot) {
     const cloud = snapshot.val();
@@ -1265,6 +1265,7 @@ function initCloudSync() {
     if (typeof cloud.globalTotal === "number") {
       state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, cloud.globalTotal));
     }
+
     if (cloud.votes && typeof cloud.votes === "object") {
       const myChoice = state.votes ? state.votes.choice : null;
       state.votes = {
