@@ -621,11 +621,16 @@
       box-shadow: 0 0 18px rgba(255, 175, 45, 0.72);
     }
 
-    #edisonGoalNode,
-    #edisonGoalNode.powered {
+    #edisonGoalNode {
       border-color: rgba(246, 201, 89, 0.35);
       background: rgba(255, 255, 255, 0.05);
       box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+    }
+
+    #edisonGoalNode.powered {
+      border-color: #ffe066;
+      background: rgba(255, 208, 64, 0.26);
+      box-shadow: 0 0 18px rgba(255, 210, 70, 0.8);
     }
 
     .edison-locked-fact {
@@ -1204,6 +1209,7 @@
     ];
 
     const MAX_GLOBAL = GIFTS_DATA.length * STEP_PER_GIFT;
+    const STORAGE_KEY = "ny_quest_state_v1_5";
     let state = loadState();
 
     function loadState() {
@@ -1244,12 +1250,10 @@ function saveState() {
 
   if (typeof dbRef !== "undefined" && dbRef) {
     try {
-      dbRef.set({
+      dbRef.update({
         globalTotal: state.globalTotal,
-        votes: {
-          ded: (state.votes && state.votes.ded) || 0,
-          santa: (state.votes && state.votes.santa) || 0
-        }
+        "votes/ded": (state.votes && state.votes.ded) || 0,
+        "votes/santa": (state.votes && state.votes.santa) || 0
       });
     } catch (e) {}
   }
@@ -1334,9 +1338,15 @@ function initCloudSync() {
 
     const modalBackdrop = document.getElementById("modalBackdrop");
     function openModal(badge, title, text) {
+      const wrap = document.getElementById("edisonGameWrap");
+      if (wrap) wrap.classList.remove("active");
+      const textEl = document.getElementById("modalText");
+      if (textEl) {
+        textEl.classList.remove("edison-locked-fact");
+        textEl.textContent = text;
+      }
       document.getElementById("modalBadge").textContent = badge;
       document.getElementById("modalTitle").textContent = title;
-      document.getElementById("modalText").textContent = text;
       modalBackdrop.classList.add("open");
     }
 
@@ -1351,11 +1361,15 @@ function initCloudSync() {
       }
     }
 
-    document.getElementById("modalClose").addEventListener("click", function () {
+    function closeModal() {
       modalBackdrop.classList.remove("open");
-    });
+      const wrap = document.getElementById("edisonGameWrap");
+      if (wrap) wrap.classList.remove("active");
+    }
+
+    document.getElementById("modalClose").addEventListener("click", closeModal);
     modalBackdrop.addEventListener("click", function (e) {
-      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+      if (e.target === modalBackdrop) closeModal();
     });
 
     document.getElementById("candyBtn").addEventListener("click", function () {
@@ -5471,6 +5485,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     } catch (e) {}
 
     checkUrlCode()
+    if (typeof initCloudSync === "function") initCloudSync();
     updateHUD();
     resize();
     requestAnimationFrame(renderLoop);
