@@ -60,8 +60,8 @@
     .hud-card {
       pointer-events: auto;
       background: var(--panel-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--panel-border);
       border-radius: 14px;
       padding: 10px 14px;
@@ -275,8 +275,8 @@
       width: 100%;
       max-width: 760px;
       background: rgba(18, 13, 24, 0.9);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--panel-border);
       border-radius: 18px;
       box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.6);
@@ -842,8 +842,8 @@
     .back-room-btn {
       pointer-events: auto;
       background: var(--panel-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--panel-border);
       color: var(--gold);
       border-radius: 999px;
@@ -888,8 +888,8 @@
       width: 100%;
       max-width: 560px;
       background: rgba(18, 13, 26, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1.5px solid var(--panel-border);
       border-radius: 20px;
       padding: 14px 16px;
@@ -1552,7 +1552,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
 
     /* ===== CANVAS 3D ROOM & RESPONSIVE CAMERA ===== */
     const canvas = document.getElementById("roomCanvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true }) || canvas.getContext("2d");
     const giftsLayer = document.getElementById("giftsLayer");
 
     let W = 0;
@@ -1865,7 +1865,8 @@ document.getElementById("resetBtn").addEventListener("click", function () {
 
     const frameCanvases = [createAnimeLandscapeCard(), createAnimeSantaCard(), createAnimeReindeerCard()];
     const fireParticles = [];
-    const snowFlakes = Array.from({ length: 65 }, function () {
+    const MAX_FIRE_PARTICLES = 55;
+    const snowFlakes = Array.from({ length: 42 }, function () {
       return {
         u: Math.random(),
         v: Math.random(),
@@ -1874,12 +1875,58 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       };
     });
 
+    function makeGlowSprite(radius, innerColor, midColor) {
+      const c = document.createElement("canvas");
+      const sz = Math.ceil(radius * 2);
+      c.width = sz;
+      c.height = sz;
+      const g = c.getContext("2d");
+      const grad = g.createRadialGradient(radius, radius, 1, radius, radius, radius);
+      grad.addColorStop(0, innerColor);
+      if (midColor) grad.addColorStop(0.45, midColor);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      g.fillStyle = grad;
+      g.beginPath();
+      g.arc(radius, radius, radius, 0, Math.PI * 2);
+      g.fill();
+      return c;
+    }
+
+    const fireSprite = makeGlowSprite(24, "rgba(255, 252, 200, 1)", "rgba(255, 155, 30, 0.85)");
+    const bokehSprite = makeGlowSprite(24, "rgba(255, 240, 175, 1)", "rgba(255, 225, 135, 0.45)");
+    const garlandSprites = {};
+    ["#ff595e", "#ffca3a", "#4cc9f0", "#8ac926", "#ff924c", "#ff70a6", "#ffd166", "#ff9f1c"].forEach(function (col) {
+      garlandSprites[col] = makeGlowSprite(26, col, col + "66");
+    });
+
+    const ballSprites = {};
+    function getBallSprite(color) {
+      if (ballSprites[color]) return ballSprites[color];
+      const r = 16;
+      const c = document.createElement("canvas");
+      c.width = r * 2;
+      c.height = r * 2;
+      const g = c.getContext("2d");
+      const ballGrad = g.createRadialGradient(r - r * 0.3, r - r * 0.3, 1.5, r, r, r);
+      ballGrad.addColorStop(0, "#ffffff");
+      ballGrad.addColorStop(0.28, color);
+      ballGrad.addColorStop(1, "#1c0d0d");
+      g.fillStyle = ballGrad;
+      g.beginPath();
+      g.arc(r, r, r, 0, Math.PI * 2);
+      g.fill();
+      ballSprites[color] = c;
+      return c;
+    }
+
     function spawnFire() {
-      for (let i = 0; i < 4; i++) {
+      if (fireParticles.length >= MAX_FIRE_PARTICLES) return;
+      const count = Math.min(2, MAX_FIRE_PARTICLES - fireParticles.length);
+      for (let i = 0; i < count; i++) {
         fireParticles.push({
           offsetX: (Math.random() - 0.5) * 0.52,
           progress: 0,
-          speed: 0.016 + Math.random() * 0.015,
+          speed: 0.018 + Math.random() * 0.015,
           size: 9 + Math.random() * 12,
           sway: Math.random() * Math.PI * 2,
           isSpark: Math.random() < 0.18
@@ -2927,14 +2974,10 @@ document.getElementById("resetBtn").addEventListener("click", function () {
           ctx.fillRect(px, py, 2.2, 2.2);
         } else {
           const r = p.size * (1 - p.progress * 0.62);
-          const fg = ctx.createRadialGradient(px, py, 1, px, py, r);
-          fg.addColorStop(0, "rgba(255, 252, 200, " + alpha + ")");
-          fg.addColorStop(0.45, "rgba(255, 155, 30, " + (alpha * 0.9) + ")");
-          fg.addColorStop(1, "rgba(220, 45, 10, 0)");
-          ctx.fillStyle = fg;
-          ctx.beginPath();
-          ctx.arc(px, py, r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.drawImage(fireSprite, px - r, py - r, r * 2, r * 2);
+          ctx.restore();
         }
       }
 
@@ -3460,15 +3503,11 @@ document.getElementById("resetBtn").addEventListener("click", function () {
           ctx.save();
           ctx.globalAlpha = blink;
 
-          // Мягкое ореоловое свечение вокруг огонька
-          const bGlow = ctx.createRadialGradient(bx, by, 1, bx, by, glowR);
-          bGlow.addColorStop(0, col);
-          bGlow.addColorStop(0.45, col + "66");
-          bGlow.addColorStop(1, "rgba(0,0,0,0)");
-          ctx.fillStyle = bGlow;
-          ctx.beginPath();
-          ctx.arc(bx, by, glowR, 0, Math.PI * 2);
-          ctx.fill();
+          // Мягкое ореоловое свечение вокруг огонька (из кэш-спрайта)
+          const gSprite = garlandSprites[col];
+          if (gSprite) {
+            ctx.drawImage(gSprite, bx - glowR, by - glowR, glowR * 2, glowR * 2);
+          }
 
           // Сам огонёк гирлянды
           ctx.fillStyle = col;
@@ -3490,13 +3529,10 @@ document.getElementById("resetBtn").addEventListener("click", function () {
           [-0.58, 0, 0.58].forEach(function (xNorm, idx) {
             const sp = crownPt(xNorm, 0.14 + gt * 0.68);
             const pulse = 0.22 + 0.16 * Math.sin(time * 0.004 + gRow + idx * 2.1);
-            const bokeh = ctx.createRadialGradient(sp.x, sp.y, 1, sp.x, sp.y, 24);
-            bokeh.addColorStop(0, "rgba(255, 240, 175, " + pulse + ")");
-            bokeh.addColorStop(1, "rgba(255, 220, 120, 0)");
-            ctx.fillStyle = bokeh;
-            ctx.beginPath();
-            ctx.arc(sp.x, sp.y, 24, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.save();
+            ctx.globalAlpha = pulse;
+            ctx.drawImage(bokehSprite, sp.x - 24, sp.y - 24, 48, 48);
+            ctx.restore();
           });
         }
       }
@@ -3539,14 +3575,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         const pt = crownPt(item[0], item[1]);
         const r = item[3] * (isRich ? 1.04 : 1);
 
-        const ballGrad = ctx.createRadialGradient(pt.x - r * 0.3, pt.y - r * 0.3, 1, pt.x, pt.y, r);
-        ballGrad.addColorStop(0, "#ffffff");
-        ballGrad.addColorStop(0.28, item[2]);
-        ballGrad.addColorStop(1, "#1c0d0d");
-        ctx.fillStyle = ballGrad;
-        ctx.beginPath();
-        ctx.arc(pt.x, pt.y, r, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.drawImage(getBallSprite(item[2]), pt.x - r, pt.y - r, r * 2, r * 2);
 
         // Металлический колпачок шарика
         ctx.fillStyle = "#e6be5a";
@@ -3745,11 +3774,6 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         const w = pos.w;
         const h = pos.h;
 
-        ctx.save();
-        if (!isUnlocked) {
-          ctx.filter = "grayscale(75%) brightness(65%)";
-        }
-
         ctx.fillStyle = "rgba(0, 0, 0, 0.45)";
         ctx.beginPath();
         ctx.ellipse(x, y + h * 0.45, w * 0.58, 7, 0, 0, Math.PI * 2);
@@ -3771,13 +3795,14 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         ctx.fillRect(x - 3.5, y - h / 2, 7, h);
         ctx.fillRect(x - w / 2, y - 3.5, w, 7);
 
-        if (isUnlocked) {
+        if (!isUnlocked) {
+          ctx.fillStyle = "rgba(18, 16, 26, 0.56)";
+          ctx.fillRect(x - w / 2, y - h / 2, w, h);
+        } else {
           ctx.strokeStyle = "#ffe58f";
           ctx.lineWidth = 2;
           ctx.strokeRect(x - w / 2 - 1, y - h / 2 - 1, w + 2, h + 2);
         }
-
-        ctx.restore();
       });
     }
 
@@ -3994,14 +4019,11 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         const col = gColors[(i + phaseOffset) % gColors.length];
         const blink = 0.62 + 0.38 * Math.sin(time * 0.0055 + i * 1.15 + phaseOffset);
 
-        const glow = ctx.createRadialGradient(bx, by, 1, bx, by, 15);
-        glow.addColorStop(0, col);
-        glow.addColorStop(1, "rgba(0,0,0,0)");
         ctx.globalAlpha = blink * 0.85;
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(bx, by, 15, 0, Math.PI * 2);
-        ctx.fill();
+        const sSprite = garlandSprites[col];
+        if (sSprite) {
+          ctx.drawImage(sSprite, bx - 15, by - 15, 30, 30);
+        }
 
         ctx.globalAlpha = 0.45 + blink * 0.55;
         ctx.fillStyle = col;
@@ -5293,22 +5315,51 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       });
     }
 
-    function resize() {
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 1280);
-      H = Math.max(320, window.innerHeight || document.documentElement.clientHeight || 720);
+    let dprCap = 1.5;
+    let slowFrames = 0;
+    let lastFrameTs = 0;
+
+    function applyCanvasResolution() {
+      const rawDpr = window.devicePixelRatio || 1;
+      const isMobile = W < 768 || ("ontouchstart" in window);
+      const effectiveCap = isMobile ? Math.min(dprCap, 1.35) : dprCap;
+      dpr = Math.min(rawDpr, effectiveCap);
       canvas.width = Math.round(W * dpr);
       canvas.height = Math.round(H * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function resize() {
+      W = Math.max(320, window.innerWidth || document.documentElement.clientWidth || 1280);
+      H = Math.max(320, window.innerHeight || document.documentElement.clientHeight || 720);
+      applyCanvasResolution();
       rebuildGiftHotspots();
     }
 
     window.addEventListener("resize", resize);
 
     function renderLoop(time) {
+      requestAnimationFrame(renderLoop);
+      if (document.hidden) return;
+      if (modalBackdrop && modalBackdrop.classList.contains("open")) return;
+
+      if (lastFrameTs > 0 && time) {
+        const dt = time - lastFrameTs;
+        if (dt > 45 && dprCap > 1.0) {
+          slowFrames++;
+          if (slowFrames >= 12) {
+            dprCap = 1.0;
+            slowFrames = 0;
+            applyCanvasResolution();
+          }
+        } else {
+          slowFrames = Math.max(0, slowFrames - 1);
+        }
+      }
+      lastFrameTs = time || performance.now();
+
       try {
         if (!W || !H) resize();
-        ctx.clearRect(0, 0, W, H);
         if (currentRoom === "voting") {
           drawVotingRoom(time || 0);
         } else {
@@ -5316,7 +5367,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
           drawWallsAndCeiling(time || 0);
           drawBackDoor(time || 0);
           drawPendulumClock(Date.now());
-          drawFirewoodAndPoker(); // <-- ДОБАВИТЬ СЮДА
+          drawFirewoodAndPoker();
           draw3DFloorAndCarpet(time || 0);
           drawLeftWindow();
           drawRightFireplaceAndFrames();
@@ -5329,7 +5380,6 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         ctx.font = "14px sans-serif";
         ctx.fillText("Ошибка отрисовки: " + (err && err.message ? err.message : err), 20, 120);
       }
-      requestAnimationFrame(renderLoop);
     }
 
     /* ===== BACKGROUND MUSIC ===== */
