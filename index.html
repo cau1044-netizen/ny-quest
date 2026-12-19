@@ -6714,8 +6714,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         sCtx.fillStyle = h.delivered ? "#45c4b0" : "#b05141";
         sCtx.fillRect(chimX - 2, chimY - 2, h.chimW + 4, 4);
         sCtx.fillStyle = "#f2f6fc";
-        sCtx.beginPath();
-        sCtx.roundRect(chimX - 3, chimY - 5, h.chimW + 6, 5, 2);
+        roundRectPath(sCtx, chimX - 3, chimY - 5, h.chimW + 6, 5, 2);
         sCtx.fill();
 
         // Корпус дома + окантовка
@@ -6729,8 +6728,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         const dw = 14, dh = 22;
         const dx = h.x + h.w * 0.5 - dw * 0.5;
         sCtx.fillStyle = "#3a2216";
-        sCtx.beginPath();
-        sCtx.roundRect(dx, groundY - dh, dw, dh, [5, 5, 0, 0]);
+        roundRectPath(sCtx, dx, groundY - dh, dw, dh, 4);
         sCtx.fill();
         sCtx.fillStyle = "#ffd166";
         sCtx.beginPath();
@@ -6790,8 +6788,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         sCtx.translate(g.x, g.y);
         sCtx.rotate(g.rot);
         sCtx.fillStyle = g.col;
-        sCtx.beginPath();
-        sCtx.roundRect(-g.w * 0.5, -g.h * 0.5, g.w, g.h, 2);
+        roundRectPath(sCtx, -g.w * 0.5, -g.h * 0.5, g.w, g.h, 2);
         sCtx.fill();
         sCtx.fillStyle = "#fff3b0";
         sCtx.fillRect(-2, -g.h * 0.5, 4, g.h);
@@ -6827,8 +6824,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
 
       // Сани
       sCtx.fillStyle = "#9c1d24";
-      sCtx.beginPath();
-      sCtx.roundRect(sx - 28, sy - 5, 52, 16, 6);
+      roundRectPath(sCtx, sx - 28, sy - 5, 52, 16, 6);
       sCtx.fill();
       sCtx.fillStyle = "#d62828";
       sCtx.fillRect(sx - 24, sy - 5, 44, 4);
