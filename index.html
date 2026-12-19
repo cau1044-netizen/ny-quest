@@ -1680,7 +1680,7 @@ function initCloudSync() {
         state.foundCodes.push(codeNum);
         state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
         saveState();
-        updateHUD()
+        updateHUD();
         openModal("QR-код найден!", "Точка №" + codeNum + " засчитана", "Твой личный прогресс: " + state.foundCodes.length + " из " + TOTAL_PERSONAL_CODES + ".");
       } else {
         openModal("Уже отсканировано", "Точка №" + codeNum + " уже есть", "Этот QR-код уже засчитан в твой личный прогресс.");
@@ -1876,7 +1876,14 @@ document.getElementById("subGlobalBtn").addEventListener("click", function () {
 
 document.getElementById("resetBtn").addEventListener("click", function () {
   if (!window.confirm("Точно сбросить весь прогресс и голоса?")) return;
-  state = { foundCodes: [], globalTotal: 0, votes: { ded: 0, santa: 0, choice: null }, edisonSolved: false };
+  state = {
+    foundCodes: [],
+    globalTotal: 0,
+    votes: { ded: 0, santa: 0, choice: null },
+    edisonSolved: false,
+    santaDropHigh: 0,
+    dinoHigh: 0
+  };
   saveState();
   updateHUD();
 });
@@ -6333,11 +6340,14 @@ document.getElementById("resetBtn").addEventListener("click", function () {
        MINI-GAMES ON THE TREE + FIREBASE GLOBAL HIGH SCORE SYNC
        ===================================================================== */
     function updateMiniGameHighLabels() {
-      const sh = document.getElementById("santaHighEl");
-      if (sh) sh.textContent = state.santaDropHigh || 0;
-      const dh = document.getElementById("dinoHighEl");
-      if (dh) dh.textContent = state.dinoHigh || 0;
-    }
+  const sh = document.getElementById("santaHighEl");
+  if (sh) sh.textContent = state.santaDropHigh || 0;
+  const db = document.getElementById("santaBestLabel");
+  if (db) {
+    const best = Math.max(santaBestScore || 0, state.dinoHigh || 0);
+    db.textContent = "Рекорд: " + best;
+  }
+}
 
     function saveSantaDropHigh(score) {
       if (score <= (state.santaDropHigh || 0)) return;
@@ -7814,29 +7824,29 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     }
 
     function openSantaRunnerModal() {
-      const dgModal = document.getElementById("dinoGameModal");
-      if (dgModal) dgModal.classList.add("open");
+  const dgModal = document.getElementById("dinoGameModal");
+  if (dgModal) dgModal.classList.add("open");
 
-      const santaWrap = document.getElementById("santaRunnerWrap");
-      if (santaWrap) santaWrap.classList.add("active");
+  const santaWrap = document.getElementById("santaRunnerWrap");
+  if (santaWrap) santaWrap.classList.add("active");
 
-      resetSantaRunner();
-      santaLastTs = 0;
-      if (santaRafId) cancelAnimationFrame(santaRafId);
-      santaRafId = requestAnimationFrame(renderSantaRunnerFrame);
-    }
+  resetSantaRunner();
+  santaLastTs = performance.now();
+  if (santaRafId) cancelAnimationFrame(santaRafId);
+  santaRafId = requestAnimationFrame(renderSantaRunnerFrame);
+}
 
     function stopSantaRunner() {
-      const dgModal = document.getElementById("dinoGameModal");
-      if (dgModal) dgModal.classList.remove("open");
-      const santaWrap = document.getElementById("santaRunnerWrap");
-      if (santaWrap) santaWrap.classList.remove("active");
-      santaGame.running = false;
-      if (santaRafId) {
-        cancelAnimationFrame(santaRafId);
-        santaRafId = null;
-      }
-    }
+  const dgModal = document.getElementById("dinoGameModal");
+  if (dgModal) dgModal.classList.remove("open");
+  const santaWrap = document.getElementById("santaRunnerWrap");
+  if (santaWrap) santaWrap.classList.remove("active");
+  santaGame.running = false;
+  if (santaRafId) {
+    cancelAnimationFrame(santaRafId);
+    santaRafId = null;
+  }
+}
 
     const santaCanvasEl = document.getElementById("santaRunnerCanvas");
     if (santaCanvasEl) {
