@@ -6407,6 +6407,8 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       };
     });
     let santaDropCooldown = 0;
+    const SANTA_DROP_COOLDOWN_MS = 450; // 0.45 сек между бросками
+    let santaLastDropTs = 0;
 
     function resetSantaGame() {
       santaScore = 0;
@@ -6475,9 +6477,14 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       }
     }
 
-    function dropSantaGift() {
-      if (!santaRunning || santaGameOver || santaDropCooldown > 0) return;
-      santaDropCooldown = 14;
+   function dropSantaGift() {
+      if (!santaRunning || santaGameOver) return;
+
+      const now = performance.now();
+      if (now - santaLastDropTs < SANTA_DROP_COOLDOWN_MS) return;
+      if (santaGifts.length >= 2) return; // не больше 2 подарков в воздухе
+
+      santaLastDropTs = now;
       const giftCols = ["#e63946", "#2a9d8f", "#f6c959", "#4cc9f0", "#9b5de5"];
       santaGifts.push({
         x: 92,
@@ -6756,6 +6763,14 @@ document.getElementById("resetBtn").addEventListener("click", function () {
           sCtx.moveTo(wx + 8, wy); sCtx.lineTo(wx + 8, wy + 16);
           sCtx.moveTo(wx, wy + 8); sCtx.lineTo(wx + 16, wy + 8);
           sCtx.stroke();
+          // Индикатор перезарядки подарка
+      const cdProgress = Math.min(1, (performance.now() - santaLastDropTs) / SANTA_DROP_COOLDOWN_MS);
+      if (cdProgress < 1 && santaRunning && !santaGameOver) {
+        sCtx.fillStyle = "rgba(0,0,0,0.45)";
+        sCtx.fillRect(sx - 20, sy + 20, 40, 4);
+        sCtx.fillStyle = "#f6c959";
+        sCtx.fillRect(sx - 20, sy + 20, 40 * cdProgress, 4);
+      }
         });
       });
 
@@ -7566,14 +7581,15 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       }
       g.setTransform(gameDpr, 0, 0, gameDpr, 0, 0);
 
-      const dt = santaLastTs ? Math.min(0.05, (ts - santaLastTs) / 1000) : 0.016;
+      const rawDt = santaLastTs ? (ts - santaLastTs) / 1000 : 0.016;
+      const dt = Math.max(0.001, Math.min(0.05, Number.isFinite(rawDt) ? rawDt : 0.016));
       santaLastTs = ts;
 
       if (!santaGame.gameOver) {
         // Прогрессивное ускорение по мере набора очков
         const baseSpeed = 235;
-        santaGame.speed = Math.min(540, baseSpeed + santaGame.score * 0.42 + Math.pow(santaGame.score, 1.15) * 0.08);
-        santaGame.speedLevel = santaGame.speed / baseSpeed;
+        const safeScore = Math.max(0, santaGame.score);
+        santaGame.speed = Math.min(540, baseSpeed + safeScore * 0.42 + Math.pow(safeScore, 1.15) * 0.08);        santaGame.speedLevel = santaGame.speed / baseSpeed;
         santaGame.score += dt * (13 + santaGame.speedLevel * 3);
         updateSantaScoreUI();
 
@@ -7800,24 +7816,12 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     function openSantaRunnerModal() {
       const dgModal = document.getElementById("dinoGameModal");
       if (dgModal) dgModal.classList.add("open");
-      const edisonWrap = document.getElementById("edisonGameWrap");
-      if (edisonWrap) edisonWrap.classList.remove("active");
-
-      const textEl = document.getElementById("modalText");
-      if (textEl) {
-        textEl.classList.remove("edison-locked-fact");
-        textEl.textContent = "Помоги синему Деду Морозу перепрыгнуть все препятствия, пока Санта кружит в небе на санях!";
-      }
-
-      document.getElementById("modalBadge").textContent = "❄️ Секрет на ёлке";
-      document.getElementById("modalTitle").textContent = "Забег Деда Мороза";
 
       const santaWrap = document.getElementById("santaRunnerWrap");
       if (santaWrap) santaWrap.classList.add("active");
 
-      modalBackdrop.classList.add("open");
       resetSantaRunner();
-      santaLastTs = performance.now();
+      santaLastTs = 0;
       if (santaRafId) cancelAnimationFrame(santaRafId);
       santaRafId = requestAnimationFrame(renderSantaRunnerFrame);
     }
@@ -7825,24 +7829,13 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     function stopSantaRunner() {
       const dgModal = document.getElementById("dinoGameModal");
       if (dgModal) dgModal.classList.remove("open");
+      const santaWrap = document.getElementById("santaRunnerWrap");
+      if (santaWrap) santaWrap.classList.remove("active");
       santaGame.running = false;
       if (santaRafId) {
         cancelAnimationFrame(santaRafId);
         santaRafId = null;
       }
-    }
-
-    const treeCandyHotspotEl = document.getElementById("treeCandyHotspot");
-    if (treeCandyHotspotEl) {
-      treeCandyHotspotEl.addEventListener("click", function () {
-        openSantaRunnerModal();
-      });
-      treeCandyHotspotEl.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openSantaRunnerModal();
-        }
-      });
     }
 
     const santaCanvasEl = document.getElementById("santaRunnerCanvas");
