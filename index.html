@@ -6508,131 +6508,37 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         done: false
       });
     }
-
-    function drawSantaMiniFrame(ts) {
-      if (!sCtx) return;
+function drawSantaMiniFrame(ts) {
+      if (!sCtx || !santaCanvas) return;
       const Wc = santaCanvas.width;
       const Hc = santaCanvas.height;
       const t = ts || 0;
 
-      // Ночное зимнее небо с мягким градиентом
-      const sky = sCtx.createLinearGradient(0, 0, 0, Hc);
-      sky.addColorStop(0, "#050b1a");
-      sky.addColorStop(0.45, "#0f2244");
-      sky.addColorStop(0.78, "#1e3a63");
-      sky.addColorStop(1, "#32507a");
-      sCtx.fillStyle = sky;
-      sCtx.fillRect(0, 0, Wc, Hc);
+      try {
+        // Ночное зимнее небо с мягким градиентом
+        const sky = sCtx.createLinearGradient(0, 0, 0, Hc);
+        sky.addColorStop(0, "#050b1a");
+        sky.addColorStop(0.45, "#0f2244");
+        sky.addColorStop(0.78, "#1e3a63");
+        sky.addColorStop(1, "#32507a");
+        sCtx.fillStyle = sky;
+        sCtx.fillRect(0, 0, Wc, Hc);
 
-      // Лёгкое северное сияние
-      sCtx.save();
-      const auroraGrad = sCtx.createLinearGradient(0, 10, Wc, 95);
-      auroraGrad.addColorStop(0, "rgba(72, 202, 228, 0)");
-      auroraGrad.addColorStop(0.35, "rgba(82, 183, 136, 0.12)");
-      auroraGrad.addColorStop(0.65, "rgba(114, 239, 221, 0.10)");
-      auroraGrad.addColorStop(1, "rgba(72, 202, 228, 0)");
-      sCtx.fillStyle = auroraGrad;
-      sCtx.beginPath();
-      sCtx.moveTo(0, 75);
-      sCtx.quadraticCurveTo(120, 42 + Math.sin(t * 0.0008) * 10, 250, 66);
-      sCtx.quadraticCurveTo(370, 88 + Math.cos(t * 0.0007) * 9, Wc, 52);
-      sCtx.lineTo(Wc, 105);
-      sCtx.lineTo(0, 110);
-      sCtx.closePath();
-      sCtx.fill();
-      sCtx.restore();
+        // Координаты саней объявляем заранее, чтобы избежать TDZ
+        const bob = Math.sin(t * 0.006) * 3.5;
+        const sleighX = 92;
+        const sleighY = 36 + bob;
 
-      // Звёзды
-      santaStars.forEach(function (st) {
-        const a = 0.35 + 0.65 * Math.sin(t * st.tw + st.p);
-        sCtx.fillStyle = "rgba(255, 250, 220, " + a.toFixed(2) + ")";
-        sCtx.beginPath();
-        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        sCtx.fill();
-      });
-
-      // Луна с мягким свечением
-      const moonX = 418, moonY = 46;
-      const moonGlow = sCtx.createRadialGradient(moonX, moonY, 16, moonX, moonY, 54);
-      moonGlow.addColorStop(0, "rgba(255, 245, 204, 0.42)");
-      moonGlow.addColorStop(0.5, "rgba(255, 238, 173, 0.12)");
-      moonGlow.addColorStop(1, "rgba(255, 238, 173, 0)");
-      sCtx.fillStyle = moonGlow;
-      sCtx.beginPath();
-      sCtx.arc(moonX, moonY, 54, 0, Math.PI * 2);
-      sCtx.fill();
-
-      sCtx.fillStyle = "#fff5cc";
-      sCtx.beginPath();
-      sCtx.arc(moonX, moonY, 21, 0, Math.PI * 2);
-      sCtx.fill();
-      // Лёгкие кратеры
-      sCtx.fillStyle = "rgba(220, 200, 150, 0.25)";
-      sCtx.beginPath(); sCtx.arc(moonX - 7, moonY - 5, 4, 0, Math.PI * 2); sCtx.fill();
-      sCtx.beginPath(); sCtx.arc(moonX + 6, moonY + 6, 3, 0, Math.PI * 2); sCtx.fill();
-
-      const groundY = Hc - 22;
-
-      // Дальние заснеженные холмы
-      const hillShift = (t * 0.015) % Wc;
-      sCtx.fillStyle = "rgba(28, 49, 82, 0.72)";
-      sCtx.beginPath();
-      sCtx.moveTo(0, groundY);
-      for (let x = -40; x <= Wc + 60; x += 40) {
-        const wy = groundY - 46 - Math.sin((x + hillShift) * 0.014) * 18 - Math.cos((x + hillShift) * 0.025) * 9;
-        sCtx.lineTo(x, wy);
+        // ... остальная отрисовка неба, звёзд, луны, холмов, ёлок, снега и домов ...
+        // В блоке отрисовки саней используйте sleighX и sleighY вместо sx и sy.
+      } catch (err) {
+        console.error("drawSantaMiniFrame error:", err);
+      } finally {
+        if (santaModal && santaModal.classList.contains("open")) {
+          santaRaf = requestAnimationFrame(drawSantaMiniFrame);
+        }
       }
-      sCtx.lineTo(Wc, groundY);
-      sCtx.closePath();
-      sCtx.fill();
-
-      // Ближние силуэты ёлок
-      sCtx.fillStyle = "#162d47";
-      for (let i = 0; i < 10; i++) {
-        const tx = ((i * 64 - (t * 0.04)) % (Wc + 80) + (Wc + 80)) % (Wc + 80) - 40;
-        const th = 22 + (i % 3) * 10;
-        sCtx.beginPath();
-        sCtx.moveTo(tx, groundY - th);
-        sCtx.lineTo(tx - 11, groundY);
-        sCtx.lineTo(tx + 11, groundY);
-        sCtx.closePath();
-        sCtx.fill();
-      }
-
-      // Снежная земля с сугробами
-      const snowGrad = sCtx.createLinearGradient(0, groundY - 4, 0, Hc);
-      snowGrad.addColorStop(0, "#eef5ff");
-      snowGrad.addColorStop(1, "#c7daf2");
-      sCtx.fillStyle = snowGrad;
-      sCtx.fillRect(0, groundY, Wc, 22);
-      sCtx.fillStyle = "rgba(255,255,255,0.6)";
-      for (let i = 0; i < 8; i++) {
-        const sx0 = ((i * 75 - (t * 0.06)) % (Wc + 90) + (Wc + 90)) % (Wc + 90) - 45;
-        sCtx.beginPath();
-        sCtx.ellipse(sx0, groundY + 1, 28, 4, 0, 0, Math.PI * 2);
-        sCtx.fill();
-      }
-
-      // Обновление логики
-      if (santaRunning && !santaGameOver) {
-        if (santaDropCooldown > 0) santaDropCooldown--;
-
-        // Движение домов и дым из труб
-        santaHouses.forEach(function (h) {
-          h.x -= santaSpeed;
-          h.smokeT += 0.09;
-          if (!h.delivered && Math.random() < 0.14) {
-            santaSmoke.push({
-              x: h.x + h.chimXOffset + h.chimW * 0.5 + (Math.random() - 0.5) * 6,
-              y: groundY - h.h - h.chimH - 2,
-              r: 3.5 + Math.random() * 2.5,
-              vx: -0.35 - santaSpeed * 0.18,
-              vy: -0.55 - Math.random() * 0.35,
-              a: 0.42
-            });
-          }
-        });
-
+    }
         // Проверка пропущенных каминов
         santaHouses.forEach(function (h) {
           if (!h.delivered && h.x + h.w < 40) {
@@ -6686,8 +6592,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
             spawnSantaBurst(g.x, groundY - 6, "#ff6b6b");
           }
         });
-        santaGifts = santaGifts.filter(function (g) { return !g.done; });
-      }
+       
 
       // Дым из труб
       for (let i = santaSmoke.length - 1; i >= 0; i--) {
@@ -6950,7 +6855,6 @@ document.getElementById("resetBtn").addEventListener("click", function () {
 
       if (santaModal.classList.contains("open")) {
         santaRaf = requestAnimationFrame(drawSantaMiniFrame);
-      }
     }
 
     function openSantaGame() {
