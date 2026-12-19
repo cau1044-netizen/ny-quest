@@ -725,289 +725,6 @@
         font-size: 16px;
       }
     }
-    
-    /* ===== TREE CANDY ORNAMENT HOTSPOT ===== */
-    .tree-candy-hotspot {
-      position: fixed;
-      transform: translate(-50%, -50%);
-      pointer-events: auto;
-      cursor: pointer;
-      z-index: 18;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease;
-    }
-
-    .tree-candy-hotspot:hover {
-      transform: translate(-50%, -54%) scale(1.14);
-    }
-
-    .tree-candy-hotspot:active {
-      transform: translate(-50%, -50%) scale(0.95);
-    }
-
-    .tree-candy-badge {
-      position: absolute;
-      bottom: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 11, 20, 0.9);
-      border: 1px solid rgba(255, 112, 166, 0.85);
-      color: #ffd6e7;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-    }
-
-    body.in-voting-room .tree-candy-hotspot {
-      display: none !important;
-    }
-
-    /* ===== MINIGAME: SANTA CANDY RUNNER ===== */
-    .santa-runner-wrap {
-      display: none;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .santa-runner-wrap.active {
-      display: block;
-    }
-
-    .santa-runner-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .santa-runner-scores {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .santa-runner-scores span {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(246, 201, 89, 0.3);
-      padding: 3px 9px;
-      border-radius: 8px;
-    }
-
-    #santaRunnerCanvas {
-      width: 100%;
-      max-width: 380px;
-      height: 185px;
-      display: block;
-      margin: 0 auto;
-      border-radius: 12px;
-      border: 1.5px solid rgba(246, 201, 89, 0.45);
-      background: #0d162c;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .santa-runner-controls {
-      margin-top: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .santa-runner-hint {
-      font-size: 11.5px;
-      color: #d8d0c3;
-      text-align: left;
-      line-height: 1.3;
-    }
-
-    .santa-jump-btn {
-      background: linear-gradient(135deg, #ff595e, #d92b2b);
-      color: #fff;
-      border: 1px solid rgba(255, 230, 160, 0.55);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(217, 43, 43, 0.4);
-      transition: transform 0.1s ease;
-    }
-
-    .santa-jump-btn:active {
-      transform: scale(0.95);
-    }
-
-    
-    /* ===== TREE PVO ORNAMENT HOTSPOT ===== */
-    .tree-pvo-hotspot {
-      position: fixed;
-      transform: translate(-50%, -50%);
-      pointer-events: auto;
-      cursor: pointer;
-      z-index: 18;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease;
-    }
-
-    .tree-pvo-hotspot:hover {
-      transform: translate(-50%, -54%) scale(1.14);
-    }
-
-    .tree-pvo-hotspot:active {
-      transform: translate(-50%, -50%) scale(0.95);
-    }
-
-    .tree-pvo-badge {
-      position: absolute;
-      bottom: -11px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(15, 11, 20, 0.9);
-      border: 1px solid rgba(110, 231, 183, 0.85);
-      color: #d1fae5;
-      font-size: 9.5px;
-      font-weight: 700;
-      padding: 1px 6px;
-      border-radius: 999px;
-      white-space: nowrap;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
-      pointer-events: none;
-    }
-
-    body.in-voting-room .tree-pvo-hotspot {
-      display: none !important;
-    }
-
-    /* ===== MINIGAME: DED MOROZ PVO ===== */
-    .pvo-game-wrap {
-      display: none;
-      margin-top: 8px;
-      text-align: center;
-    }
-
-    .pvo-game-wrap.active {
-      display: block;
-    }
-
-    .pvo-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      margin-bottom: 8px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--gold);
-      flex-wrap: wrap;
-    }
-
-    .pvo-stats {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .pvo-stats span {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(246, 201, 89, 0.3);
-      padding: 2px 7px;
-      border-radius: 7px;
-    }
-
-    #pvoCanvas {
-      width: 100%;
-      max-width: 380px;
-      height: 220px;
-      display: block;
-      margin: 0 auto;
-      border-radius: 12px;
-      border: 1.5px solid rgba(110, 231, 183, 0.55);
-      background: #0a1428;
-      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65);
-      cursor: crosshair;
-      touch-action: none;
-    }
-
-    .pvo-controls {
-      margin-top: 9px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .pvo-hint {
-      font-size: 11.5px;
-      color: #d8d0c3;
-      text-align: left;
-      line-height: 1.3;
-    }
-
-    .pvo-fire-btn {
-      background: linear-gradient(135deg, #2fb368, #1b7a43);
-      color: #fff;
-      border: 1px solid rgba(255, 230, 160, 0.55);
-      border-radius: 10px;
-      padding: 8px 14px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 4px 12px rgba(47, 179, 104, 0.35);
-      transition: transform 0.1s ease;
-    }
-
-    .pvo-fire-btn:active {
-      transform: scale(0.95);
-    }
-
-    .pvo-reload-wrap {
-      width: 100%;
-      max-width: 380px;
-      height: 7px;
-      margin: 7px auto 0;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(246, 201, 89, 0.35);
-      overflow: hidden;
-    }
-
-    .pvo-reload-fill {
-      height: 100%;
-      width: 100%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #2fb368, #f6c959);
-      transition: width 0.05s linear;
-    }
-
-    .pvo-fire-btn.reloading {
-      opacity: 0.65;
-      filter: saturate(0.6);
-    }
-
     /* ===== DEV DOCK (скрытая точка в правом нижнем углу) ===== */
     .dev-wrap {
       position: fixed;
@@ -1330,6 +1047,309 @@
     .room-fade.active {
       opacity: 1;
     }
+
+    /* ===== TREE MINI-GAME HOTSPOTS ===== */
+    .tree-games-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 17;
+    }
+
+    body.in-voting-room .tree-games-layer {
+      display: none !important;
+    }
+
+    .tree-game-btn {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      background: linear-gradient(135deg, rgba(28, 18, 42, 0.92), rgba(16, 48, 36, 0.92));
+      border: 1.5px solid rgba(246, 201, 89, 0.85);
+      color: #fff6df;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6), 0 0 12px rgba(246, 201, 89, 0.25);
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .tree-game-btn:hover {
+      transform: translate(-50%, -56%) scale(1.07);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65), 0 0 18px rgba(246, 201, 89, 0.55);
+      background: linear-gradient(135deg, rgba(246, 201, 89, 0.95), rgba(230, 157, 46, 0.95));
+      color: #24160c;
+    }
+
+    .tree-game-btn:active {
+      transform: translate(-50%, -50%) scale(0.96);
+    }
+
+    /* ===== MINI-GAME MODALS ===== */
+    .mg-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 5, 14, 0.82);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 70;
+      padding: 12px;
+    }
+
+    .mg-backdrop.open {
+      display: flex;
+    }
+
+    .mg-card {
+      background: #1b1426;
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      max-width: 560px;
+      width: 100%;
+      padding: 14px 16px 16px;
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.75);
+      text-align: center;
+      color: #f7f2e8;
+    }
+
+    .mg-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .mg-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--gold);
+      text-align: left;
+    }
+
+    .mg-close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f7f2e8;
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mg-stats {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(246, 201, 89, 0.22);
+      border-radius: 10px;
+      padding: 6px 12px;
+      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .mg-stats span b {
+      color: var(--gold);
+    }
+
+    .mg-canvas-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(246, 201, 89, 0.45);
+      background: #091326;
+      touch-action: manipulation;
+    }
+
+    .mg-canvas-wrap canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      cursor: pointer;
+    }
+
+    .mg-hint {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #d8d0c3;
+      line-height: 1.35;
+    }
+
+    .mg-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .mg-primary-btn {
+      background: linear-gradient(135deg, #f6c959, #e69d2e);
+      color: #24160c;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 22px;
+      font-weight: 800;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+    /* ===== MINIGAME: SANTA CANDY RUNNER ===== */
+    .santa-runner-wrap {
+      display: none;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .santa-runner-wrap.active {
+      display: block;
+    }
+
+    .santa-runner-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .santa-runner-scores {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .santa-runner-scores span {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(246, 201, 89, 0.3);
+      padding: 3px 9px;
+      border-radius: 8px;
+    }
+
+    #santaRunnerCanvas {
+      width: 100%;
+      max-width: 380px;
+      height: 185px;
+      display: block;
+      margin: 0 auto;
+      border-radius: 12px;
+      border: 1.5px solid rgba(246, 201, 89, 0.45);
+      background: #0d162c;
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .santa-runner-controls {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .santa-runner-hint {
+      font-size: 11.5px;
+      color: #d8d0c3;
+      text-align: left;
+      line-height: 1.3;
+    }
+
+    .santa-jump-btn {
+      background: linear-gradient(135deg, #ff595e, #d92b2b);
+      color: #fff;
+      border: 1px solid rgba(255, 230, 160, 0.55);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(217, 43, 43, 0.4);
+      transition: transform 0.1s ease;
+    }
+
+    .santa-jump-btn:active {
+      transform: scale(0.95);
+    }
+
+    
+    /* ===== TREE PVO ORNAMENT HOTSPOT ===== */
+    .tree-pvo-hotspot {
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 18;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+
+    .tree-pvo-hotspot:hover {
+      transform: translate(-50%, -54%) scale(1.14);
+    }
+
+    .tree-pvo-hotspot:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .tree-pvo-badge {
+      position: absolute;
+      bottom: -11px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(15, 11, 20, 0.9);
+      border: 1px solid rgba(110, 231, 183, 0.85);
+      color: #d1fae5;
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    body.in-voting-room .tree-pvo-hotspot {
+      display: none !important;
+    }
+    .santa-runner-wrap.active {
+      display: flex !important;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 0 !important;
+    }
+    #dinoGameModal .mg-card {
+      max-width: 440px;
+    }
+    #dinoGameModal .santa-runner-wrap canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
   </style>
 </head>
 <body>
@@ -1339,24 +1359,23 @@
       <div class="hud-card" data-hud-index="0">
         <div class="hud-title">
           <span>Личный прогресс</span>
-          <span id="personalCount">0 / 10</span>
+          <span id="personalCount">0 / 5</span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill personal" id="personalFill"></div>
         </div>
         <div class="hud-sub" id="personalHint">Ищи QR-коды по школе и сканируй их!</div>
-        <button class="candy-btn" id="candyBtn">Показать купон на конфету</button>
       </div>
 
       <div class="hud-card" data-hud-index="1">
         <div class="hud-title">
           <span>Общий прогресс школы</span>
-          <span id="globalCount">0 / 90</span>
+          <span id="globalCount">0 / 50</span>
         </div>
         <div class="progress-bar">
           <div class="progress-fill global" id="globalFill"></div>
         </div>
-        <div class="hud-sub" id="globalHint">Каждые 15 активаций открывают подарок с фактом под ёлкой.</div>
+        <div class="hud-sub" id="globalHint">Каждые 8 активаций открывают подарок с фактом под ёлкой.</div>
       </div>
     </header>
 
@@ -1372,14 +1391,9 @@
 
   <canvas id="roomCanvas"></canvas>
   <div class="gifts-layer" id="giftsLayer"></div>
+  <div class="tree-games-layer" id="treeGamesLayer"></div>
   <div class="door-hotspot" id="doorHotspot" role="button" tabindex="0" aria-label="Открыть дверь в другую комнату">
     <div class="door-tag">🚪 В гостиную</div>
-  </div>
-  <div class="tree-candy-hotspot" id="treeCandyHotspot" role="button" tabindex="0" aria-label="Игрушка-конфета на ёлке — мини-игра">
-    <div class="tree-candy-badge">🍬 Игра</div>
-  </div>
-  <div class="tree-pvo-hotspot" id="treePvoHotspot" role="button" tabindex="0" aria-label="Игрушка-ПВО на ёлке — мини-игра">
-    <div class="tree-pvo-badge">🎯 ПВО</div>
   </div>
 
   <div class="voting-top-bar">
@@ -1443,6 +1457,43 @@
         </div>
       </div>
 
+      <div class="modal-actions">
+        <button class="modal-close" id="modalClose">Отлично</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Мини-игра 1: Подарки в камин -->
+  <div class="mg-backdrop" id="santaGameModal" aria-hidden="true">
+    <div class="mg-card">
+      <div class="mg-header">
+        <div class="mg-title">🎁 Подарки в камин</div>
+        <button class="mg-close-btn" id="santaGameCloseBtn" type="button">Закрыть ✕</button>
+      </div>
+      <div class="mg-stats">
+        <span>Счёт: <b id="santaScoreEl">0</b></span>
+        <span>🏆 Общий рекорд: <b id="santaHighEl">0</b></span>
+        <span>❤️ <b id="santaLivesEl">3</b></span>
+        <span>⚡ <b id="santaSpeedEl">1.0x</b></span>
+      </div>
+      <div class="mg-canvas-wrap">
+        <canvas id="santaGameCanvas" width="480" height="300"></canvas>
+      </div>
+      <div class="mg-hint" id="santaHintEl">Нажимай на экран или Пробел / ↓, чтобы сбросить подарок прямо в камин!</div>
+      <div class="mg-actions">
+        <button class="mg-primary-btn" id="santaStartBtn" type="button">Играть</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Мини-игра 2: Забег Деда Мороза (из 1.9_4_4-pvo) -->
+  <div class="mg-backdrop" id="dinoGameModal" aria-hidden="true">
+    <div class="mg-card">
+      <div class="mg-header">
+        <div class="mg-title">🏃 Забег Деда Мороза</div>
+        <button class="mg-close-btn" id="dinoGameCloseBtn" type="button">Закрыть ✕</button>
+      </div>
       <div class="santa-runner-wrap" id="santaRunnerWrap">
         <div class="santa-runner-topbar">
           <span>❄️ Забег Деда Мороза</span>
@@ -1456,29 +1507,6 @@
           <div class="santa-runner-hint" id="santaRunnerHint">Нажми Пробел, ↑ или тапни по экрану, чтобы перепрыгивать леденцы!</div>
           <button class="santa-jump-btn" id="santaJumpBtn" type="button">Прыжок ⬆</button>
         </div>
-      </div>
-
-      <div class="pvo-game-wrap" id="pvoGameWrap">
-        <div class="pvo-topbar">
-          <span>🎯 Дед Мороз ПВО</span>
-          <div class="pvo-stats">
-            <span id="pvoScoreLabel">Сбито: 0</span>
-            <span id="pvoLivesLabel">❤️ 5</span>
-            <span id="pvoBestLabel">Рекорд: 0</span>
-          </div>
-        </div>
-        <canvas id="pvoCanvas" width="380" height="220"></canvas>
-        <div class="pvo-reload-wrap" aria-label="Перезарядка ПВО">
-          <div class="pvo-reload-fill" id="pvoReloadFill"></div>
-        </div>
-        <div class="pvo-controls">
-          <div class="pvo-hint" id="pvoHint">Наводи мышкой/пальцем и стреляй! Не дай оленям перелететь границу.</div>
-          <button class="pvo-fire-btn" id="pvoFireBtn" type="button">Огонь! 🔥</button>
-        </div>
-      </div>
-
-      <div class="modal-actions">
-        <button class="modal-close" id="modalClose">Отлично</button>
       </div>
     </div>
   </div>
@@ -1519,8 +1547,8 @@
 </script>
 
   <script>
-    const TOTAL_PERSONAL_CODES = 10;
-    const STEP_PER_GIFT = 15;
+    const TOTAL_PERSONAL_CODES = 5;
+    const STEP_PER_GIFT = 8;
 
     const GIFTS_DATA = [
       { id: 1, color: "#b82525", ribbon: "#f6c959", fact: "Традиция наряжать хвойные деревья зимой появилась задолго до появления стеклянных игрушек — сначала на ветки вешали яблоки, орехи и сладости. На ёлке появились яблоки, орехи и сладости!" },
@@ -1531,7 +1559,7 @@
       { id: 6, color: "#c43b2b", ribbon: "#fff1a8", fact: "Мандарины стали главным зимним символом не случайно: именно к декабрю поспевал основной урожай, и его успевали привезти к празднику. На ёлке зажглись мандарины!" }
     ];
 
-    const MAX_GLOBAL = GIFTS_DATA.length * STEP_PER_GIFT;
+    const MAX_GLOBAL = 50;
     const STORAGE_KEY = "ny_quest_state_v1_5";
     let state = loadState();
 
@@ -1540,7 +1568,9 @@
     foundCodes: [],
     globalTotal: 0,
     votes: { ded: 0, santa: 0, choice: null },
-    edisonSolved: false
+    edisonSolved: false,
+    santaDropHigh: 0,
+    dinoHigh: 0
   };
 
   try {
@@ -1559,6 +1589,8 @@
       if (!("choice" in parsed.votes)) parsed.votes.choice = null;
     }
     if (typeof parsed.edisonSolved !== "boolean") parsed.edisonSolved = false;
+    if (typeof parsed.santaDropHigh !== "number") parsed.santaDropHigh = 0;
+    if (typeof parsed.dinoHigh !== "number") parsed.dinoHigh = 0;
     return parsed;
   } catch (e) {
     return fallback;
@@ -1602,10 +1634,20 @@ function initCloudSync() {
       };
     }
 
+    if (typeof cloud.santaDropHigh === "number") {
+      state.santaDropHigh = Math.max(state.santaDropHigh || 0, cloud.santaDropHigh);
+    }
+    if (typeof cloud.dinoHigh === "number") {
+      state.dinoHigh = Math.max(state.dinoHigh || 0, cloud.dinoHigh);
+    }
+
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
 
+    if (typeof updateMiniGameHighLabels === "function") {
+      updateMiniGameHighLabels();
+    }
     if (typeof updateHUD === "function") {
       updateHUD();
     }
@@ -1663,12 +1705,6 @@ function initCloudSync() {
     function openModal(badge, title, text) {
       const wrap = document.getElementById("edisonGameWrap");
       if (wrap) wrap.classList.remove("active");
-      const santaWrap = document.getElementById("santaRunnerWrap");
-      if (santaWrap) santaWrap.classList.remove("active");
-      if (typeof stopSantaRunner === "function") stopSantaRunner();
-      const pvoWrap = document.getElementById("pvoGameWrap");
-      if (pvoWrap) pvoWrap.classList.remove("active");
-      if (typeof stopPvoGame === "function") stopPvoGame();
       const textEl = document.getElementById("modalText");
       if (textEl) {
         textEl.classList.remove("edison-locked-fact");
@@ -1694,12 +1730,6 @@ function initCloudSync() {
       modalBackdrop.classList.remove("open");
       const wrap = document.getElementById("edisonGameWrap");
       if (wrap) wrap.classList.remove("active");
-      const santaWrap = document.getElementById("santaRunnerWrap");
-      if (santaWrap) santaWrap.classList.remove("active");
-      if (typeof stopSantaRunner === "function") stopSantaRunner();
-      const pvoWrap = document.getElementById("pvoGameWrap");
-      if (pvoWrap) pvoWrap.classList.remove("active");
-      if (typeof stopPvoGame === "function") stopPvoGame();
     }
 
     document.getElementById("modalClose").addEventListener("click", closeModal);
@@ -1707,9 +1737,7 @@ function initCloudSync() {
       if (e.target === modalBackdrop) closeModal();
     });
 
-    document.getElementById("candyBtn").addEventListener("click", function () {
-      openModal("Квест пройден • 10 / 10", "Купон на конфету", "Покажи этот экран ведущим или учителю — ты нашёл все 10 новогодних QR-кодов по школе!");
-    });
+
 
     /* ===== TOP HUD CAROUSEL CONTROLS ===== */
     const hudCarousel = document.getElementById("hudCarousel");
@@ -1859,17 +1887,14 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       document.getElementById("personalCount").textContent = personalDone + " / " + TOTAL_PERSONAL_CODES;
       document.getElementById("personalFill").style.width = Math.min(100, (personalDone / TOTAL_PERSONAL_CODES) * 100) + "%";
 
-      const candyBtn = document.getElementById("candyBtn");
       const personalHint = document.getElementById("personalHint");
       if (personalDone >= TOTAL_PERSONAL_CODES) {
-        personalHint.textContent = "Все 10 QR-кодов найдены!";
-        candyBtn.classList.add("visible");
+        personalHint.textContent = "Все 5 QR-кодов найдены! Отличная работа!";
       } else {
         personalHint.textContent = "Осталось найти: " + (TOTAL_PERSONAL_CODES - personalDone) + " шт.";
-        candyBtn.classList.remove("visible");
       }
 
-      const maxGlobal = GIFTS_DATA.length * STEP_PER_GIFT;
+      const maxGlobal = MAX_GLOBAL;
       document.getElementById("globalCount").textContent = state.globalTotal + " / " + maxGlobal;
       document.getElementById("globalFill").style.width = Math.min(100, (state.globalTotal / maxGlobal) * 100) + "%";
 
@@ -4049,142 +4074,6 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         });
       }
 
-      // Интерактивная игрушка-конфета на ёлке (запускает мини-игру с Сантой)
-      const candyGamePt = crownPt(0.32, 0.36);
-      const candySwing = Math.sin((time || 0) * 0.0035) * 0.12;
-      const candyPulse = 1 + Math.sin((time || 0) * 0.005) * 0.06;
-      ctx.save();
-      ctx.translate(candyGamePt.x, candyGamePt.y);
-
-      // Золотая ниточка к ветке
-      ctx.strokeStyle = "#f6c959";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(0, -16);
-      ctx.lineTo(0, -7);
-      ctx.stroke();
-
-      ctx.rotate(-0.28 + candySwing);
-      ctx.scale(candyPulse, candyPulse);
-
-      // Мягкое золотистое сияние вокруг игрушки-конфеты
-      const cGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, 22);
-      cGlow.addColorStop(0, "rgba(255, 224, 115, 0.72)");
-      cGlow.addColorStop(0.6, "rgba(255, 95, 135, 0.28)");
-      cGlow.addColorStop(1, "rgba(255, 95, 135, 0)");
-      ctx.fillStyle = cGlow;
-      ctx.beginPath();
-      ctx.arc(0, 0, 22, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Хвостики фантика (слева и справа)
-      ctx.fillStyle = "#ff477e";
-      ctx.strokeStyle = "#fff3b0";
-      ctx.lineWidth = 1.1;
-      ctx.beginPath();
-      ctx.moveTo(-8, 0);
-      ctx.lineTo(-17, -7);
-      ctx.lineTo(-15, 0);
-      ctx.lineTo(-17, 7);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.moveTo(8, 0);
-      ctx.lineTo(17, -7);
-      ctx.lineTo(15, 0);
-      ctx.lineTo(17, 7);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-
-      // Карамельный корпус конфеты с полосками
-      ctx.save();
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 9.5, 6.8, 0, 0, Math.PI * 2);
-      ctx.clip();
-
-      ctx.fillStyle = "#fffaf0";
-      ctx.fillRect(-11, -8, 22, 16);
-
-      ctx.fillStyle = "#e63946";
-      for (let sx = -12; sx <= 12; sx += 6) {
-        ctx.beginPath();
-        ctx.moveTo(sx, -8);
-        ctx.lineTo(sx + 3.2, -8);
-        ctx.lineTo(sx + 0.2, 8);
-        ctx.lineTo(sx - 3, 8);
-        ctx.closePath();
-        ctx.fill();
-      }
-      ctx.restore();
-
-      ctx.strokeStyle = "#ffd166";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.ellipse(0, 0, 9.5, 6.8, 0, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Блик на карамели
-      ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-      ctx.beginPath();
-      ctx.ellipse(-2.5, -2.5, 4, 1.6, -0.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.restore();
-
-      // Интерактивная игрушка-ПВО (танчик) на ёлке
-      const pvoGamePt = crownPt(-0.36, 0.30);
-      const pvoSwing = Math.sin((time || 0) * 0.003 + 1.2) * 0.08;
-      ctx.save();
-      ctx.translate(pvoGamePt.x, pvoGamePt.y);
-
-      ctx.strokeStyle = "#f6c959";
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.moveTo(0, -16);
-      ctx.lineTo(0, -6);
-      ctx.stroke();
-
-      ctx.rotate(pvoSwing);
-      const pvoGlow = ctx.createRadialGradient(0, 0, 2, 0, 0, 20);
-      pvoGlow.addColorStop(0, "rgba(110, 231, 183, 0.6)");
-      pvoGlow.addColorStop(1, "rgba(16, 185, 129, 0)");
-      ctx.fillStyle = pvoGlow;
-      ctx.beginPath();
-      ctx.arc(0, 0, 20, 0, Math.PI * 2);
-      ctx.fill();
-
-      // Гусеницы
-      ctx.fillStyle = "#1f2937";
-      roundRectPath(ctx, -11, 2, 22, 6, 3);
-      ctx.fill();
-      // Корпус
-      ctx.fillStyle = "#2b8a3e";
-      roundRectPath(ctx, -9, -3, 18, 6, 2);
-      ctx.fill();
-      // Башня
-      ctx.fillStyle = "#37b24d";
-      ctx.beginPath();
-      ctx.arc(0, -4, 5.5, Math.PI, 0, false);
-      ctx.closePath();
-      ctx.fill();
-      // Ствол ПВО вверх-вправо
-      ctx.strokeStyle = "#d1fae5";
-      ctx.lineWidth = 2.6;
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.moveTo(1, -6);
-      ctx.lineTo(10, -14);
-      ctx.stroke();
-      // Маленькая звёздочка на корпусе
-      ctx.fillStyle = "#ff595e";
-      ctx.beginPath();
-      ctx.arc(0, 0, 1.8, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.restore();
-
       // Новогодний носок на ветке
       const sockPt = crownPt(-0.26, 0.38);
       ctx.save();
@@ -5748,28 +5637,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       const positions = getGiftPositions(tp.treeX, tp.treeBaseY, tp.maxR);
       const unlockedCount = Math.min(GIFTS_DATA.length, Math.floor(state.globalTotal / STEP_PER_GIFT));
 
-      const treeCandyEl = document.getElementById("treeCandyHotspot");
-      if (treeCandyEl) {
-        const crownSpanY = tp.treeH - 65;
-        const clampedOy = Math.max(0.05, Math.min(0.92, 0.36));
-        const coneWidthAtY = tp.maxR * (1 - clampedOy * 0.78) * 0.86;
-        const cx = tp.treeX + 0.32 * coneWidthAtY;
-        const cy = tp.treeBaseY - 46 - clampedOy * crownSpanY;
-        treeCandyEl.style.left = cx + "px";
-        treeCandyEl.style.top = cy + "px";
-      }
-      const treePvoEl = document.getElementById("treePvoHotspot");
-      if (treePvoEl) {
-        const crownSpanY = tp.treeH - 65;
-        const clampedOy = Math.max(0.05, Math.min(0.92, 0.30));
-        const coneWidthAtY = tp.maxR * (1 - clampedOy * 0.78) * 0.86;
-        const px = tp.treeX + (-0.36) * coneWidthAtY;
-        const py = tp.treeBaseY - 46 - clampedOy * crownSpanY;
-        treePvoEl.style.left = px + "px";
-        treePvoEl.style.top = py + "px";
-      }
-
-            const doorEl = document.getElementById("doorHotspot");
+      const doorEl = document.getElementById("doorHotspot");
       if (doorEl) {
         const d = getBackDoorRect();
         doorEl.style.left = (d.x + d.w * 0.5) + "px";
@@ -5805,6 +5673,34 @@ document.getElementById("resetBtn").addEventListener("click", function () {
 
         giftsLayer.appendChild(el);
       });
+
+      const treeGamesLayer = document.getElementById("treeGamesLayer");
+      if (treeGamesLayer) {
+        treeGamesLayer.innerHTML = "";
+        const crownSpanY = tp.treeH - 65;
+
+        const btn1 = document.createElement("button");
+        btn1.type = "button";
+        btn1.className = "tree-game-btn";
+        btn1.style.left = (tp.treeX - tp.maxR * 0.42) + "px";
+        btn1.style.top = (tp.treeBaseY - 46 - crownSpanY * 0.56) + "px";
+        btn1.innerHTML = '<span>🎁</span><span>Подарки в камин</span>';
+        btn1.addEventListener("click", function () {
+          if (typeof openSantaGame === "function") openSantaGame();
+        });
+        treeGamesLayer.appendChild(btn1);
+
+        const btn2 = document.createElement("button");
+        btn2.type = "button";
+        btn2.className = "tree-game-btn";
+        btn2.style.left = (tp.treeX + tp.maxR * 0.42) + "px";
+        btn2.style.top = (tp.treeBaseY - 46 - crownSpanY * 0.36) + "px";
+        btn2.innerHTML = '<span>🏃</span><span>Забег Мороза</span>';
+        btn2.addEventListener("click", function () {
+          if (typeof openDinoGame === "function") openDinoGame();
+        });
+        treeGamesLayer.appendChild(btn2);
+      }
     }
 
     let dprCap = 1.5;
@@ -5834,6 +5730,9 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       requestAnimationFrame(renderLoop);
       if (document.hidden) return;
       if (modalBackdrop && modalBackdrop.classList.contains("open")) return;
+      const sgM = document.getElementById("santaGameModal");
+      const dgM = document.getElementById("dinoGameModal");
+      if ((sgM && sgM.classList.contains("open")) || (dgM && dgM.classList.contains("open"))) return;
 
       if (lastFrameTs > 0 && time) {
         const dt = time - lastFrameTs;
@@ -6429,7 +6328,641 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       const boostedTime = nowPerf < edisonBoostUntil ? (time || 0) * 4.5 : (time || 0);
       _origDrawRealisticTree(boostedTime);
     };
-  
+
+    /* =====================================================================
+       MINI-GAMES ON THE TREE + FIREBASE GLOBAL HIGH SCORE SYNC
+       ===================================================================== */
+    function updateMiniGameHighLabels() {
+      const sh = document.getElementById("santaHighEl");
+      if (sh) sh.textContent = state.santaDropHigh || 0;
+      const dh = document.getElementById("dinoHighEl");
+      if (dh) dh.textContent = state.dinoHigh || 0;
+    }
+
+    function saveSantaDropHigh(score) {
+      if (score <= (state.santaDropHigh || 0)) return;
+      state.santaDropHigh = score;
+      updateMiniGameHighLabels();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (typeof dbRef !== "undefined" && dbRef) {
+        try {
+          dbRef.child("santaDropHigh").transaction(function (curr) {
+            const c = typeof curr === "number" ? curr : 0;
+            return score > c ? score : c;
+          });
+        } catch (e) {
+          try { dbRef.update({ santaDropHigh: score }); } catch (e2) {}
+        }
+      }
+    }
+
+    function saveDinoHigh(score) {
+      if (score <= (state.dinoHigh || 0)) return;
+      state.dinoHigh = score;
+      updateMiniGameHighLabels();
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+      if (typeof dbRef !== "undefined" && dbRef) {
+        try {
+          dbRef.child("dinoHigh").transaction(function (curr) {
+            const c = typeof curr === "number" ? curr : 0;
+            return score > c ? score : c;
+          });
+        } catch (e) {
+          try { dbRef.update({ dinoHigh: score }); } catch (e2) {}
+        }
+      }
+    }
+
+    /* ---------- MINI-GAME 1: ПОДАРКИ В КАМИН (УЛУЧШЕННАЯ ВЕРСИЯ) ---------- */
+    const santaModal = document.getElementById("santaGameModal");
+    const santaCanvas = document.getElementById("santaGameCanvas");
+    const sCtx = santaCanvas ? santaCanvas.getContext("2d") : null;
+    let santaRaf = null;
+    let santaRunning = false;
+    let santaGameOver = false;
+    let santaScore = 0;
+    let santaLives = 3;
+    let santaSpeed = 2.2;
+    let santaHouses = [];
+    let santaGifts = [];
+    let santaParticles = [];
+    let santaSmoke = [];
+    let santaStars = Array.from({ length: 52 }, function () {
+      return {
+        x: Math.random() * 480,
+        y: Math.random() * 145,
+        r: 0.6 + Math.random() * 1.6,
+        p: Math.random() * Math.PI * 2,
+        tw: 0.002 + Math.random() * 0.005
+      };
+    });
+    let santaSnow = Array.from({ length: 42 }, function () {
+      return {
+        x: Math.random() * 480,
+        y: Math.random() * 300,
+        r: 0.8 + Math.random() * 1.7,
+        vy: 0.4 + Math.random() * 0.9,
+        vx: -0.25 + Math.random() * 0.5,
+        a: 0.35 + Math.random() * 0.55
+      };
+    });
+    let santaDropCooldown = 0;
+
+    function resetSantaGame() {
+      santaScore = 0;
+      santaLives = 3;
+      santaSpeed = 2.2;
+      santaGifts = [];
+      santaParticles = [];
+      santaSmoke = [];
+      santaHouses = [];
+      santaGameOver = false;
+      santaDropCooldown = 0;
+
+      // Начальные домики
+      let hx = 220;
+      for (let i = 0; i < 4; i++) {
+        santaHouses.push(makeSantaHouse(hx));
+        hx += 160 + Math.random() * 55;
+      }
+      updateSantaHUD();
+    }
+
+    function makeSantaHouse(x) {
+      const w = 78 + Math.random() * 30;
+      const h = 54 + Math.random() * 28;
+      const palettes = [
+        { wall: "#5c2a2e", trim: "#8c4248", roof: "#e8f1fb" },
+        { wall: "#2b3e56", trim: "#415c7e", roof: "#e3eefc" },
+        { wall: "#3d2c4f", trim: "#594272", roof: "#ebe8fc" },
+        { wall: "#5b3b24", trim: "#7f5536", roof: "#f0f4fa" }
+      ];
+      const pal = palettes[Math.floor(Math.random() * palettes.length)];
+      return {
+        x: x,
+        w: w,
+        h: h,
+        chimXOffset: 16 + Math.random() * (w - 44),
+        chimW: 24,
+        chimH: 22,
+        color: pal.wall,
+        trim: pal.trim,
+        roofColor: pal.roof,
+        delivered: false,
+        smokeT: Math.random() * 10,
+        garlandPhase: Math.random() * Math.PI * 2
+      };
+    }
+
+    function updateSantaHUD() {
+      document.getElementById("santaScoreEl").textContent = santaScore;
+      document.getElementById("santaLivesEl").textContent = santaLives;
+      document.getElementById("santaSpeedEl").textContent = (santaSpeed / 2.2).toFixed(1) + "x";
+      updateMiniGameHighLabels();
+    }
+
+    function spawnSantaBurst(x, y, col) {
+      for (let i = 0; i < 16; i++) {
+        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.25;
+        santaParticles.push({
+          x: x, y: y,
+          vx: Math.cos(ang) * (1.1 + Math.random() * 2.4),
+          vy: Math.sin(ang) * (1.1 + Math.random() * 2.4) - 1.3,
+          r: 2 + Math.random() * 2,
+          life: 1,
+          col: col
+        });
+      }
+    }
+
+    function dropSantaGift() {
+      if (!santaRunning || santaGameOver || santaDropCooldown > 0) return;
+      santaDropCooldown = 14;
+      const giftCols = ["#e63946", "#2a9d8f", "#f6c959", "#4cc9f0", "#9b5de5"];
+      santaGifts.push({
+        x: 92,
+        y: 46,
+        vy: 1.5,
+        w: 16,
+        h: 14,
+        rot: 0,
+        vrot: (Math.random() - 0.5) * 0.08,
+        col: giftCols[Math.floor(Math.random() * giftCols.length)],
+        done: false
+      });
+    }
+
+    function drawSantaMiniFrame(ts) {
+      if (!sCtx) return;
+      const Wc = santaCanvas.width;
+      const Hc = santaCanvas.height;
+      const t = ts || 0;
+
+      // Ночное зимнее небо с мягким градиентом
+      const sky = sCtx.createLinearGradient(0, 0, 0, Hc);
+      sky.addColorStop(0, "#050b1a");
+      sky.addColorStop(0.45, "#0f2244");
+      sky.addColorStop(0.78, "#1e3a63");
+      sky.addColorStop(1, "#32507a");
+      sCtx.fillStyle = sky;
+      sCtx.fillRect(0, 0, Wc, Hc);
+
+      // Лёгкое северное сияние
+      sCtx.save();
+      const auroraGrad = sCtx.createLinearGradient(0, 10, Wc, 95);
+      auroraGrad.addColorStop(0, "rgba(72, 202, 228, 0)");
+      auroraGrad.addColorStop(0.35, "rgba(82, 183, 136, 0.12)");
+      auroraGrad.addColorStop(0.65, "rgba(114, 239, 221, 0.10)");
+      auroraGrad.addColorStop(1, "rgba(72, 202, 228, 0)");
+      sCtx.fillStyle = auroraGrad;
+      sCtx.beginPath();
+      sCtx.moveTo(0, 75);
+      sCtx.quadraticCurveTo(120, 42 + Math.sin(t * 0.0008) * 10, 250, 66);
+      sCtx.quadraticCurveTo(370, 88 + Math.cos(t * 0.0007) * 9, Wc, 52);
+      sCtx.lineTo(Wc, 105);
+      sCtx.lineTo(0, 110);
+      sCtx.closePath();
+      sCtx.fill();
+      sCtx.restore();
+
+      // Звёзды
+      santaStars.forEach(function (st) {
+        const a = 0.35 + 0.65 * Math.sin(t * st.tw + st.p);
+        sCtx.fillStyle = "rgba(255, 250, 220, " + a.toFixed(2) + ")";
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+
+      // Луна с мягким свечением
+      const moonX = 418, moonY = 46;
+      const moonGlow = sCtx.createRadialGradient(moonX, moonY, 16, moonX, moonY, 54);
+      moonGlow.addColorStop(0, "rgba(255, 245, 204, 0.42)");
+      moonGlow.addColorStop(0.5, "rgba(255, 238, 173, 0.12)");
+      moonGlow.addColorStop(1, "rgba(255, 238, 173, 0)");
+      sCtx.fillStyle = moonGlow;
+      sCtx.beginPath();
+      sCtx.arc(moonX, moonY, 54, 0, Math.PI * 2);
+      sCtx.fill();
+
+      sCtx.fillStyle = "#fff5cc";
+      sCtx.beginPath();
+      sCtx.arc(moonX, moonY, 21, 0, Math.PI * 2);
+      sCtx.fill();
+      // Лёгкие кратеры
+      sCtx.fillStyle = "rgba(220, 200, 150, 0.25)";
+      sCtx.beginPath(); sCtx.arc(moonX - 7, moonY - 5, 4, 0, Math.PI * 2); sCtx.fill();
+      sCtx.beginPath(); sCtx.arc(moonX + 6, moonY + 6, 3, 0, Math.PI * 2); sCtx.fill();
+
+      const groundY = Hc - 22;
+
+      // Дальние заснеженные холмы
+      const hillShift = (t * 0.015) % Wc;
+      sCtx.fillStyle = "rgba(28, 49, 82, 0.72)";
+      sCtx.beginPath();
+      sCtx.moveTo(0, groundY);
+      for (let x = -40; x <= Wc + 60; x += 40) {
+        const wy = groundY - 46 - Math.sin((x + hillShift) * 0.014) * 18 - Math.cos((x + hillShift) * 0.025) * 9;
+        sCtx.lineTo(x, wy);
+      }
+      sCtx.lineTo(Wc, groundY);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // Ближние силуэты ёлок
+      sCtx.fillStyle = "#162d47";
+      for (let i = 0; i < 10; i++) {
+        const tx = ((i * 64 - (t * 0.04)) % (Wc + 80) + (Wc + 80)) % (Wc + 80) - 40;
+        const th = 22 + (i % 3) * 10;
+        sCtx.beginPath();
+        sCtx.moveTo(tx, groundY - th);
+        sCtx.lineTo(tx - 11, groundY);
+        sCtx.lineTo(tx + 11, groundY);
+        sCtx.closePath();
+        sCtx.fill();
+      }
+
+      // Снежная земля с сугробами
+      const snowGrad = sCtx.createLinearGradient(0, groundY - 4, 0, Hc);
+      snowGrad.addColorStop(0, "#eef5ff");
+      snowGrad.addColorStop(1, "#c7daf2");
+      sCtx.fillStyle = snowGrad;
+      sCtx.fillRect(0, groundY, Wc, 22);
+      sCtx.fillStyle = "rgba(255,255,255,0.6)";
+      for (let i = 0; i < 8; i++) {
+        const sx0 = ((i * 75 - (t * 0.06)) % (Wc + 90) + (Wc + 90)) % (Wc + 90) - 45;
+        sCtx.beginPath();
+        sCtx.ellipse(sx0, groundY + 1, 28, 4, 0, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Обновление логики
+      if (santaRunning && !santaGameOver) {
+        if (santaDropCooldown > 0) santaDropCooldown--;
+
+        // Движение домов и дым из труб
+        santaHouses.forEach(function (h) {
+          h.x -= santaSpeed;
+          h.smokeT += 0.09;
+          if (!h.delivered && Math.random() < 0.14) {
+            santaSmoke.push({
+              x: h.x + h.chimXOffset + h.chimW * 0.5 + (Math.random() - 0.5) * 6,
+              y: groundY - h.h - h.chimH - 2,
+              r: 3.5 + Math.random() * 2.5,
+              vx: -0.35 - santaSpeed * 0.18,
+              vy: -0.55 - Math.random() * 0.35,
+              a: 0.42
+            });
+          }
+        });
+
+        // Проверка пропущенных каминов
+        santaHouses.forEach(function (h) {
+          if (!h.delivered && h.x + h.w < 40) {
+            h.delivered = true;
+            santaLives -= 1;
+            updateSantaHUD();
+            if (santaLives <= 0) {
+              santaGameOver = true;
+              santaRunning = false;
+              saveSantaDropHigh(santaScore);
+              document.getElementById("santaStartBtn").textContent = "Заново";
+            }
+          }
+        });
+
+        santaHouses = santaHouses.filter(function (h) { return h.x + h.w > -50; });
+        const lastH = santaHouses[santaHouses.length - 1];
+        const canvasW = santaCanvas ? santaCanvas.width : 600;
+        if (!lastH || lastH.x < canvasW - 115) {
+          const nextX = (lastH ? lastH.x + lastH.w : canvasW) + 88 + Math.random() * 68;
+          santaHouses.push(makeSantaHouse(nextX));
+        }
+
+        // Движение подарков
+        santaGifts.forEach(function (g) {
+          g.vy += 0.15;
+          g.y += g.vy;
+          g.x -= santaSpeed * 0.12;
+          g.rot += g.vrot;
+
+          // Проверка попадания в камин
+          santaHouses.forEach(function (h) {
+            if (g.done || h.delivered) return;
+            const cx1 = h.x + h.chimXOffset - 7;
+            const cx2 = h.x + h.chimXOffset + h.chimW + 7;
+            const cyTop = groundY - h.h - h.chimH - 6;
+            if (g.x + g.w * 0.5 >= cx1 && g.x - g.w * 0.5 <= cx2 && g.y + g.h * 0.5 >= cyTop && g.y <= cyTop + 26) {
+              g.done = true;
+              h.delivered = true;
+              santaScore += 1;
+              // Более плавный рост скорости
+              santaSpeed = Math.min(5.8, santaSpeed + 0.10);
+              spawnSantaBurst(h.x + h.chimXOffset + h.chimW * 0.5, cyTop + 4, "#ffd166");
+              saveSantaDropHigh(santaScore);
+              updateSantaHUD();
+            }
+          });
+
+          if (!g.done && g.y >= groundY - 4) {
+            g.done = true;
+            spawnSantaBurst(g.x, groundY - 6, "#ff6b6b");
+          }
+        });
+        santaGifts = santaGifts.filter(function (g) { return !g.done; });
+      }
+
+      // Дым из труб
+      for (let i = santaSmoke.length - 1; i >= 0; i--) {
+        const sm = santaSmoke[i];
+        sm.x += sm.vx;
+        sm.y += sm.vy;
+        sm.r += 0.09;
+        sm.a -= 0.008;
+        if (sm.a <= 0) { santaSmoke.splice(i, 1); continue; }
+        sCtx.fillStyle = "rgba(225, 235, 250, " + sm.a.toFixed(2) + ")";
+        sCtx.beginPath();
+        sCtx.arc(sm.x, sm.y, sm.r, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Отрисовка домов и каминов
+      santaHouses.forEach(function (h) {
+        const hy = groundY - h.h;
+        // Дымоход с кирпичным оттенком и снежной шапкой
+        const chimX = h.x + h.chimXOffset;
+        const chimY = hy - h.chimH;
+        sCtx.fillStyle = h.delivered ? "#2a9d8f" : "#8d3b2e";
+        sCtx.fillRect(chimX, chimY, h.chimW, h.chimH + 6);
+        sCtx.fillStyle = h.delivered ? "#45c4b0" : "#b05141";
+        sCtx.fillRect(chimX - 2, chimY - 2, h.chimW + 4, 4);
+        sCtx.fillStyle = "#f2f6fc";
+        sCtx.beginPath();
+        sCtx.roundRect(chimX - 3, chimY - 5, h.chimW + 6, 5, 2);
+        sCtx.fill();
+
+        // Корпус дома + окантовка
+        sCtx.fillStyle = h.color;
+        sCtx.fillRect(h.x, hy, h.w, h.h);
+        sCtx.fillStyle = h.trim;
+        sCtx.fillRect(h.x, hy, 4, h.h);
+        sCtx.fillRect(h.x + h.w - 4, hy, 4, h.h);
+
+        // Дверь
+        const dw = 14, dh = 22;
+        const dx = h.x + h.w * 0.5 - dw * 0.5;
+        sCtx.fillStyle = "#3a2216";
+        sCtx.beginPath();
+        sCtx.roundRect(dx, groundY - dh, dw, dh, [5, 5, 0, 0]);
+        sCtx.fill();
+        sCtx.fillStyle = "#ffd166";
+        sCtx.beginPath();
+        sCtx.arc(dx + dw - 3.5, groundY - dh * 0.45, 1.4, 0, Math.PI * 2);
+        sCtx.fill();
+
+        // Заснеженная крыша
+        sCtx.fillStyle = h.roofColor;
+        sCtx.beginPath();
+        sCtx.moveTo(h.x - 9, hy + 2);
+        sCtx.lineTo(h.x + h.w * 0.5, hy - 19);
+        sCtx.lineTo(h.x + h.w + 9, hy + 2);
+        sCtx.closePath();
+        sCtx.fill();
+        // Гирлянда под крышей
+        const bulbs = 6;
+        for (let b = 0; b < bulbs; b++) {
+          const bx = h.x + 6 + (b * (h.w - 12)) / (bulbs - 1);
+          const on = Math.sin(t * 0.006 + h.garlandPhase + b) > 0;
+          const bCols = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4"];
+          sCtx.fillStyle = on ? bCols[b % bCols.length] : "rgba(255,255,255,0.25)";
+          sCtx.beginPath();
+          sCtx.arc(bx, hy + 3, 2, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+
+        // Светящиеся окна с переплётом
+        const winCol = h.delivered ? "#7ef0a3" : "#ffd166";
+        const winGlow = h.delivered ? "rgba(126, 240, 163, 0.25)" : "rgba(255, 209, 102, 0.28)";
+        [h.x + 11, h.x + h.w - 27].forEach(function (wx) {
+          const wy = hy + 16;
+          sCtx.fillStyle = winGlow;
+          sCtx.fillRect(wx - 2, wy - 2, 20, 20);
+          sCtx.fillStyle = winCol;
+          sCtx.fillRect(wx, wy, 16, 16);
+          sCtx.strokeStyle = "#4d2f24";
+          sCtx.lineWidth = 1.5;
+          sCtx.strokeRect(wx, wy, 16, 16);
+          sCtx.beginPath();
+          sCtx.moveTo(wx + 8, wy); sCtx.lineTo(wx + 8, wy + 16);
+          sCtx.moveTo(wx, wy + 8); sCtx.lineTo(wx + 16, wy + 8);
+          sCtx.stroke();
+        });
+      });
+
+      // Отрисовка падающих подарков с бантом
+      santaGifts.forEach(function (g) {
+        sCtx.save();
+        sCtx.translate(g.x, g.y);
+        sCtx.rotate(g.rot);
+        sCtx.fillStyle = g.col;
+        sCtx.beginPath();
+        sCtx.roundRect(-g.w * 0.5, -g.h * 0.5, g.w, g.h, 2);
+        sCtx.fill();
+        sCtx.fillStyle = "#fff3b0";
+        sCtx.fillRect(-2, -g.h * 0.5, 4, g.h);
+        sCtx.fillRect(-g.w * 0.5, -2, g.w, 4);
+        // Бант сверху
+        sCtx.fillStyle = "#ffe66d";
+        sCtx.beginPath();
+        sCtx.ellipse(-3, -g.h * 0.5 - 1.5, 3, 2, -0.4, 0, Math.PI * 2);
+        sCtx.ellipse(3, -g.h * 0.5 - 1.5, 3, 2, 0.4, 0, Math.PI * 2);
+        sCtx.fill();
+        sCtx.restore();
+      });
+
+      // Отрисовка Санты в санях (летит ВЫШЕ: sy = 36)
+      const bob = Math.sin(t * 0.006) * 3.5;
+      const sx = 92;
+      const sy = 36 + bob;
+
+      // Лёгкий золотой шлейф за санями
+      const trailGrad = sCtx.createLinearGradient(sx - 68, sy + 6, sx - 20, sy + 6);
+      trailGrad.addColorStop(0, "rgba(255, 224, 130, 0)");
+      trailGrad.addColorStop(1, "rgba(255, 224, 130, 0.35)");
+      sCtx.fillStyle = trailGrad;
+      sCtx.fillRect(sx - 68, sy + 2, 48, 8);
+
+      // Мешок с подарками сзади в санях
+      sCtx.fillStyle = "#b5172e";
+      sCtx.beginPath();
+      sCtx.ellipse(sx - 18, sy - 6, 10, 9, -0.25, 0, Math.PI * 2);
+      sCtx.fill();
+      sCtx.fillStyle = "#f6c959";
+      sCtx.fillRect(sx - 23, sy - 13, 8, 2);
+
+      // Сани
+      sCtx.fillStyle = "#9c1d24";
+      sCtx.beginPath();
+      sCtx.roundRect(sx - 28, sy - 5, 52, 16, 6);
+      sCtx.fill();
+      sCtx.fillStyle = "#d62828";
+      sCtx.fillRect(sx - 24, sy - 5, 44, 4);
+      // Полозья
+      sCtx.strokeStyle = "#f6c959";
+      sCtx.lineWidth = 2.4;
+      sCtx.beginPath();
+      sCtx.moveTo(sx - 30, sy + 14);
+      sCtx.quadraticCurveTo(sx + 18, sy + 15, sx + 32, sy + 5);
+      sCtx.stroke();
+
+      // Санта
+      sCtx.fillStyle = "#e63946";
+      sCtx.beginPath();
+      sCtx.arc(sx - 2, sy - 9, 8.5, 0, Math.PI * 2);
+      sCtx.fill();
+      // Белая опушка на шубе
+      sCtx.fillStyle = "#fff";
+      sCtx.fillRect(sx - 10, sy - 4, 16, 2.5);
+      // Голова
+      sCtx.fillStyle = "#ffe5d0";
+      sCtx.beginPath();
+      sCtx.arc(sx - 2, sy - 19, 6, 0, Math.PI * 2);
+      sCtx.fill();
+      // Колпак
+      sCtx.fillStyle = "#e63946";
+      sCtx.beginPath();
+      sCtx.moveTo(sx - 8, sy - 22);
+      sCtx.lineTo(sx + 4, sy - 22);
+      sCtx.lineTo(sx - 9, sy - 30);
+      sCtx.closePath();
+      sCtx.fill();
+      sCtx.fillStyle = "#fff";
+      sCtx.beginPath(); sCtx.arc(sx - 9, sy - 30, 2.4, 0, Math.PI * 2); sCtx.fill();
+      sCtx.fillRect(sx - 8, sy - 23, 12, 2.6);
+      // Борода
+      sCtx.fillStyle = "#fff";
+      sCtx.beginPath();
+      sCtx.arc(sx + 1.5, sy - 16.5, 4.2, 0, Math.PI * 2);
+      sCtx.fill();
+
+      // Упряжь с бубенчиками
+      sCtx.strokeStyle = "#f6c959";
+      sCtx.lineWidth = 1.4;
+      sCtx.beginPath();
+      sCtx.moveTo(sx + 22, sy + 2);
+      sCtx.lineTo(sx + 56, sy);
+      sCtx.stroke();
+      sCtx.fillStyle = "#ffd166";
+      sCtx.beginPath(); sCtx.arc(sx + 38, sy + 1, 2, 0, Math.PI * 2); sCtx.fill();
+
+      // Олень с рогами и красным носом
+      const deerX = sx + 62, deerY = sy;
+      sCtx.fillStyle = "#8d5524";
+      sCtx.beginPath();
+      sCtx.ellipse(deerX, deerY, 12, 5.8, 0, 0, Math.PI * 2);
+      sCtx.fill();
+      // Ноги в движении
+      const legSwing = Math.sin(t * 0.015) * 4;
+      sCtx.strokeStyle = "#6e3f18";
+      sCtx.lineWidth = 2;
+      sCtx.beginPath();
+      sCtx.moveTo(deerX - 6, deerY + 4); sCtx.lineTo(deerX - 6 - legSwing, deerY + 12);
+      sCtx.moveTo(deerX + 6, deerY + 4); sCtx.lineTo(deerX + 6 + legSwing, deerY + 12);
+      sCtx.stroke();
+      // Голова оленя
+      sCtx.fillStyle = "#8d5524";
+      sCtx.beginPath();
+      sCtx.ellipse(deerX + 12, deerY - 5, 5.5, 4, -0.2, 0, Math.PI * 2);
+      sCtx.fill();
+      // Рога
+      sCtx.strokeStyle = "#d9b382";
+      sCtx.lineWidth = 1.3;
+      sCtx.beginPath();
+      sCtx.moveTo(deerX + 10, deerY - 8); sCtx.lineTo(deerX + 7, deerY - 15);
+      sCtx.moveTo(deerX + 9, deerY - 12); sCtx.lineTo(deerX + 13, deerY - 14);
+      sCtx.stroke();
+      // Светящийся нос Рудольфа
+      sCtx.fillStyle = "rgba(255, 77, 109, 0.35)";
+      sCtx.beginPath(); sCtx.arc(deerX + 17.5, deerY - 4.5, 4.5, 0, Math.PI * 2); sCtx.fill();
+      sCtx.fillStyle = "#ff4d6d";
+      sCtx.beginPath(); sCtx.arc(deerX + 17.5, deerY - 4.5, 2.3, 0, Math.PI * 2); sCtx.fill();
+
+      // Снежинки на переднем плане
+      santaSnow.forEach(function (fl) {
+        fl.y += fl.vy;
+        fl.x += fl.vx;
+        if (fl.y > Hc) { fl.y = -4; fl.x = Math.random() * Wc; }
+        if (fl.x < -4) fl.x = Wc + 4;
+        if (fl.x > Wc + 4) fl.x = -4;
+        sCtx.fillStyle = "rgba(255, 255, 255, " + fl.a.toFixed(2) + ")";
+        sCtx.beginPath();
+        sCtx.arc(fl.x, fl.y, fl.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+
+      // Частицы
+      for (let i = santaParticles.length - 1; i >= 0; i--) {
+        const p = santaParticles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.035;
+        if (p.life <= 0) { santaParticles.splice(i, 1); continue; }
+        sCtx.globalAlpha = p.life;
+        sCtx.fillStyle = p.col;
+        sCtx.beginPath();
+        sCtx.arc(p.x, p.y, p.r || 3, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+      sCtx.globalAlpha = 1;
+
+      if (santaGameOver) {
+        sCtx.fillStyle = "rgba(8, 12, 24, 0.72)";
+        sCtx.fillRect(0, 0, Wc, Hc);
+        sCtx.fillStyle = "#f6c959";
+        sCtx.font = "800 24px 'Segoe UI', sans-serif";
+        sCtx.textAlign = "center";
+        sCtx.fillText("Игра окончена!", Wc / 2, Hc / 2 - 14);
+        sCtx.fillStyle = "#fff";
+        sCtx.font = "600 15px 'Segoe UI', sans-serif";
+        sCtx.fillText("Доставлено подарков: " + santaScore, Wc / 2, Hc / 2 + 16);
+      }
+
+      if (santaModal.classList.contains("open")) {
+        santaRaf = requestAnimationFrame(drawSantaMiniFrame);
+      }
+    }
+
+    function openSantaGame() {
+      updateMiniGameHighLabels();
+      santaModal.classList.add("open");
+      if (!santaRunning) resetSantaGame();
+      if (santaRaf) cancelAnimationFrame(santaRaf);
+      santaRaf = requestAnimationFrame(drawSantaMiniFrame);
+    }
+
+    function closeSantaGame() {
+      santaModal.classList.remove("open");
+      santaRunning = false;
+      if (santaRaf) { cancelAnimationFrame(santaRaf); santaRaf = null; }
+    }
+
+    document.getElementById("santaGameCloseBtn").addEventListener("click", closeSantaGame);
+    document.getElementById("santaStartBtn").addEventListener("click", function () {
+      resetSantaGame();
+      santaRunning = true;
+      document.getElementById("santaStartBtn").textContent = "Заново";
+    });
+    if (santaCanvas) {
+      santaCanvas.addEventListener("pointerdown", function () {
+        if (!santaRunning && !santaGameOver) {
+          santaRunning = true;
+          document.getElementById("santaStartBtn").textContent = "Заново";
+        }
+        dropSantaGift();
+      });
+    }
+
+
     /* ===== MINIGAME: DED MOROZ RUNNER (TREE CANDY ORNAMENT) ===== */
     const SANTA_BEST_KEY = "ny_santa_runner_best_v2";
     let santaBestScore = 0;
@@ -7096,6 +7629,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
               santaBestScore = finalScore;
               try {
                 localStorage.setItem(SANTA_BEST_KEY, String(santaBestScore));
+      if (typeof saveDinoHigh === "function") saveDinoHigh(santaBestScore);
               } catch (e) {}
             }
             updateSantaScoreUI();
@@ -7264,6 +7798,8 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     }
 
     function openSantaRunnerModal() {
+      const dgModal = document.getElementById("dinoGameModal");
+      if (dgModal) dgModal.classList.add("open");
       const edisonWrap = document.getElementById("edisonGameWrap");
       if (edisonWrap) edisonWrap.classList.remove("active");
 
@@ -7287,6 +7823,8 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     }
 
     function stopSantaRunner() {
+      const dgModal = document.getElementById("dinoGameModal");
+      if (dgModal) dgModal.classList.remove("open");
       santaGame.running = false;
       if (santaRafId) {
         cancelAnimationFrame(santaRafId);
@@ -7331,682 +7869,38 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       }
     });
 
-    /* ===== MINIGAME: DED MOROZ PVO (AA DEFENSE, OPTIMIZED) ===== */
-    const PVO_BEST_KEY = "ny_pvo_best_v1";
-    let pvoBestScore = 0;
-    try {
-      pvoBestScore = parseInt(localStorage.getItem(PVO_BEST_KEY) || "0", 10) || 0;
-    } catch (e) {}
 
-    const PVO_RELOAD_TIME = 0.58;
-    const PVO_MAX_SHELLS = 28;
-    const PVO_MAX_PARTICLES = 140;
 
-    let pvoRafId = null;
-    let pvoLastTs = 0;
-    let pvoBgCache = null;
-
-    function buildPvoBgCache() {
-      const c = document.createElement("canvas");
-      c.width = 380;
-      c.height = 220;
-      const g = c.getContext("2d");
-
-      const sky = g.createLinearGradient(0, 0, 0, 186);
-      sky.addColorStop(0, "#050b1c");
-      sky.addColorStop(0.45, "#0d1f3d");
-      sky.addColorStop(0.85, "#1b3a66");
-      sky.addColorStop(1, "#2a4f7e");
-      g.fillStyle = sky;
-      g.fillRect(0, 0, 380, 186);
-
-      const aurora = g.createLinearGradient(0, 16, 380, 92);
-      aurora.addColorStop(0, "rgba(56, 239, 178, 0)");
-      aurora.addColorStop(0.35, "rgba(56, 239, 178, 0.16)");
-      aurora.addColorStop(0.7, "rgba(125, 211, 252, 0.14)");
-      aurora.addColorStop(1, "rgba(192, 132, 252, 0)");
-      g.fillStyle = aurora;
-      g.beginPath();
-      g.moveTo(0, 58);
-      g.quadraticCurveTo(110, 18, 220, 56);
-      g.quadraticCurveTo(310, 86, 380, 38);
-      g.lineTo(380, 102);
-      g.quadraticCurveTo(280, 118, 175, 84);
-      g.quadraticCurveTo(85, 58, 0, 96);
-      g.closePath();
-      g.fill();
-
-      const moonHalo = g.createRadialGradient(328, 34, 4, 328, 34, 34);
-      moonHalo.addColorStop(0, "rgba(255, 248, 214, 0.92)");
-      moonHalo.addColorStop(0.45, "rgba(255, 235, 168, 0.24)");
-      moonHalo.addColorStop(1, "rgba(255, 235, 168, 0)");
-      g.fillStyle = moonHalo;
-      g.beginPath();
-      g.arc(328, 34, 34, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = "#fff8d6";
-      g.beginPath();
-      g.arc(328, 34, 12, 0, Math.PI * 2);
-      g.fill();
-
-      for (let i = 0; i < 62; i++) {
-        const sx = (i * 73 + 19) % 374 + 3;
-        const sy = (i * 41 + 11) % 162 + 4;
-        const sr = (i % 5 === 0) ? 1.65 : ((i % 2 === 0) ? 1.15 : 0.72);
-        const alpha = 0.35 + ((i * 29) % 65) / 100;
-        g.fillStyle = (i % 7 === 0)
-          ? "rgba(255, 236, 179," + alpha.toFixed(2) + ")"
-          : "rgba(226, 240, 255," + alpha.toFixed(2) + ")";
-        g.beginPath();
-        g.arc(sx, sy, sr, 0, Math.PI * 2);
-        g.fill();
-
-        if (i % 11 === 0) {
-          g.strokeStyle = "rgba(255, 248, 214, 0.65)";
-          g.lineWidth = 0.9;
-          g.beginPath();
-          g.moveTo(sx - 4.5, sy); g.lineTo(sx + 4.5, sy);
-          g.moveTo(sx, sy - 4.5); g.lineTo(sx, sy + 4.5);
-          g.stroke();
-        }
-      }
-
-      g.fillStyle = "#142747";
-      g.beginPath();
-      g.moveTo(0, 186);
-      g.lineTo(55, 134);
-      g.lineTo(125, 166);
-      g.lineTo(205, 126);
-      g.lineTo(285, 162);
-      g.lineTo(380, 130);
-      g.lineTo(380, 186);
-      g.closePath();
-      g.fill();
-
-      const ground = g.createLinearGradient(0, 186, 0, 220);
-      ground.addColorStop(0, "#e9f4ff");
-      ground.addColorStop(1, "#c4dcf5");
-      g.fillStyle = ground;
-      g.fillRect(0, 186, 380, 34);
-
-      g.strokeStyle = "#8cb8e6";
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(0, 186); g.lineTo(380, 186);
-      g.stroke();
-
-      g.strokeStyle = "rgba(255, 89, 94, 0.72)";
-      g.lineWidth = 2;
-      g.setLineDash([6, 6]);
-      g.beginPath();
-      g.moveTo(18, 0); g.lineTo(18, 186);
-      g.stroke();
-      g.setLineDash([]);
-      for (let sy = 154; sy < 186; sy += 8) {
-        g.fillStyle = (Math.floor(sy / 8) % 2 === 0) ? "#e63946" : "#ffffff";
-        g.fillRect(14, sy, 8, 8);
-      }
-      g.fillStyle = "#ffe066";
-      g.font = "700 9px 'Segoe UI', system-ui, sans-serif";
-      g.fillText("ГРАНИЦА", 24, 15);
-
-      return c;
-    }
-
-    const pvoState = {
-      running: false,
-      gameOver: false,
-      score: 0,
-      lives: 5,
-      angle: -0.65,
-      turretX: 60,
-      turretY: 186,
-      reloadTimer: 0,
-      spawnTimer: 0.75,
-      shells: Array.from({ length: PVO_MAX_SHELLS }, function () {
-        return { active: false, x: 0, y: 0, vx: 0, vy: 0, r: 4.5 };
-      }),
-      deer: [],
-      particles: Array.from({ length: PVO_MAX_PARTICLES }, function () {
-        return { active: false, x: 0, y: 0, vx: 0, vy: 0, life: 0, maxLife: 0.4, color: "#ffe066", r: 2.5 };
-      }),
-      twinkles: Array.from({ length: 14 }, function (_, i) {
-        return {
-          x: (i * 53 + 27) % 360 + 10,
-          y: (i * 29 + 14) % 105 + 8,
-          phase: i * 0.85
-        };
-      })
-    };
-
-    function updatePvoUI() {
-      const sEl = document.getElementById("pvoScoreLabel");
-      const lEl = document.getElementById("pvoLivesLabel");
-      const bEl = document.getElementById("pvoBestLabel");
-      if (sEl) sEl.textContent = "Сбито: " + pvoState.score;
-      if (lEl) lEl.textContent = "❤️ " + pvoState.lives;
-      if (bEl) bEl.textContent = "Рекорд: " + pvoBestScore;
-    }
-
-    function updatePvoReloadUI() {
-      const fillEl = document.getElementById("pvoReloadFill");
-      const btnEl = document.getElementById("pvoFireBtn");
-      const ratio = pvoState.reloadTimer <= 0
-        ? 1
-        : Math.max(0, Math.min(1, 1 - pvoState.reloadTimer / PVO_RELOAD_TIME));
-      if (fillEl) fillEl.style.width = (ratio * 100).toFixed(1) + "%";
-      if (btnEl && !pvoState.gameOver) {
-        const reloading = pvoState.reloadTimer > 0;
-        btnEl.classList.toggle("reloading", reloading);
-        btnEl.textContent = reloading ? "Перезарядка..." : "Огонь! 🔥";
-      }
-    }
-
-    function spawnPvoParticle(x, y, vx, vy, life, color, r) {
-      const pool = pvoState.particles;
-      for (let i = 0; i < pool.length; i++) {
-        const p = pool[i];
-        if (!p.active) {
-          p.active = true;
-          p.x = x; p.y = y;
-          p.vx = vx; p.vy = vy;
-          p.life = life; p.maxLife = life;
-          p.color = color; p.r = r;
-          return;
-        }
-      }
-    }
-
-    function resetPvoGame() {
-      pvoState.running = true;
-      pvoState.gameOver = false;
-      pvoState.score = 0;
-      pvoState.lives = 5;
-      pvoState.angle = -0.65;
-      pvoState.reloadTimer = 0;
-      pvoState.spawnTimer = 0.65;
-      pvoState.deer.length = 0;
-      for (let i = 0; i < pvoState.shells.length; i++) pvoState.shells[i].active = false;
-      for (let i = 0; i < pvoState.particles.length; i++) pvoState.particles[i].active = false;
-      updatePvoUI();
-      updatePvoReloadUI();
-      const hintEl = document.getElementById("pvoHint");
-      if (hintEl) hintEl.textContent = "Наводи и стреляй! Олени бывают быстрыми, бронированными и с гномиками.";
-      const btn = document.getElementById("pvoFireBtn");
-      if (btn) btn.textContent = "Огонь! 🔥";
-    }
-
-    function firePvoShell() {
-      const wrap = document.getElementById("pvoGameWrap");
-      if (!wrap || !wrap.classList.contains("active")) return;
-      if (pvoState.gameOver) {
-        resetPvoGame();
-        return;
-      }
-      if (pvoState.reloadTimer > 0) return;
-
-      let slot = null;
-      for (let i = 0; i < pvoState.shells.length; i++) {
-        if (!pvoState.shells[i].active) { slot = pvoState.shells[i]; break; }
-      }
-      if (!slot) return;
-
-      const spd = 440;
-      const muzzleDist = 26;
-      const mx = pvoState.turretX + Math.cos(pvoState.angle) * muzzleDist;
-      const my = pvoState.turretY - 12 + Math.sin(pvoState.angle) * muzzleDist;
-
-      slot.active = true;
-      slot.x = mx;
-      slot.y = my;
-      slot.vx = Math.cos(pvoState.angle) * spd;
-      slot.vy = Math.sin(pvoState.angle) * spd;
-      slot.r = 4.6;
-
-      pvoState.reloadTimer = PVO_RELOAD_TIME;
-      updatePvoReloadUI();
-
-      for (let i = 0; i < 5; i++) {
-        const a = pvoState.angle + (Math.random() - 0.5) * 0.65;
-        const sp = 45 + Math.random() * 85;
-        spawnPvoParticle(mx, my, Math.cos(a) * sp, Math.sin(a) * sp, 0.2, "#ffe066", 2.1);
-      }
-    }
-
-    function spawnPvoDeer() {
-      const roll = Math.random();
-      let kind = "standard";
-      let speed = 64 + Math.random() * 24;
-      let scale = 1.0;
-      let hp = 1;
-      let coat = "#9c5a2b";
-      let hatColor = null;
-
-      if (roll < 0.22) {
-        kind = "gnome_rider";
-        speed = 76 + Math.random() * 28;
-        scale = 1.02;
-        hp = 1;
-        coat = "#8d5524";
-        hatColor = Math.random() < 0.5 ? "#e63946" : "#2b8a3e";
-      } else if (roll < 0.42) {
-        kind = "fast";
-        speed = 112 + Math.random() * 34;
-        scale = 0.88;
-        hp = 1;
-        coat = "#b5651d";
-      } else if (roll < 0.58) {
-        kind = "heavy";
-        speed = 46 + Math.random() * 14;
-        scale = 1.22;
-        hp = 2;
-        coat = "#6b4226";
-      } else if (roll < 0.78) {
-        kind = "rudolph";
-        speed = 74 + Math.random() * 26;
-        scale = 1.0;
-        hp = 1;
-        coat = "#a85d2d";
-      }
-
-      const boost = Math.min(48, pvoState.score * 1.4);
-      pvoState.deer.push({
-        x: 404,
-        y: 28 + Math.random() * 116,
-        speed: speed + boost,
-        wave: Math.random() * Math.PI * 2,
-        amp: kind === "fast" ? 13 : (kind === "heavy" ? 4 : 8),
-        kind: kind,
-        scale: scale,
-        hp: hp,
-        maxHp: hp,
-        coat: coat,
-        hatColor: hatColor,
-        hitFlash: 0
+    const dinoCloseBtnEl = document.getElementById("dinoGameCloseBtn");
+    if (dinoCloseBtnEl) {
+      dinoCloseBtnEl.addEventListener("click", function () {
+        stopSantaRunner();
       });
     }
-
-    function drawPvoReindeer(g, d, ts) {
-      g.save();
-      g.translate(d.x, d.y);
-      g.scale(d.scale, d.scale);
-
-      const gallop = Math.sin(ts * 0.013 + d.wave) * 4;
-      g.strokeStyle = "#5c3317";
-      g.lineWidth = 2;
-      g.beginPath();
-      g.moveTo(-6, 4); g.lineTo(-11, 10 + gallop);
-      g.moveTo(6, 4); g.lineTo(12, 9 - gallop);
-      g.stroke();
-
-      g.fillStyle = d.hitFlash > 0 ? "#fff3b0" : d.coat;
-      g.beginPath();
-      g.ellipse(0, 0, 12, 6.2, 0, 0, Math.PI * 2);
-      g.fill();
-
-      if (d.kind === "heavy") {
-        g.strokeStyle = "#ffd166";
-        g.lineWidth = 1.5;
-        g.strokeRect(-7, -5, 14, 10);
-      }
-
-      g.fillStyle = d.hitFlash > 0 ? "#fff3b0" : d.coat;
-      g.beginPath();
-      g.ellipse(-10, -5, 6, 4.6, -0.25, 0, Math.PI * 2);
-      g.fill();
-
-      g.strokeStyle = "#f2d096";
-      g.lineWidth = 1.6;
-      g.beginPath();
-      g.moveTo(-10, -9); g.lineTo(-8, -17);
-      g.moveTo(-9, -13); g.lineTo(-14, -15);
-      g.moveTo(-8, -12); g.lineTo(-4, -16);
-      g.stroke();
-
-      const isRudolph = d.kind === "rudolph" || d.kind === "fast";
-      g.fillStyle = isRudolph ? "#ff3b5c" : "#3b2314";
-      g.beginPath();
-      g.arc(-16, -4.5, isRudolph ? 2.4 : 1.7, 0, Math.PI * 2);
-      g.fill();
-
-      if (d.kind === "gnome_rider") {
-        const bob = Math.sin(ts * 0.018 + d.wave) * 1.6;
-        g.save();
-        g.translate(1, -7 + bob);
-        g.fillStyle = "#1d4ed8";
-        g.beginPath();
-        g.ellipse(0, 0, 5.5, 4.5, 0, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = "#ffffff";
-        g.beginPath();
-        g.arc(-3.5, -2.5, 3.2, 0, Math.PI * 2);
-        g.fill();
-        g.fillStyle = d.hatColor || "#e63946";
-        g.beginPath();
-        g.moveTo(-5, -4);
-        g.lineTo(5, -4);
-        g.lineTo(7, -13);
-        g.closePath();
-        g.fill();
-        g.fillStyle = "#ffd166";
-        g.beginPath();
-        g.arc(7, -13, 2, 0, Math.PI * 2);
-        g.fill();
-        g.restore();
-      }
-
-      g.fillStyle = "#f5efe6";
-      g.beginPath();
-      g.arc(12, -1, 2.2, 0, Math.PI * 2);
-      g.fill();
-
-      g.restore();
+    function openDinoGame() {
+      if (typeof openSantaRunnerModal === "function") openSantaRunnerModal();
     }
-
-    function drawPvoTurret(g) {
-      const tx = pvoState.turretX;
-      const ty = pvoState.turretY;
-
-      g.save();
-      g.translate(tx - 34, ty);
-      g.fillStyle = "#1b6ec2";
-      roundRectPath(g, -7, -20, 14, 20, 4);
-      g.fill();
-      g.fillStyle = "#ffffff";
-      g.fillRect(-7, -4, 14, 4);
-      g.fillStyle = "#ffe3cf";
-      g.beginPath();
-      g.arc(0, -25, 5.5, 0, Math.PI * 2);
-      g.fill();
-      g.fillStyle = "#1971c2";
-      g.beginPath();
-      g.moveTo(-5.5, -28); g.lineTo(0, -35); g.lineTo(5.5, -28);
-      g.closePath();
-      g.fill();
-      g.restore();
-
-      g.save();
-      g.translate(tx, ty - 12);
-      g.rotate(pvoState.angle);
-      g.fillStyle = pvoState.reloadTimer > 0 ? "#5c636a" : "#343a40";
-      roundRectPath(g, -4, -3.5, 29, 7, 2);
-      g.fill();
-      g.fillStyle = pvoState.reloadTimer > 0 ? "#94a3b8" : "#ffd166";
-      g.fillRect(21, -4, 5, 8);
-      g.restore();
-
-      g.save();
-      g.translate(tx, ty);
-      g.fillStyle = "#37b24d";
-      g.beginPath();
-      g.arc(0, -10, 11, Math.PI, 0, false);
-      g.closePath();
-      g.fill();
-      g.fillStyle = "#2b8a3e";
-      roundRectPath(g, -18, -10, 36, 10, 3);
-      g.fill();
-      g.fillStyle = "#1f2937";
-      roundRectPath(g, -21, -4, 42, 8, 4);
-      g.fill();
-      g.fillStyle = "#ff595e";
-      g.beginPath();
-      g.arc(0, -5, 2.6, 0, Math.PI * 2);
-      g.fill();
-      g.restore();
-    }
-
-    function renderPvoFrame(ts) {
-      if (!pvoState.running) return;
-      pvoRafId = requestAnimationFrame(renderPvoFrame);
-
-      const c = document.getElementById("pvoCanvas");
-      if (!c) return;
-      const g = c.getContext("2d");
-      const Wc = 380, Hc = 220;
-      const gdpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      if (c.width !== Math.round(Wc * gdpr)) {
-        c.width = Math.round(Wc * gdpr);
-        c.height = Math.round(Hc * gdpr);
-      }
-      g.setTransform(gdpr, 0, 0, gdpr, 0, 0);
-
-      if (!pvoBgCache) pvoBgCache = buildPvoBgCache();
-
-      const dt = pvoLastTs ? Math.min(0.05, (ts - pvoLastTs) / 1000) : 0.016;
-      pvoLastTs = ts;
-
-      if (!pvoState.gameOver) {
-        if (pvoState.reloadTimer > 0) {
-          pvoState.reloadTimer = Math.max(0, pvoState.reloadTimer - dt);
-          updatePvoReloadUI();
-        }
-        pvoState.spawnTimer -= dt;
-        if (pvoState.spawnTimer <= 0) {
-          spawnPvoDeer();
-          pvoState.spawnTimer = Math.max(0.45, 1.25 - pvoState.score * 0.02) + Math.random() * 0.32;
-        }
-
-        const shells = pvoState.shells;
-        for (let i = 0; i < shells.length; i++) {
-          const sh = shells[i];
-          if (!sh.active) continue;
-          sh.x += sh.vx * dt;
-          sh.y += sh.vy * dt;
-          if (sh.x < -10 || sh.x > Wc + 20 || sh.y < -20 || sh.y > Hc + 10) {
-            sh.active = false;
-          }
-        }
-
-        const deerList = pvoState.deer;
-        for (let i = deerList.length - 1; i >= 0; i--) {
-          const d = deerList[i];
-          d.x -= d.speed * dt;
-          d.y += Math.sin(ts * 0.004 + d.wave) * d.amp * dt * 2.2;
-          if (d.hitFlash > 0) d.hitFlash = Math.max(0, d.hitFlash - dt);
-
-          let destroyed = false;
-          for (let j = 0; j < shells.length; j++) {
-            const sh = shells[j];
-            if (!sh.active) continue;
-            const dx = sh.x - d.x;
-            const dy = sh.y - d.y;
-            const hitR = 18 * d.scale;
-            if (dx * dx + dy * dy < hitR * hitR) {
-              sh.active = false;
-              d.hp -= 1;
-              d.hitFlash = 0.14;
-              if (d.hp <= 0) {
-                destroyed = true;
-                pvoState.score += d.kind === "heavy" ? 2 : 1;
-                if (pvoState.score > pvoBestScore) {
-                  pvoBestScore = pvoState.score;
-                  try { localStorage.setItem(PVO_BEST_KEY, String(pvoBestScore)); } catch (e) {}
-                }
-                updatePvoUI();
-                const burstCol = d.kind === "gnome_rider" ? "#6ee7b7" : "#ffe066";
-                for (let k = 0; k < 10; k++) {
-                  const a = Math.random() * Math.PI * 2;
-                  const sp = 35 + Math.random() * 85;
-                  spawnPvoParticle(d.x, d.y, Math.cos(a) * sp, Math.sin(a) * sp, 0.36, k % 2 === 0 ? burstCol : "#ff6b6b", 2.4);
-                }
-              } else {
-                spawnPvoParticle(sh.x, sh.y, 20, -20, 0.18, "#ffd166", 2.2);
-              }
-              break;
-            }
-          }
-
-          if (destroyed) {
-            deerList.splice(i, 1);
-            continue;
-          }
-
-          if (d.x < 18) {
-            deerList.splice(i, 1);
-            pvoState.lives = Math.max(0, pvoState.lives - 1);
-            updatePvoUI();
-            if (pvoState.lives <= 0) {
-              pvoState.gameOver = true;
-              updatePvoReloadUI();
-              const hintEl = document.getElementById("pvoHint");
-              if (hintEl) hintEl.textContent = "Граница прорвана! Нажми «Ещё раз» или Пробел.";
-              const btn = document.getElementById("pvoFireBtn");
-              if (btn) {
-                btn.classList.remove("reloading");
-                btn.textContent = "Ещё раз ↻";
-              }
-            }
-          }
-        }
-
-        const parts = pvoState.particles;
-        for (let i = 0; i < parts.length; i++) {
-          const p = parts[i];
-          if (!p.active) continue;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.life -= dt;
-          if (p.life <= 0) p.active = false;
-        }
-      }
-
-      g.drawImage(pvoBgCache, 0, 0);
-      for (let i = 0; i < pvoState.twinkles.length; i++) {
-        const tw = pvoState.twinkles[i];
-        const a = 0.25 + 0.55 * Math.abs(Math.sin(ts * 0.0026 + tw.phase));
-        g.fillStyle = "rgba(255, 250, 220," + a.toFixed(2) + ")";
-        g.fillRect(tw.x, tw.y, 1.8, 1.8);
-      }
-
-      for (let i = 0; i < pvoState.deer.length; i++) {
-        drawPvoReindeer(g, pvoState.deer[i], ts);
-      }
-
-      g.fillStyle = "#fff3b0";
-      g.strokeStyle = "#ff9f1c";
-      g.lineWidth = 1.4;
-      for (let i = 0; i < pvoState.shells.length; i++) {
-        const sh = pvoState.shells[i];
-        if (!sh.active) continue;
-        g.beginPath();
-        g.arc(sh.x, sh.y, sh.r, 0, Math.PI * 2);
-        g.fill();
-        g.stroke();
-      }
-
-      for (let i = 0; i < pvoState.particles.length; i++) {
-        const p = pvoState.particles[i];
-        if (!p.active) continue;
-        g.globalAlpha = Math.max(0, p.life / p.maxLife);
-        g.fillStyle = p.color;
-        g.fillRect(p.x - p.r * 0.5, p.y - p.r * 0.5, p.r, p.r);
-      }
-      g.globalAlpha = 1;
-
-      drawPvoTurret(g);
-
-      if (pvoState.gameOver) {
-        g.fillStyle = "rgba(8, 12, 26, 0.68)";
-        g.fillRect(0, 0, Wc, Hc);
-        g.fillStyle = "#ff6b6b";
-        g.font = "800 18px 'Segoe UI', system-ui, sans-serif";
-        g.textAlign = "center";
-        g.fillText("ГРАНИЦА ПРОРВАНА!", Wc * 0.5, 92);
-        g.fillStyle = "#fff";
-        g.font = "600 13px 'Segoe UI', system-ui, sans-serif";
-        g.fillText("Сбито: " + pvoState.score + "  •  Рекорд: " + pvoBestScore, Wc * 0.5, 118);
-        g.fillStyle = "#6ee7b7";
-        g.font = "600 11.5px 'Segoe UI', system-ui, sans-serif";
-        g.fillText("Нажми «Ещё раз» или Пробел", Wc * 0.5, 144);
-      }
-    }
-
-    function openPvoModal() {
-      const edisonWrap = document.getElementById("edisonGameWrap");
-      if (edisonWrap) edisonWrap.classList.remove("active");
-      const santaWrap = document.getElementById("santaRunnerWrap");
-      if (santaWrap) santaWrap.classList.remove("active");
+    function closeDinoGame() {
       if (typeof stopSantaRunner === "function") stopSantaRunner();
-
-      const textEl = document.getElementById("modalText");
-      if (textEl) {
-        textEl.classList.remove("edison-locked-fact");
-        textEl.textContent = "Дед Мороз встал за установку ПВО! Сбивай оленей и гномиков — не дай им прорвать границу.";
-      }
-
-      document.getElementById("modalBadge").textContent = "🎯 Секрет на ёлке";
-      document.getElementById("modalTitle").textContent = "Дед Мороз ПВО";
-
-      const pvoWrap = document.getElementById("pvoGameWrap");
-      if (pvoWrap) pvoWrap.classList.add("active");
-
-      modalBackdrop.classList.add("open");
-      resetPvoGame();
-      pvoLastTs = performance.now();
-      if (pvoRafId) cancelAnimationFrame(pvoRafId);
-      pvoRafId = requestAnimationFrame(renderPvoFrame);
     }
 
-    function stopPvoGame() {
-      pvoState.running = false;
-      if (pvoRafId) {
-        cancelAnimationFrame(pvoRafId);
-        pvoRafId = null;
-      }
-    }
 
-    const treePvoHotspotEl = document.getElementById("treePvoHotspot");
-    if (treePvoHotspotEl) {
-      treePvoHotspotEl.addEventListener("click", openPvoModal);
-      treePvoHotspotEl.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          openPvoModal();
-        }
-      });
-    }
-
-    const pvoCanvasEl = document.getElementById("pvoCanvas");
-    if (pvoCanvasEl) {
-      function updateAimFromPointer(e) {
-        const rect = pvoCanvasEl.getBoundingClientRect();
-        const scaleX = 380 / (rect.width || 380);
-        const scaleY = 220 / (rect.height || 220);
-        const cx = (e.clientX - rect.left) * scaleX;
-        const cy = (e.clientY - rect.top) * scaleY;
-        const dx = cx - pvoState.turretX;
-        const dy = cy - (pvoState.turretY - 12);
-        let ang = Math.atan2(dy, dx);
-        ang = Math.max(-1.48, Math.min(-0.08, ang));
-        pvoState.angle = ang;
-      }
-      pvoCanvasEl.addEventListener("pointermove", updateAimFromPointer);
-      pvoCanvasEl.addEventListener("pointerdown", function (e) {
-        e.preventDefault();
-        updateAimFromPointer(e);
-        firePvoShell();
-      });
-    }
-
-    const pvoFireBtnEl = document.getElementById("pvoFireBtn");
-    if (pvoFireBtnEl) {
-      pvoFireBtnEl.addEventListener("click", firePvoShell);
-    }
-
+    // Клавиатура для мини-игры "Подарки в камин"
     window.addEventListener("keydown", function (e) {
-      const wrap = document.getElementById("pvoGameWrap");
-      if (!wrap || !wrap.classList.contains("active")) return;
-      if (e.code === "ArrowUp" || e.code === "KeyW" || e.code === "ArrowLeft" || e.code === "KeyA") {
-        e.preventDefault();
-        pvoState.angle = Math.max(-1.48, pvoState.angle - 0.12);
-      } else if (e.code === "ArrowDown" || e.code === "KeyS" || e.code === "ArrowRight" || e.code === "KeyD") {
-        e.preventDefault();
-        pvoState.angle = Math.min(-0.08, pvoState.angle + 0.12);
-      } else if (e.code === "Space") {
-        e.preventDefault();
-        firePvoShell();
+      if (santaModal && santaModal.classList.contains("open")) {
+        if (e.code === "Space" || e.code === "ArrowDown") {
+          e.preventDefault();
+          if (!santaRunning && !santaGameOver) {
+            santaRunning = true;
+            document.getElementById("santaStartBtn").textContent = "Заново";
+          }
+          dropSantaGift();
+        }
       }
     });
+
+    updateMiniGameHighLabels();
+    rebuildGiftHotspots();
   </script>
 </body>
 </html>
