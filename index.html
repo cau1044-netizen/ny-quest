@@ -1680,7 +1680,7 @@ function initCloudSync() {
         state.foundCodes.push(codeNum);
         state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
         saveState();
-        updateHUD();
+        updateHUD()
         openModal("QR-код найден!", "Точка №" + codeNum + " засчитана", "Твой личный прогресс: " + state.foundCodes.length + " из " + TOTAL_PERSONAL_CODES + ".");
       } else {
         openModal("Уже отсканировано", "Точка №" + codeNum + " уже есть", "Этот QR-код уже засчитан в твой личный прогресс.");
@@ -1876,14 +1876,7 @@ document.getElementById("subGlobalBtn").addEventListener("click", function () {
 
 document.getElementById("resetBtn").addEventListener("click", function () {
   if (!window.confirm("Точно сбросить весь прогресс и голоса?")) return;
-  state = {
-    foundCodes: [],
-    globalTotal: 0,
-    votes: { ded: 0, santa: 0, choice: null },
-    edisonSolved: false,
-    santaDropHigh: 0,
-    dinoHigh: 0
-  };
+  state = { foundCodes: [], globalTotal: 0, votes: { ded: 0, santa: 0, choice: null }, edisonSolved: false };
   saveState();
   updateHUD();
 });
@@ -4070,7 +4063,6 @@ document.getElementById("resetBtn").addEventListener("click", function () {
           ctx.translate(pt.x, pt.y);
           ctx.scale(1.1, 1.1);
           ctx.fillStyle = "#ff8800";
-          ctx.beginPath();
           ctx.ellipse(0, 0, 6.5, 5.5, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.fillStyle = "#2d6a4f";
@@ -4082,6 +4074,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       }
 
       // Новогодний носок на ветке
+          ctx.beginPath();
       const sockPt = crownPt(-0.26, 0.38);
       ctx.save();
       ctx.translate(sockPt.x, sockPt.y);
@@ -6340,14 +6333,11 @@ document.getElementById("resetBtn").addEventListener("click", function () {
        MINI-GAMES ON THE TREE + FIREBASE GLOBAL HIGH SCORE SYNC
        ===================================================================== */
     function updateMiniGameHighLabels() {
-  const sh = document.getElementById("santaHighEl");
-  if (sh) sh.textContent = state.santaDropHigh || 0;
-  const db = document.getElementById("santaBestLabel");
-  if (db) {
-    const best = Math.max(santaBestScore || 0, state.dinoHigh || 0);
-    db.textContent = "Рекорд: " + best;
-  }
-}
+      const sh = document.getElementById("santaHighEl");
+      if (sh) sh.textContent = state.santaDropHigh || 0;
+      const dh = document.getElementById("dinoHighEl");
+      if (dh) dh.textContent = state.dinoHigh || 0;
+    }
 
     function saveSantaDropHigh(score) {
       if (score <= (state.santaDropHigh || 0)) return;
@@ -6417,8 +6407,6 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       };
     });
     let santaDropCooldown = 0;
-    const SANTA_DROP_COOLDOWN_MS = 450; // 0.45 сек между бросками
-    let santaLastDropTs = 0;
 
     function resetSantaGame() {
       santaScore = 0;
@@ -6487,14 +6475,9 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       }
     }
 
-   function dropSantaGift() {
-      if (!santaRunning || santaGameOver) return;
-
-      const now = performance.now();
-      if (now - santaLastDropTs < SANTA_DROP_COOLDOWN_MS) return;
-      if (santaGifts.length >= 2) return; // не больше 2 подарков в воздухе
-
-      santaLastDropTs = now;
+    function dropSantaGift() {
+      if (!santaRunning || santaGameOver || santaDropCooldown > 0) return;
+      santaDropCooldown = 14;
       const giftCols = ["#e63946", "#2a9d8f", "#f6c959", "#4cc9f0", "#9b5de5"];
       santaGifts.push({
         x: 92,
@@ -6508,37 +6491,131 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         done: false
       });
     }
-function drawSantaMiniFrame(ts) {
-      if (!sCtx || !santaCanvas) return;
+
+    function drawSantaMiniFrame(ts) {
+      if (!sCtx) return;
       const Wc = santaCanvas.width;
       const Hc = santaCanvas.height;
       const t = ts || 0;
 
-      try {
-        // Ночное зимнее небо с мягким градиентом
-        const sky = sCtx.createLinearGradient(0, 0, 0, Hc);
-        sky.addColorStop(0, "#050b1a");
-        sky.addColorStop(0.45, "#0f2244");
-        sky.addColorStop(0.78, "#1e3a63");
-        sky.addColorStop(1, "#32507a");
-        sCtx.fillStyle = sky;
-        sCtx.fillRect(0, 0, Wc, Hc);
+      // Ночное зимнее небо с мягким градиентом
+      const sky = sCtx.createLinearGradient(0, 0, 0, Hc);
+      sky.addColorStop(0, "#050b1a");
+      sky.addColorStop(0.45, "#0f2244");
+      sky.addColorStop(0.78, "#1e3a63");
+      sky.addColorStop(1, "#32507a");
+      sCtx.fillStyle = sky;
+      sCtx.fillRect(0, 0, Wc, Hc);
 
-        // Координаты саней объявляем заранее, чтобы избежать TDZ
-        const bob = Math.sin(t * 0.006) * 3.5;
-        const sleighX = 92;
-        const sleighY = 36 + bob;
+      // Лёгкое северное сияние
+      sCtx.save();
+      const auroraGrad = sCtx.createLinearGradient(0, 10, Wc, 95);
+      auroraGrad.addColorStop(0, "rgba(72, 202, 228, 0)");
+      auroraGrad.addColorStop(0.35, "rgba(82, 183, 136, 0.12)");
+      auroraGrad.addColorStop(0.65, "rgba(114, 239, 221, 0.10)");
+      auroraGrad.addColorStop(1, "rgba(72, 202, 228, 0)");
+      sCtx.fillStyle = auroraGrad;
+      sCtx.beginPath();
+      sCtx.moveTo(0, 75);
+      sCtx.quadraticCurveTo(120, 42 + Math.sin(t * 0.0008) * 10, 250, 66);
+      sCtx.quadraticCurveTo(370, 88 + Math.cos(t * 0.0007) * 9, Wc, 52);
+      sCtx.lineTo(Wc, 105);
+      sCtx.lineTo(0, 110);
+      sCtx.closePath();
+      sCtx.fill();
+      sCtx.restore();
 
-        // ... остальная отрисовка неба, звёзд, луны, холмов, ёлок, снега и домов ...
-        // В блоке отрисовки саней используйте sleighX и sleighY вместо sx и sy.
-      } catch (err) {
-        console.error("drawSantaMiniFrame error:", err);
-      } finally {
-        if (santaModal && santaModal.classList.contains("open")) {
-          santaRaf = requestAnimationFrame(drawSantaMiniFrame);
-        }
+      // Звёзды
+      santaStars.forEach(function (st) {
+        const a = 0.35 + 0.65 * Math.sin(t * st.tw + st.p);
+        sCtx.fillStyle = "rgba(255, 250, 220, " + a.toFixed(2) + ")";
+        sCtx.beginPath();
+        sCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        sCtx.fill();
+      });
+
+      // Луна с мягким свечением
+      const moonX = 418, moonY = 46;
+      const moonGlow = sCtx.createRadialGradient(moonX, moonY, 16, moonX, moonY, 54);
+      moonGlow.addColorStop(0, "rgba(255, 245, 204, 0.42)");
+      moonGlow.addColorStop(0.5, "rgba(255, 238, 173, 0.12)");
+      moonGlow.addColorStop(1, "rgba(255, 238, 173, 0)");
+      sCtx.fillStyle = moonGlow;
+      sCtx.beginPath();
+      sCtx.arc(moonX, moonY, 54, 0, Math.PI * 2);
+      sCtx.fill();
+
+      sCtx.fillStyle = "#fff5cc";
+      sCtx.beginPath();
+      sCtx.arc(moonX, moonY, 21, 0, Math.PI * 2);
+      sCtx.fill();
+      // Лёгкие кратеры
+      sCtx.fillStyle = "rgba(220, 200, 150, 0.25)";
+      sCtx.beginPath(); sCtx.arc(moonX - 7, moonY - 5, 4, 0, Math.PI * 2); sCtx.fill();
+      sCtx.beginPath(); sCtx.arc(moonX + 6, moonY + 6, 3, 0, Math.PI * 2); sCtx.fill();
+
+      const groundY = Hc - 22;
+
+      // Дальние заснеженные холмы
+      const hillShift = (t * 0.015) % Wc;
+      sCtx.fillStyle = "rgba(28, 49, 82, 0.72)";
+      sCtx.beginPath();
+      sCtx.moveTo(0, groundY);
+      for (let x = -40; x <= Wc + 60; x += 40) {
+        const wy = groundY - 46 - Math.sin((x + hillShift) * 0.014) * 18 - Math.cos((x + hillShift) * 0.025) * 9;
+        sCtx.lineTo(x, wy);
       }
-    }
+      sCtx.lineTo(Wc, groundY);
+      sCtx.closePath();
+      sCtx.fill();
+
+      // Ближние силуэты ёлок
+      sCtx.fillStyle = "#162d47";
+      for (let i = 0; i < 10; i++) {
+        const tx = ((i * 64 - (t * 0.04)) % (Wc + 80) + (Wc + 80)) % (Wc + 80) - 40;
+        const th = 22 + (i % 3) * 10;
+        sCtx.beginPath();
+        sCtx.moveTo(tx, groundY - th);
+        sCtx.lineTo(tx - 11, groundY);
+        sCtx.lineTo(tx + 11, groundY);
+        sCtx.closePath();
+        sCtx.fill();
+      }
+
+      // Снежная земля с сугробами
+      const snowGrad = sCtx.createLinearGradient(0, groundY - 4, 0, Hc);
+      snowGrad.addColorStop(0, "#eef5ff");
+      snowGrad.addColorStop(1, "#c7daf2");
+      sCtx.fillStyle = snowGrad;
+      sCtx.fillRect(0, groundY, Wc, 22);
+      sCtx.fillStyle = "rgba(255,255,255,0.6)";
+      for (let i = 0; i < 8; i++) {
+        const sx0 = ((i * 75 - (t * 0.06)) % (Wc + 90) + (Wc + 90)) % (Wc + 90) - 45;
+        sCtx.beginPath();
+        sCtx.ellipse(sx0, groundY + 1, 28, 4, 0, 0, Math.PI * 2);
+        sCtx.fill();
+      }
+
+      // Обновление логики
+      if (santaRunning && !santaGameOver) {
+        if (santaDropCooldown > 0) santaDropCooldown--;
+
+        // Движение домов и дым из труб
+        santaHouses.forEach(function (h) {
+          h.x -= santaSpeed;
+          h.smokeT += 0.09;
+          if (!h.delivered && Math.random() < 0.14) {
+            santaSmoke.push({
+              x: h.x + h.chimXOffset + h.chimW * 0.5 + (Math.random() - 0.5) * 6,
+              y: groundY - h.h - h.chimH - 2,
+              r: 3.5 + Math.random() * 2.5,
+              vx: -0.35 - santaSpeed * 0.18,
+              vy: -0.55 - Math.random() * 0.35,
+              a: 0.42
+            });
+          }
+        });
+
         // Проверка пропущенных каминов
         santaHouses.forEach(function (h) {
           if (!h.delivered && h.x + h.w < 40) {
@@ -6554,11 +6631,11 @@ function drawSantaMiniFrame(ts) {
           }
         });
 
-        // Удаление ушедших и спавн новых домов
         santaHouses = santaHouses.filter(function (h) { return h.x + h.w > -50; });
         const lastH = santaHouses[santaHouses.length - 1];
-        if (!lastH || lastH.x < Wc - 115) {
-          const nextX = (lastH ? lastH.x + lastH.w : Wc) + 88 + Math.random() * 68;
+        const canvasW = santaCanvas ? santaCanvas.width : 600;
+        if (!lastH || lastH.x < canvasW - 115) {
+          const nextX = (lastH ? lastH.x + lastH.w : canvasW) + 88 + Math.random() * 68;
           santaHouses.push(makeSantaHouse(nextX));
         }
 
@@ -6592,7 +6669,8 @@ function drawSantaMiniFrame(ts) {
             spawnSantaBurst(g.x, groundY - 6, "#ff6b6b");
           }
         });
-       
+        santaGifts = santaGifts.filter(function (g) { return !g.done; });
+      }
 
       // Дым из труб
       for (let i = santaSmoke.length - 1; i >= 0; i--) {
@@ -6619,7 +6697,8 @@ function drawSantaMiniFrame(ts) {
         sCtx.fillStyle = h.delivered ? "#45c4b0" : "#b05141";
         sCtx.fillRect(chimX - 2, chimY - 2, h.chimW + 4, 4);
         sCtx.fillStyle = "#f2f6fc";
-        roundRectPath(sCtx, chimX - 3, chimY - 5, h.chimW + 6, 5, 2);
+        sCtx.beginPath();
+        sCtx.roundRect(chimX - 3, chimY - 5, h.chimW + 6, 5, 2);
         sCtx.fill();
 
         // Корпус дома + окантовка
@@ -6633,7 +6712,8 @@ function drawSantaMiniFrame(ts) {
         const dw = 14, dh = 22;
         const dx = h.x + h.w * 0.5 - dw * 0.5;
         sCtx.fillStyle = "#3a2216";
-        roundRectPath(sCtx, dx, groundY - dh, dw, dh, 4);
+        sCtx.beginPath();
+        sCtx.roundRect(dx, groundY - dh, dw, dh, [5, 5, 0, 0]);
         sCtx.fill();
         sCtx.fillStyle = "#ffd166";
         sCtx.beginPath();
@@ -6676,14 +6756,6 @@ function drawSantaMiniFrame(ts) {
           sCtx.moveTo(wx + 8, wy); sCtx.lineTo(wx + 8, wy + 16);
           sCtx.moveTo(wx, wy + 8); sCtx.lineTo(wx + 16, wy + 8);
           sCtx.stroke();
-          // Индикатор перезарядки подарка
-      const cdProgress = Math.min(1, (performance.now() - santaLastDropTs) / SANTA_DROP_COOLDOWN_MS);
-      if (cdProgress < 1 && santaRunning && !santaGameOver) {
-        sCtx.fillStyle = "rgba(0,0,0,0.45)";
-        sCtx.fillRect(sx - 20, sy + 20, 40, 4);
-        sCtx.fillStyle = "#f6c959";
-        sCtx.fillRect(sx - 20, sy + 20, 40 * cdProgress, 4);
-      }
         });
       });
 
@@ -6693,7 +6765,8 @@ function drawSantaMiniFrame(ts) {
         sCtx.translate(g.x, g.y);
         sCtx.rotate(g.rot);
         sCtx.fillStyle = g.col;
-        roundRectPath(sCtx, -g.w * 0.5, -g.h * 0.5, g.w, g.h, 2);
+        sCtx.beginPath();
+        sCtx.roundRect(-g.w * 0.5, -g.h * 0.5, g.w, g.h, 2);
         sCtx.fill();
         sCtx.fillStyle = "#fff3b0";
         sCtx.fillRect(-2, -g.h * 0.5, 4, g.h);
@@ -6729,7 +6802,8 @@ function drawSantaMiniFrame(ts) {
 
       // Сани
       sCtx.fillStyle = "#9c1d24";
-      roundRectPath(sCtx, sx - 28, sy - 5, 52, 16, 6);
+      sCtx.beginPath();
+      sCtx.roundRect(sx - 28, sy - 5, 52, 16, 6);
       sCtx.fill();
       sCtx.fillStyle = "#d62828";
       sCtx.fillRect(sx - 24, sy - 5, 44, 4);
@@ -6855,6 +6929,7 @@ function drawSantaMiniFrame(ts) {
 
       if (santaModal.classList.contains("open")) {
         santaRaf = requestAnimationFrame(drawSantaMiniFrame);
+      }
     }
 
     function openSantaGame() {
@@ -7491,15 +7566,14 @@ function drawSantaMiniFrame(ts) {
       }
       g.setTransform(gameDpr, 0, 0, gameDpr, 0, 0);
 
-      const rawDt = santaLastTs ? (ts - santaLastTs) / 1000 : 0.016;
-      const dt = Math.max(0.001, Math.min(0.05, Number.isFinite(rawDt) ? rawDt : 0.016));
+      const dt = santaLastTs ? Math.min(0.05, (ts - santaLastTs) / 1000) : 0.016;
       santaLastTs = ts;
 
       if (!santaGame.gameOver) {
         // Прогрессивное ускорение по мере набора очков
         const baseSpeed = 235;
-        const safeScore = Math.max(0, santaGame.score);
-        santaGame.speed = Math.min(540, baseSpeed + safeScore * 0.42 + Math.pow(safeScore, 1.15) * 0.08);        santaGame.speedLevel = santaGame.speed / baseSpeed;
+        santaGame.speed = Math.min(540, baseSpeed + santaGame.score * 0.42 + Math.pow(santaGame.score, 1.15) * 0.08);
+        santaGame.speedLevel = santaGame.speed / baseSpeed;
         santaGame.score += dt * (13 + santaGame.speedLevel * 3);
         updateSantaScoreUI();
 
@@ -7724,29 +7798,52 @@ function drawSantaMiniFrame(ts) {
     }
 
     function openSantaRunnerModal() {
-  const dgModal = document.getElementById("dinoGameModal");
-  if (dgModal) dgModal.classList.add("open");
+      const dgModal = document.getElementById("dinoGameModal");
+      if (dgModal) dgModal.classList.add("open");
+      const edisonWrap = document.getElementById("edisonGameWrap");
+      if (edisonWrap) edisonWrap.classList.remove("active");
 
-  const santaWrap = document.getElementById("santaRunnerWrap");
-  if (santaWrap) santaWrap.classList.add("active");
+      const textEl = document.getElementById("modalText");
+      if (textEl) {
+        textEl.classList.remove("edison-locked-fact");
+        textEl.textContent = "Помоги синему Деду Морозу перепрыгнуть все препятствия, пока Санта кружит в небе на санях!";
+      }
 
-  resetSantaRunner();
-  santaLastTs = performance.now();
-  if (santaRafId) cancelAnimationFrame(santaRafId);
-  santaRafId = requestAnimationFrame(renderSantaRunnerFrame);
-}
+      document.getElementById("modalBadge").textContent = "❄️ Секрет на ёлке";
+      document.getElementById("modalTitle").textContent = "Забег Деда Мороза";
+
+      const santaWrap = document.getElementById("santaRunnerWrap");
+      if (santaWrap) santaWrap.classList.add("active");
+
+      modalBackdrop.classList.add("open");
+      resetSantaRunner();
+      santaLastTs = performance.now();
+      if (santaRafId) cancelAnimationFrame(santaRafId);
+      santaRafId = requestAnimationFrame(renderSantaRunnerFrame);
+    }
 
     function stopSantaRunner() {
-  const dgModal = document.getElementById("dinoGameModal");
-  if (dgModal) dgModal.classList.remove("open");
-  const santaWrap = document.getElementById("santaRunnerWrap");
-  if (santaWrap) santaWrap.classList.remove("active");
-  santaGame.running = false;
-  if (santaRafId) {
-    cancelAnimationFrame(santaRafId);
-    santaRafId = null;
-  }
-}
+      const dgModal = document.getElementById("dinoGameModal");
+      if (dgModal) dgModal.classList.remove("open");
+      santaGame.running = false;
+      if (santaRafId) {
+        cancelAnimationFrame(santaRafId);
+        santaRafId = null;
+      }
+    }
+
+    const treeCandyHotspotEl = document.getElementById("treeCandyHotspot");
+    if (treeCandyHotspotEl) {
+      treeCandyHotspotEl.addEventListener("click", function () {
+        openSantaRunnerModal();
+      });
+      treeCandyHotspotEl.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openSantaRunnerModal();
+        }
+      });
+    }
 
     const santaCanvasEl = document.getElementById("santaRunnerCanvas");
     if (santaCanvasEl) {
