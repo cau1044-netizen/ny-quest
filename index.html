@@ -1062,7 +1062,6 @@
           <div class="progress-fill personal" id="personalFill"></div>
         </div>
         <div class="hud-sub" id="personalHint">Ищи QR-коды по школе и сканируй их!</div>
-        <button class="candy-btn" id="candyBtn">Показать купон на конфету</button>
       </div>
 
       <div class="hud-card" data-hud-index="1">
@@ -1372,9 +1371,7 @@ function initCloudSync() {
       if (e.target === modalBackdrop) closeModal();
     });
 
-    document.getElementById("candyBtn").addEventListener("click", function () {
-      openModal("Квест пройден • 5 / 5", "Купон на конфету", "Покажи этот экран ведущим или учителю — ты нашёл все 5 новогодних QR-кодов по школе!");
-    });
+
 
     /* ===== TOP HUD CAROUSEL CONTROLS ===== */
     const hudCarousel = document.getElementById("hudCarousel");
@@ -1527,11 +1524,9 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       const candyBtn = document.getElementById("candyBtn");
       const personalHint = document.getElementById("personalHint");
       if (personalDone >= TOTAL_PERSONAL_CODES) {
-        personalHint.textContent = "Все 5 QR-кодов найдены!";
-        candyBtn.classList.add("visible");
+        personalHint.textContent = "Вы нашли все QR-коды!";
       } else {
         personalHint.textContent = "Осталось найти: " + (TOTAL_PERSONAL_CODES - personalDone) + " шт.";
-        candyBtn.classList.remove("visible");
       }
 
       const maxGlobal = MAX_GLOBAL;
