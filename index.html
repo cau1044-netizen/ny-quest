@@ -5,6 +5,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Новогодняя 3D-комната — Школьный квест</title>
   <style>
+    .vote-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 0 auto 10px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  background: rgba(246, 201, 89, 0.14);
+  border: 1px solid rgba(246, 201, 89, 0.4);
+}
+
+.vote-winner-banner {
+  display: none;
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff8d6;
+  background: linear-gradient(135deg, rgba(246, 201, 89, 0.28), rgba(220, 53, 69, 0.28));
+  border: 1px solid var(--gold);
+}
+
+.vote-winner-banner.visible {
+  display: block;
+}
     :root {
       --gold: #f6c959;
       --panel-bg: rgba(18, 13, 24, 0.84);
@@ -884,17 +915,17 @@
     }
 
     .voting-card {
-      pointer-events: auto;
-      width: 100%;
-      max-width: 560px;
-      background: rgba(18, 13, 26, 0.92);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      border: 1.5px solid var(--panel-border);
-      border-radius: 20px;
-      padding: 14px 16px;
-      box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.65);
-    }
+  pointer-events: auto;
+  width: 100%;
+  max-width: 560px;
+  background: rgba(18, 13, 26, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1.5px solid var(--panel-border);
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 -10px 32px rgba(0, 0, 0, 0.65);
+}
 
     .voting-heading {
       font-size: 16px;
@@ -1051,43 +1082,32 @@
 </head>
 <body>
 
-  <div class="hud-wrap">
-    <header class="hud" id="hudCarousel">
-      <div class="hud-card" data-hud-index="0">
-        <div class="hud-title">
-          <span>Личный прогресс</span>
-          <span id="personalCount">0 / 5</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill personal" id="personalFill"></div>
-        </div>
-        <div class="hud-sub" id="personalHint">Ищи QR-коды по школе и сканируй их!</div>
+<div class="hud-wrap">
+  <header class="hud" id="hudCarousel">
+    <div class="hud-card" data-hud-index="1">
+      <div class="hud-title">
+        <span>Общий прогресс школы</span>
+        <span id="globalCount">0 / 50</span>
       </div>
-
-      <div class="hud-card" data-hud-index="1">
-        <div class="hud-title">
-          <span>Общий прогресс школы</span>
-          <span id="globalCount">0 / 50</span>
-        </div>
-        <div class="progress-bar">
-          <div class="progress-fill global" id="globalFill"></div>
-        </div>
-        <div class="hud-sub" id="globalHint">Каждые 8 активаций открывают подарок с фактом под ёлкой.</div>
+      <div class="progress-bar">
+        <div class="progress-fill global" id="globalFill"></div>
       </div>
-    </header>
-
-    <div class="hud-pager" id="hudPager">
-      <button class="hud-arrow" id="hudPrev" aria-label="Предыдущая задача">‹</button>
-      <div class="hud-dots">
-        <button class="hud-dot active" data-dot="0" aria-label="Личный прогресс"></button>
-        <button class="hud-dot" data-dot="1" aria-label="Общий прогресс"></button>
-      </div>
-      <button class="hud-arrow" id="hudNext" aria-label="Следующая задача">›</button>
+      <div class="hud-sub" id="globalHint">Каждые 8 активаций открывают подарок с фактом под ёлкой.</div>
     </div>
-  </div>
+  </header>
+</div>
 
-  <canvas id="roomCanvas"></canvas>
-  <div class="gifts-layer" id="giftsLayer"></div>
+  <nav class="hud-pager" id="hudPager" aria-label="Переключение карточек прогресса">
+    <button class="hud-arrow" id="hudPrevBtn" type="button" aria-label="Предыдущая карточка">‹</button>
+    <div class="hud-dots">
+      <button class="hud-dot active" type="button" data-hud-target="0" aria-label="Карточка 1"></button>
+    </div>
+    <button class="hud-arrow" id="hudNextBtn" type="button" aria-label="Следующая карточка">›</button>
+  </nav>
+</div>
+
+<canvas id="roomCanvas"></canvas>
+<div class="gifts-layer" id="giftsLayer"></div>
   <div class="door-hotspot" id="doorHotspot" role="button" tabindex="0" aria-label="Открыть дверь в другую комнату">
     <div class="door-tag">🚪 В гостиную</div>
   </div>
@@ -1097,24 +1117,31 @@
     <div class="voting-room-badge">Тайная комната</div>
   </div>
 
-  <section class="voting-dock" aria-label="Голосование">
-    <div class="voting-card">
-      <div class="voting-heading">За кого вы голосуете?</div>
-      <div class="voting-sub" id="votingSub">Дед Мороз и Санта спорят за столом — выбери своего фаворита!</div>
-      <div class="voting-options">
-        <button class="vote-btn ded" id="voteDedBtn" type="button">
-          <span class="vote-name">❄️ Дед Мороз</span>
-          <div class="vote-bar-wrap"><div class="vote-bar-fill ded" id="voteDedBar"></div></div>
-          <span class="vote-stats" id="voteDedStats">0 голосов (50%)</span>
-        </button>
-        <button class="vote-btn santa" id="voteSantaBtn" type="button">
-          <span class="vote-name">🎅 Санта-Клаус</span>
-          <div class="vote-bar-wrap"><div class="vote-bar-fill santa" id="voteSantaBar"></div></div>
-          <span class="vote-stats" id="voteSantaStats">0 голосов (50%)</span>
-        </button>
-      </div>
+ <section class="voting-dock" aria-label="Голосование">
+  <div class="voting-card">
+    <div class="vote-timer-pill" id="voteTimerPill">⏱ Ожидание 1-го голоса (01:30)</div>
+    <div class="voting-heading">За кого вы голосуете?</div>
+    <div class="voting-sub" id="votingSub">Дед Мороз и Санта спорят за столом — выбери своего фаворита!</div>
+    <div class="voting-options">
+  <button class="vote-btn ded" id="voteDedBtn" type="button">
+    <span class="vote-name">❄ Дед Мороз</span>
+    <div class="vote-bar-wrap">
+      <div class="vote-bar-fill ded" id="voteDedBar"></div>
     </div>
-  </section>
+    <span class="vote-stats" id="voteDedStats">0 гол. (50%)</span>
+  </button>
+
+  <button class="vote-btn santa" id="voteSantaBtn" type="button">
+    <span class="vote-name">🎅 Санта-Клаус</span>
+    <div class="vote-bar-wrap">
+      <div class="vote-bar-fill santa" id="voteSantaBar"></div>
+    </div>
+    <span class="vote-stats" id="voteSantaStats">0 гол. (50%)</span>
+  </button>
+</div>
+    <div class="vote-winner-banner" id="voteWinnerBanner"></div>
+  </div>
+</section>
 
   <div class="room-fade" id="roomFade"></div>
 
@@ -1160,15 +1187,15 @@
   </div>
 
  <div class="dev-wrap">
-    <div class="dev-dock" id="devDock">
-      <span>Тест для разработки:</span>
-      <button class="dev-btn" id="simPersonalBtn">+1 личный QR</button>
-      <button class="dev-btn" id="simGlobalBtn">+5 общих QR</button>
-      <button class="dev-btn" id="subGlobalBtn">-1 общий QR</button>
-      <button class="dev-btn" id="resetBtn">Сбросить</button>
-    </div>
-    <button class="dev-toggle" id="devToggleBtn" type="button" aria-label="Служебный вход"></button>
+  <div class="dev-dock" id="devDock">
+    <span>Тест для разработки:</span>
+    <button class="dev-btn" id="simGlobalBtn">+5 общих QR</button>
+    <button class="dev-btn" id="subGlobalBtn">-1 общий QR</button>
+    <button class="dev-btn" id="resetVotesBtn">Сброс голосования</button>
+    <button class="dev-btn" id="resetBtn">Сбросить всё</button>
   </div>
+  <button class="dev-toggle" id="devToggleBtn" type="button" aria-label="Служебный вход"></button>
+</div>
   <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
@@ -1195,7 +1222,6 @@
 </script>
 
   <script>
-    const TOTAL_PERSONAL_CODES = 5;
     const STEP_PER_GIFT = 8;
 
     const GIFTS_DATA = [
@@ -1213,7 +1239,6 @@
 
     function loadState() {
   const fallback = {
-    foundCodes: [],
     globalTotal: 0,
     votes: { ded: 0, santa: 0, choice: null },
     edisonSolved: false
@@ -1224,7 +1249,6 @@
     if (!raw) return fallback;
 
     const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed.foundCodes)) parsed.foundCodes = [];
     if (typeof parsed.globalTotal !== "number") parsed.globalTotal = 0;
     parsed.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, parsed.globalTotal));
     if (!parsed.votes || typeof parsed.votes !== "object") {
@@ -1247,23 +1271,21 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {}
 
-  if (typeof dbRef !== "undefined" && dbRef) {
+ if (typeof dbRef !== "undefined" && dbRef) {
     try {
       dbRef.update({
-        globalTotal: state.globalTotal,
-        "votes/ded": (state.votes && state.votes.ded) || 0,
-        "votes/santa": (state.votes && state.votes.santa) || 0
+        globalTotal: state.globalTotal
       });
     } catch (e) {}
   }
 }
-
 function initCloudSync() {
   if (typeof dbRef === "undefined" || !dbRef) return;
 
   dbRef.on("value", function (snapshot) {
-    const cloud = snapshot.val();
-    if (!cloud) return;
+  const cloud = snapshot.val();
+  syncVoteTimerFromCloud(cloud);
+  if (!cloud) return;
 
     if (typeof cloud.globalTotal === "number") {
       state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, cloud.globalTotal));
@@ -1272,8 +1294,8 @@ function initCloudSync() {
     if (cloud.votes && typeof cloud.votes === "object") {
       const myChoice = state.votes ? state.votes.choice : null;
       state.votes = {
-        ded: typeof cloud.votes.ded === "number" ? cloud.votes.ded : 0,
-        santa: typeof cloud.votes.santa === "number" ? cloud.votes.santa : 0,
+        ded: Number(cloud.votes.ded) || 0,
+        santa: Number(cloud.votes.santa) || 0,
         choice: myChoice
       };
     }
@@ -1306,19 +1328,23 @@ function initCloudSync() {
     function checkUrlCode() {
   const params = new URLSearchParams(window.location.search);
 
-  const codeParam = params.get("code");
-  if (codeParam) {
-    const codeNum = parseInt(codeParam, 10);
-    if (codeNum >= 1 && codeNum <= TOTAL_PERSONAL_CODES) {
-      if (!state.foundCodes.includes(codeNum)) {
-        state.foundCodes.push(codeNum);
-        state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
-        saveState();
-        updateHUD()
-        openModal("QR-код найден!", "Точка №" + codeNum + " засчитана", "Твой личный прогресс: " + state.foundCodes.length + " из " + TOTAL_PERSONAL_CODES + ".");
-      } else {
-        openModal("Уже отсканировано", "Точка №" + codeNum + " уже есть", "Этот QR-код уже засчитан в твой личный прогресс.");
-      }
+  const qrParam = params.get("qr");
+  if (qrParam === "event") {
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = sessionStorage.getItem("ny_event_qr_counted") === "1";
+    } catch (e) {}
+
+    if (!alreadyCounted) {
+      state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
+      try {
+        sessionStorage.setItem("ny_event_qr_counted", "1");
+      } catch (e) {}
+      saveState();
+      if (typeof updateHUD === "function") updateHUD();
+      openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы обновлён.");
+    } else {
+      openModal("Уже засчитано", "Этот QR-код уже учтён", "Общий прогресс школы уже обновлён в этой сессии.");
     }
   }
 
@@ -1328,7 +1354,7 @@ function initCloudSync() {
     devDock.classList.add("open");
   }
 
-  if (codeParam || adminParam) {
+  if (qrParam || adminParam) {
     try {
       window.history.replaceState({}, "", window.location.pathname);
     } catch (e) {}
@@ -1365,41 +1391,13 @@ function initCloudSync() {
       const wrap = document.getElementById("edisonGameWrap");
       if (wrap) wrap.classList.remove("active");
     }
-
     document.getElementById("modalClose").addEventListener("click", closeModal);
-    modalBackdrop.addEventListener("click", function (e) {
-      if (e.target === modalBackdrop) closeModal();
-    });
-
 
 
     /* ===== TOP HUD CAROUSEL CONTROLS ===== */
     const hudCarousel = document.getElementById("hudCarousel");
     const hudDots = Array.from(document.querySelectorAll(".hud-dot"));
     let activeHudIdx = 0;
-
-    function scrollToHudCard(idx) {
-      activeHudIdx = Math.max(0, Math.min(1, idx));
-      const card = hudCarousel.children[activeHudIdx];
-      if (card) {
-        hudCarousel.scrollTo({ left: card.offsetLeft - 12, behavior: "smooth" });
-      }
-      hudDots.forEach(function (d, i) {
-        d.classList.toggle("active", i === activeHudIdx);
-      });
-    }
-
-    document.getElementById("hudPrev").addEventListener("click", function () {
-      scrollToHudCard(activeHudIdx - 1);
-    });
-    document.getElementById("hudNext").addEventListener("click", function () {
-      scrollToHudCard(activeHudIdx + 1);
-    });
-    hudDots.forEach(function (dot) {
-      dot.addEventListener("click", function () {
-        scrollToHudCard(parseInt(dot.getAttribute("data-dot"), 10));
-      });
-    });
 
     hudCarousel.addEventListener("scroll", function () {
       const w = hudCarousel.clientWidth || 1;
@@ -1484,18 +1482,6 @@ function initCloudSync() {
       devDock.classList.add("open");
     });
 
-document.getElementById("simPersonalBtn").addEventListener("click", function () {
-  for (let i = 1; i <= TOTAL_PERSONAL_CODES; i++) {
-    if (!state.foundCodes.includes(i)) {
-      state.foundCodes.push(i);
-      state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
-      break;
-    }
-  }
-  saveState();
-  updateHUD();
-});
-
 document.getElementById("simGlobalBtn").addEventListener("click", function () {
   state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 5);
   saveState();
@@ -1510,24 +1496,13 @@ document.getElementById("subGlobalBtn").addEventListener("click", function () {
 
 document.getElementById("resetBtn").addEventListener("click", function () {
   if (!window.confirm("Точно сбросить весь прогресс и голоса?")) return;
-  state = { foundCodes: [], globalTotal: 0, votes: { ded: 0, santa: 0, choice: null }, edisonSolved: false };
+  state = { globalTotal: 0, votes: { ded: 0, santa: 0, choice: null }, edisonSolved: false };
   saveState();
   updateHUD();
 });
 
 
     function updateHUD() {
-      const personalDone = state.foundCodes.length;
-      document.getElementById("personalCount").textContent = personalDone + " / " + TOTAL_PERSONAL_CODES;
-      document.getElementById("personalFill").style.width = Math.min(100, (personalDone / TOTAL_PERSONAL_CODES) * 100) + "%";
-
-      const candyBtn = document.getElementById("candyBtn");
-      const personalHint = document.getElementById("personalHint");
-      if (personalDone >= TOTAL_PERSONAL_CODES) {
-        personalHint.textContent = "Вы нашли все QR-коды!";
-      } else {
-        personalHint.textContent = "Осталось найти: " + (TOTAL_PERSONAL_CODES - personalDone) + " шт.";
-      }
 
       const maxGlobal = MAX_GLOBAL;
       document.getElementById("globalCount").textContent = state.globalTotal + " / " + maxGlobal;
@@ -3873,16 +3848,279 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     document.getElementById("backRoomBtn").addEventListener("click", function () {
       switchRoom("main");
     });
+    const VOTE_DURATION_MS = 90000; // 1.5 минуты
+
+let voteTimerMeta = {
+  startedAt: null,
+  durationMs: VOTE_DURATION_MS,
+  finished: false,
+  winner: null
+};
+
+let serverTimeOffsetMs = 0;
+if (typeof firebase !== "undefined" && firebase.database) {
+  firebase.database().ref(".info/serverTimeOffset").on("value", function (snap) {
+    serverTimeOffsetMs = Number(snap.val()) || 0;
+  });
+}
+
+let dedStandProgress = 0;
+let santaStandProgress = 0;
+const confettiParticles = [];
+
+function spawnConfettiBurst(count) {
+  const palette = ["#ffd166", "#ff595e", "#4cc9f0", "#8ac926", "#ff9f1c", "#ffffff"];
+  for (let i = 0; i < count; i++) {
+    confettiParticles.push({
+      x: Math.random() * W,
+      y: -20 - Math.random() * H * 0.5,
+      w: 6 + Math.random() * 6,
+      h: 4 + Math.random() * 5,
+      vy: 1.8 + Math.random() * 3.2,
+      vx: (Math.random() - 0.5) * 2.2,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.18,
+      color: palette[i % palette.length],
+      phase: Math.random() * Math.PI * 2
+    });
+  }
+}
+
+function updateAndDrawConfetti(time) {
+  if (!confettiParticles.length) return;
+  for (let i = confettiParticles.length - 1; i >= 0; i--) {
+    const p = confettiParticles[i];
+    p.y += p.vy;
+    p.x += p.vx + Math.sin(time * 0.004 + p.phase) * 0.9;
+    p.rot += p.vRot;
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    ctx.fillRect(-p.w * 0.5, -p.h * 0.5, p.w, p.h);
+    ctx.restore();
+
+    if (p.y > H + 30) {
+      confettiParticles.splice(i, 1);
+    }
+  }
+}
+
+function getVoteRemainingMs() {
+  if (!voteTimerMeta.startedAt) return VOTE_DURATION_MS;
+  const nowServer = Date.now() + serverTimeOffsetMs;
+  return Math.max(0, (voteTimerMeta.startedAt + (voteTimerMeta.durationMs || VOTE_DURATION_MS)) - nowServer);
+}
+
+function formatMMSS(ms) {
+  const totalSec = Math.ceil(ms / 1000);
+  const m = Math.floor(totalSec / 60);
+  const s = totalSec % 60;
+  return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function computeWinner() {
+  const ded = (state.votes && state.votes.ded) || 0;
+  const santa = (state.votes && state.votes.santa) || 0;
+  if (ded === santa) return "draw";
+  return santa > ded ? "santa" : "ded";
+}
+
+function ensureVoteTimerStartedInCloud() {
+  if (!voteTimerMeta.startedAt) {
+  voteTimerMeta.startedAt = Date.now();
+  voteTimerMeta.finished = false;
+  voteTimerMeta.winner = null;
+}
+  if (typeof dbRef === "undefined" || !dbRef) {
+    if (!voteTimerMeta.startedAt) {
+      voteTimerMeta.startedAt = Date.now();
+      voteTimerMeta.finished = false;
+      voteTimerMeta.winner = null;
+    }
+    return;
+  }
+
+  dbRef.child("voteTimer").transaction(function (curr) {
+    if (curr && curr.startedAt) return curr; // уже запущен 1-м голосом
+    return {
+      startedAt: firebase.database.ServerValue.TIMESTAMP,
+      durationMs: VOTE_DURATION_MS,
+      finished: false,
+      winner: null
+    };
+  });
+}
+
+// Вызывай в initCloudSync() внутри dbRef.on("value", ...)
+function syncVoteTimerFromCloud(cloud) {
+  const prevWinner = voteTimerMeta.winner;
+  if (cloud && cloud.voteTimer) {
+    voteTimerMeta = {
+      startedAt: cloud.voteTimer.startedAt || null,
+      durationMs: Number(cloud.voteTimer.durationMs) || VOTE_DURATION_MS,
+      finished: !!cloud.voteTimer.finished,
+      winner: cloud.voteTimer.winner || null
+    };
+    if (voteTimerMeta.finished && voteTimerMeta.winner && voteTimerMeta.winner !== prevWinner) {
+      spawnConfettiBurst(130);
+    }
+  } else {
+    voteTimerMeta = {
+      startedAt: null,
+      durationMs: VOTE_DURATION_MS,
+      finished: false,
+      winner: null
+    };
+    dedStandProgress = 0;
+    santaStandProgress = 0;
+    confettiParticles.length = 0;
+    const banner = document.getElementById("voteWinnerBanner");
+    if (banner) {
+      banner.textContent = "";
+      banner.classList.remove("visible");
+    }
+  }
+}
+
+function resetVotingState() {
+  state.votes = { ded: 0, santa: 0, choice: null };
+  voteTimerMeta = {
+    startedAt: null,
+    durationMs: VOTE_DURATION_MS,
+    finished: false,
+    winner: null
+  };
+  dedStandProgress = 0;
+  santaStandProgress = 0;
+  confettiParticles.length = 0;
+
+  const banner = document.getElementById("voteWinnerBanner");
+  const pill = document.getElementById("voteTimerPill");
+  if (banner) {
+    banner.textContent = "";
+    banner.classList.remove("visible");
+  }
+  if (pill) {
+    pill.textContent = "⏱ Таймер запустится после 1-го голоса (01:30)";
+  }
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+
+  if (typeof dbRef !== "undefined" && dbRef) {
+    dbRef.update({
+      votes: { ded: 0, santa: 0 },
+      voteTimer: null
+    }).catch(function () {});
+  }
+
+  updateVotingUI();
+}
+
+document.getElementById("resetVotesBtn").addEventListener("click", function () {
+  if (!window.confirm("Сбросить итоги голосования и таймер для всех?")) return;
+  resetVotingState();
+});
+
+document.getElementById("resetBtn").addEventListener("click", function () {
+  if (!window.confirm("Точно сбросить весь прогресс и голоса?")) return;
+  state = { globalTotal: 0, votes: { ded: 0, santa: 0, choice: null }, edisonSolved: false };
+  resetVotingState();
+  saveState();
+  updateHUD();
+});
+
+  // Время вышло
+  function checkVoteTimerFinished() {
+  const pill = document.getElementById("voteTimerPill");
+  const banner = document.getElementById("voteWinnerBanner");
+  const ded = (state.votes && state.votes.ded) || 0;
+  const santa = (state.votes && state.votes.santa) || 0;
+  const totalVotes = ded + santa;
+
+  if (!pill || !banner) return;
+
+  if (!voteTimerMeta.startedAt) {
+    pill.textContent = "⏱ Таймер запустится после 1-го голоса (01:30)";
+    banner.textContent = "";
+    banner.classList.remove("visible");
+    return;
+  }
+
+  const remainingMs = getVoteRemainingMs();
+  if (remainingMs > 0 && !voteTimerMeta.finished) {
+    pill.textContent = "⏱ До конца голосования: " + formatMMSS(remainingMs);
+    banner.classList.remove("visible");
+    return;
+  }
+
+  const winner = voteTimerMeta.winner || computeWinner();
+  voteTimerMeta.winner = winner;
+  voteTimerMeta.finished = true;
+
+  if (typeof dbRef !== "undefined" && dbRef && totalVotes > 0) {
+    dbRef.child("voteTimer").update({ finished: true, winner: winner }).catch(function () {});
+  }
+
+  if (confettiParticles.length < 25 && currentRoom === "voting") {
+    spawnConfettiBurst(65);
+  }
+
+  pill.textContent = "🏁 Голосование завершено!";
+  banner.classList.add("visible");
+  if (winner === "santa") {
+    banner.textContent = "🎉 Победил Санта-Клаус! Он встаёт и машет руками!";
+  } else if (winner === "ded") {
+    banner.textContent = "🎉 Победил Дед Мороз! Он встаёт и машет руками!";
+  } else {
+    banner.textContent = "🤝 Ничья! Оба волшебника празднуют!";
+  }
+}
+
 
     function castVote(candidate) {
       if (!state.votes) state.votes = { ded: 0, santa: 0, choice: null };
-      if (state.votes.choice === candidate) return;
-      if (state.votes.choice === "ded" && state.votes.ded > 0) state.votes.ded -= 1;
-      if (state.votes.choice === "santa" && state.votes.santa > 0) state.votes.santa -= 1;
-      state.votes[candidate] += 1;
+      const prevChoice = state.votes.choice;
+      if (prevChoice === candidate) return;
+      ensureVoteTimerStartedInCloud();
+
+      // Мгновенный отклик в UI (оптимистичное обновление)
+      if (prevChoice === "ded" && state.votes.ded > 0) state.votes.ded -= 1;
+      if (prevChoice === "santa" && state.votes.santa > 0) state.votes.santa -= 1;
+      state.votes[candidate] = (state.votes[candidate] || 0) + 1;
       state.votes.choice = candidate;
-      saveState();
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
       updateVotingUI();
+
+      // Атомарное обновление в Realtime Database, чтобы не затирать чужие голоса
+      if (typeof dbRef !== "undefined" && dbRef) {
+        dbRef.child("votes").transaction(function (currentVotes) {
+          const v = currentVotes && typeof currentVotes === "object"
+            ? { ded: Number(currentVotes.ded) || 0, santa: Number(currentVotes.santa) || 0 }
+            : { ded: 0, santa: 0 };
+
+          if (prevChoice === "ded" && v.ded > 0) v.ded -= 1;
+          if (prevChoice === "santa" && v.santa > 0) v.santa -= 1;
+          v[candidate] = (v[candidate] || 0) + 1;
+          return v;
+        }, function (error, committed, snapshot) {
+          if (!error && committed && snapshot) {
+            const cloudVotes = snapshot.val() || {};
+            state.votes.ded = Number(cloudVotes.ded) || 0;
+            state.votes.santa = Number(cloudVotes.santa) || 0;
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            updateVotingUI();
+          }
+        });
+      }
     }
 
     document.getElementById("voteDedBtn").addEventListener("click", function () {
@@ -4351,6 +4589,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
 
         ctx.fillStyle = "#59321b";
         ctx.fillRect(innerX, syBot - 4, innerW, 4);
+        updateAndDrawConfetti(t);
       }
 
       const shieldPositions = [m.backL + (m.backR - m.backL) * 0.16, m.backR - (m.backR - m.backL) * 0.16];
@@ -4591,10 +4830,50 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         ctx.arc(sx, tableY - 58 * charScale, 125 * charScale, 0, Math.PI * 2);
         ctx.fill();
       }
+      const isFinished = !!(voteTimerMeta && voteTimerMeta.finished);
+const winner = isFinished ? (voteTimerMeta.winner || computeWinner()) : null;
+const dedTarget = isFinished && winner === "ded" ? 1 : 0;
+const santaTarget = isFinished && winner === "santa" ? 1 : 0;
+
+dedStandProgress += (dedTarget - dedStandProgress) * 0.08;
+santaStandProgress += (santaTarget - santaStandProgress) * 0.08;
+
+const dedJump = dedStandProgress > 0.02
+  ? dedStandProgress * 36 + Math.abs(Math.sin(t * 0.011)) * 18 * dedStandProgress
+  : 0;
+const santaJump = santaStandProgress > 0.02
+  ? santaStandProgress * 36 + Math.abs(Math.sin(t * 0.011)) * 18 * santaStandProgress
+  : 0;
+function drawWavingArms(coatColor, cuffColor, phaseOffset) {
+  const waveL = Math.sin(t * 0.016 + phaseOffset) * 0.65;
+  const waveR = Math.sin(t * 0.016 + 1.1 + phaseOffset) * 0.65;
+
+  [-1, 1].forEach(function (side) {
+    const ang = side === -1 ? -2.35 + waveL : 2.35 - waveR;
+    ctx.save();
+    ctx.translate(side * 42, -38);
+    ctx.rotate(ang);
+
+    ctx.strokeStyle = coatColor;
+    ctx.lineWidth = 13;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 34);
+    ctx.stroke();
+
+    ctx.fillStyle = cuffColor;
+    ctx.beginPath();
+    ctx.arc(0, 35, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  });
+}
+
 
       // Дед Мороз (слева)
       ctx.save();
-      ctx.translate(dedX, tableY);
+      ctx.translate(dedX, tableY - dedJump);
       ctx.scale(charScale, charScale);
 
       ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
@@ -4825,20 +5104,24 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       ctx.quadraticCurveTo(14, -71, 0, -68);
       ctx.fill();
 
-      ctx.fillStyle = "#1f6fb2";
-      roundRectPath(ctx, -40, -12, 20, 13, 6);
-      roundRectPath(ctx, 20, -12, 20, 13, 6);
-      ctx.fill();
-      ctx.fillStyle = "#f4f9ff";
-      roundRectPath(ctx, -42, -13, 7, 15, 3);
-      roundRectPath(ctx, 35, -13, 7, 15, 3);
-      ctx.fill();
+      if (dedStandProgress > 0.02) {
+        drawWavingArms("#1f6fb2", "#f4f9ff", 0);
+      } else {
+        ctx.fillStyle = "#1f6fb2";
+        roundRectPath(ctx, -40, -12, 20, 13, 6);
+        roundRectPath(ctx, 20, -12, 20, 13, 6);
+        ctx.fill();
+        ctx.fillStyle = "#f4f9ff";
+        roundRectPath(ctx, -42, -13, 7, 15, 3);
+        roundRectPath(ctx, 35, -13, 7, 15, 3);
+        ctx.fill();
+      }
 
       ctx.restore();
 
       // Санта-Клаус (справа)
       ctx.save();
-      ctx.translate(santaX, tableY);
+      ctx.translate(santaX, tableY - santaJump);
       ctx.scale(charScale, charScale);
 
       ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
@@ -5060,14 +5343,18 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       ctx.quadraticCurveTo(13, -71, 0, -68);
       ctx.fill();
 
-      ctx.fillStyle = "#b51d1d";
-      roundRectPath(ctx, -40, -12, 20, 13, 6);
-      roundRectPath(ctx, 20, -12, 20, 13, 6);
-      ctx.fill();
-      ctx.fillStyle = "#fffdf7";
-      roundRectPath(ctx, -42, -13, 7, 15, 3);
-      roundRectPath(ctx, 35, -13, 7, 15, 3);
-      ctx.fill();
+      if (santaStandProgress > 0.02) {
+        drawWavingArms("#b51d1d", "#fffdf7", 0.9);
+      } else {
+        ctx.fillStyle = "#b51d1d";
+        roundRectPath(ctx, -40, -12, 20, 13, 6);
+        roundRectPath(ctx, 20, -12, 20, 13, 6);
+        ctx.fill();
+        ctx.fillStyle = "#fffdf7";
+        roundRectPath(ctx, -42, -13, 7, 15, 3);
+        roundRectPath(ctx, 35, -13, 7, 15, 3);
+        ctx.fill();
+      }
 
       ctx.restore();
 
@@ -5334,9 +5621,11 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     window.addEventListener("resize", resize);
 
     function renderLoop(time) {
-      requestAnimationFrame(renderLoop);
-      if (document.hidden) return;
-      if (modalBackdrop && modalBackdrop.classList.contains("open")) return;
+  requestAnimationFrame(renderLoop);
+  if (document.hidden) return;
+  if (modalBackdrop && modalBackdrop.classList.contains("open")) return;
+  // ... остальной код без изменений ...
+
 
       if (lastFrameTs > 0 && time) {
         const dt = time - lastFrameTs;
@@ -5357,6 +5646,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
         if (!W || !H) resize();
         if (currentRoom === "voting") {
           drawVotingRoom(time || 0);
+          checkVoteTimerFinished();
         } else {
           const unlockedCount = Math.min(GIFTS_DATA.length, Math.floor(state.globalTotal / STEP_PER_GIFT));
           drawWallsAndCeiling(time || 0);
@@ -5529,7 +5819,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       }
     } catch (e) {}
 
-    checkUrlCode()
+    checkUrlCode();
     if (typeof initCloudSync === "function") initCloudSync();
     updateHUD();
     resize();
