@@ -4072,9 +4072,9 @@ document.getElementById("resetBtn").addEventListener("click", function () {
   pill.textContent = "🏁 Голосование завершено!";
   banner.classList.add("visible");
   if (winner === "santa") {
-    banner.textContent = "🎉 Победил Санта-Клаус! Он встаёт и машет руками!";
+    banner.textContent = "🎉 Победил Санта-Клаус !";
   } else if (winner === "ded") {
-    banner.textContent = "🎉 Победил Дед Мороз! Он встаёт и машет руками!";
+    banner.textContent = "🎉 Победил Дед Мороз!";
   } else {
     banner.textContent = "🤝 Ничья! Оба волшебника празднуют!";
   }
@@ -4447,7 +4447,6 @@ document.getElementById("resetBtn").addEventListener("click", function () {
     function drawVotingRoom(time) {
       const m = getSceneLayout();
       const t = time || 0;
-
       const ceilGrad = ctx.createLinearGradient(0, 0, 0, m.backT);
       ceilGrad.addColorStop(0, "#0f1918");
       ceilGrad.addColorStop(1, "#1b2e2a");
@@ -4832,18 +4831,27 @@ document.getElementById("resetBtn").addEventListener("click", function () {
       }
       const isFinished = !!(voteTimerMeta && voteTimerMeta.finished);
 const winner = isFinished ? (voteTimerMeta.winner || computeWinner()) : null;
-const dedTarget = isFinished && winner === "ded" ? 1 : 0;
-const santaTarget = isFinished && winner === "santa" ? 1 : 0;
+const isDraw = isFinished && winner === "draw";
+const dedTarget = isFinished && (winner === "ded" || isDraw) ? 1 : 0;
+const santaTarget = isFinished && (winner === "santa" || isDraw) ? 1 : 0;
 
 dedStandProgress += (dedTarget - dedStandProgress) * 0.08;
 santaStandProgress += (santaTarget - santaStandProgress) * 0.08;
 
 const dedJump = dedStandProgress > 0.02
-  ? dedStandProgress * 36 + Math.abs(Math.sin(t * 0.011)) * 18 * dedStandProgress
+  ? (isDraw
+      ? dedStandProgress * 36 + Math.sin(t * 0.008) * 3 * dedStandProgress
+      : dedStandProgress * 36 + Math.abs(Math.sin(t * 0.011)) * 18 * dedStandProgress)
   : 0;
 const santaJump = santaStandProgress > 0.02
-  ? santaStandProgress * 36 + Math.abs(Math.sin(t * 0.011)) * 18 * santaStandProgress
+  ? (isDraw
+      ? santaStandProgress * 36 + Math.sin(t * 0.008) * 3 * santaStandProgress
+      : santaStandProgress * 36 + Math.abs(Math.sin(t * 0.011)) * 18 * santaStandProgress)
   : 0;
+
+const drawStepX = isDraw ? dedStandProgress * Math.max(0, spread - 56 * charScale) : 0;
+const activeDedX = dedX + drawStepX;
+const activeSantaX = santaX - drawStepX;
 function drawWavingArms(coatColor, cuffColor, phaseOffset) {
   const waveL = Math.sin(t * 0.016 + phaseOffset) * 0.65;
   const waveR = Math.sin(t * 0.016 + 1.1 + phaseOffset) * 0.65;
@@ -4873,7 +4881,7 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
 
       // Дед Мороз (слева)
       ctx.save();
-      ctx.translate(dedX, tableY - dedJump);
+      ctx.translate(activeDedX, tableY - dedJump);
       ctx.scale(charScale, charScale);
 
       ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
@@ -5104,7 +5112,15 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       ctx.quadraticCurveTo(14, -71, 0, -68);
       ctx.fill();
 
-      if (dedStandProgress > 0.02) {
+      if (isDraw && dedStandProgress > 0.02) {
+        // Левая рука спокойно опущена
+        ctx.fillStyle = "#1f6fb2";
+        roundRectPath(ctx, -40, -12, 20, 13, 6);
+        ctx.fill();
+        ctx.fillStyle = "#f4f9ff";
+        roundRectPath(ctx, -42, -13, 7, 15, 3);
+        ctx.fill();
+      } else if (dedStandProgress > 0.02) {
         drawWavingArms("#1f6fb2", "#f4f9ff", 0);
       } else {
         ctx.fillStyle = "#1f6fb2";
@@ -5121,7 +5137,7 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
 
       // Санта-Клаус (справа)
       ctx.save();
-      ctx.translate(santaX, tableY - santaJump);
+      ctx.translate(activeSantaX, tableY - santaJump);
       ctx.scale(charScale, charScale);
 
       ctx.fillStyle = "rgba(0, 0, 0, 0.34)";
@@ -5343,7 +5359,15 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       ctx.quadraticCurveTo(13, -71, 0, -68);
       ctx.fill();
 
-      if (santaStandProgress > 0.02) {
+      if (isDraw && santaStandProgress > 0.02) {
+        // Правая рука спокойно опущена
+        ctx.fillStyle = "#b51d1d";
+        roundRectPath(ctx, 20, -12, 20, 13, 6);
+        ctx.fill();
+        ctx.fillStyle = "#fffdf7";
+        roundRectPath(ctx, 35, -13, 7, 15, 3);
+        ctx.fill();
+      } else if (santaStandProgress > 0.02) {
         drawWavingArms("#b51d1d", "#fffdf7", 0.9);
       } else {
         ctx.fillStyle = "#b51d1d";
@@ -5358,20 +5382,145 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
 
       ctx.restore();
 
-      drawSpeechBubble(
-        dedX - 6 * charScale,
-        tableY - 122 * charScale,
-        "Я — главный волшебник!\nГолосуйте за Деда Мороза!",
-        "#3898ec",
-        1
-      );
-      drawSpeechBubble(
-        santaX + 6 * charScale,
-        tableY - 122 * charScale,
-        "Нет, я дарю праздник всему\nмиру! Голосуйте за Санту!",
-        "#e03131",
-        -1
-      );
+      if (isDraw && dedStandProgress > 0.05) {
+        const shakeBob = Math.sin(t * 0.015) * 6 * charScale * dedStandProgress;
+        const dedShoulderX = activeDedX + 42 * charScale;
+        const dedShoulderY = tableY - dedJump - 34 * charScale;
+        const santaShoulderX = activeSantaX - 42 * charScale;
+        const santaShoulderY = tableY - santaJump - 34 * charScale;
+        const midHandX = (dedShoulderX + santaShoulderX) * 0.5;
+        const midHandY = (dedShoulderY + santaShoulderY) * 0.5 + 14 * charScale + shakeBob;
+
+        ctx.save();
+        ctx.lineCap = "round";
+
+        // Рука Деда Мороза к центру
+        ctx.strokeStyle = "#1f6fb2";
+        ctx.lineWidth = 13 * charScale;
+        ctx.beginPath();
+        ctx.moveTo(dedShoulderX, dedShoulderY);
+        ctx.lineTo(midHandX, midHandY);
+        ctx.stroke();
+
+        // Рука Санты к центру
+        ctx.strokeStyle = "#b51d1d";
+        ctx.lineWidth = 13 * charScale;
+        ctx.beginPath();
+        ctx.moveTo(santaShoulderX, santaShoulderY);
+        ctx.lineTo(midHandX, midHandY);
+        ctx.stroke();
+
+        // Манжеты
+        ctx.fillStyle = "#f4f9ff";
+        ctx.beginPath();
+        ctx.arc(midHandX - 8 * charScale, midHandY, 7.5 * charScale, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#fffdf7";
+        ctx.beginPath();
+        ctx.arc(midHandX + 8 * charScale, midHandY, 7.5 * charScale, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Пожатие рук (золотистое свечение дружбы)
+        const shakeGlow = ctx.createRadialGradient(midHandX, midHandY, 2, midHandX, midHandY, 24 * charScale);
+        shakeGlow.addColorStop(0, "rgba(255, 232, 130, 0.7)");
+        shakeGlow.addColorStop(1, "rgba(255, 232, 130, 0)");
+        ctx.fillStyle = shakeGlow;
+        ctx.beginPath();
+        ctx.arc(midHandX, midHandY, 24 * charScale, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = "#f5c6ab";
+        ctx.beginPath();
+        ctx.arc(midHandX, midHandY, 7 * charScale, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawVotingSpeechBubble(x, y, text, accentColor, tailDir, options) {
+        const opts = options || {};
+        const isMobile = W < 700;
+        const baseScale = opts.scale != null ? opts.scale : 1;
+        const responsiveScale = Math.max(0.78, Math.min(1.2, W / 1100));
+        const fontSize = Math.round((isMobile ? 12 : 15) * baseScale * responsiveScale);
+        const fontWeight = opts.fontWeight != null ? opts.fontWeight : 800;
+        const lineHeight = Math.round(fontSize * 1.25);
+        const padX = Math.round(fontSize * 0.9);
+        const padY = Math.round(fontSize * 0.65);
+
+        ctx.save();
+        ctx.font = fontWeight + " " + fontSize + "px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        const maxBubbleWidth = Math.min(W * 0.44, Math.max(150, W * 0.34));
+        const innerMaxW = maxBubbleWidth - padX * 2;
+
+        const lines = [];
+        text.split("\n").forEach(function (rawLine) {
+          if (ctx.measureText(rawLine).width <= innerMaxW) {
+            lines.push(rawLine);
+            return;
+          }
+          const words = rawLine.split(" ");
+          let current = "";
+          words.forEach(function (word) {
+            const candidate = current ? (current + " " + word) : word;
+            if (ctx.measureText(candidate).width <= innerMaxW) {
+              current = candidate;
+            } else {
+              if (current) lines.push(current);
+              current = word;
+            }
+          });
+          if (current) lines.push(current);
+        });
+
+        const maxLineWidth = Math.max.apply(null, lines.map(function (l) { return ctx.measureText(l).width; }));
+        const boxW = Math.max(120, Math.min(maxBubbleWidth, maxLineWidth + padX * 2));
+        const boxH = lines.length * lineHeight + padY * 2;
+
+        const clampedX = Math.max(boxW / 2 + 12, Math.min(W - boxW / 2 - 12, x));
+        const boxX = clampedX - boxW / 2;
+        const boxY = y - boxH;
+
+        ctx.fillStyle = "#ffffff";
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = Math.max(2, fontSize * 0.14);
+        roundRectPath(ctx, boxX, boxY, boxW, boxH, Math.round(fontSize * 0.7));
+        ctx.fill();
+        ctx.stroke();
+
+        const tailX = Math.max(boxX + 20, Math.min(boxX + boxW - 20, clampedX + tailDir * 18));
+        ctx.beginPath();
+        ctx.moveTo(tailX - 10, boxY + boxH - 1);
+        ctx.lineTo(tailX + 10, boxY + boxH - 1);
+        ctx.lineTo(clampedX + tailDir * 22, boxY + boxH + 12);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        lines.forEach(function (line, i) {
+          const ty = boxY + padY + lineHeight * (i + 0.5);
+          ctx.lineWidth = Math.max(2, fontSize * 0.12);
+          ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
+          ctx.strokeText(line, clampedX, ty);
+          ctx.fillStyle = "#141821";
+          ctx.fillText(line, clampedX, ty);
+        });
+
+        ctx.restore();
+      }
+
+      const DIALOGUE_LINES = {
+        ded: "Я — главный волшебник!\nГолосуйте за Деда Мороза!",
+        santa: "Нет, я дарю праздник всему миру!\nГолосуйте за Санту!"
+      };
+
+      const bubbleY = tableY - 126 * charScale;
+      drawVotingSpeechBubble(dedX, bubbleY, DIALOGUE_LINES.ded, "#38bdf8", -1);
+      drawVotingSpeechBubble(santaX, bubbleY, DIALOGUE_LINES.santa, "#f87171", 1);
+
 
       const tw = m.isPortrait ? Math.min(m.sceneW * 0.72, Math.max(W * 0.92, 340)) : Math.min(W * 0.66, 630);
       const th = 34 * charScale;
