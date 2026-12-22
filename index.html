@@ -1078,6 +1078,287 @@
     .room-fade.active {
       opacity: 1;
     }
+
+    /* ===== MINIGAME: НЕОПОЗНАННЫЙ ОБЪЕКТ (НА ЁЛКЕ) ===== */
+    .ufo-tree-btn {
+      position: fixed;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      background: none;
+      border: none;
+      padding: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .ufo-tree-btn:hover {
+      transform: translate(-50%, -55%) scale(1.09);
+    }
+
+    .ufo-tree-btn:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    body.in-voting-room .ufo-tree-btn {
+      display: none !important;
+    }
+
+    .ufo-ornament {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a5f3fc, #0284c7 55%, #0f172a 100%);
+      border: 2px solid #f6c959;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.78), 0 0 24px rgba(246, 201, 89, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      animation: ufoPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes ufoPulse {
+      0%, 100% {
+        box-shadow: 0 0 12px rgba(56, 189, 248, 0.72), 0 0 20px rgba(246, 201, 89, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 20px rgba(125, 211, 252, 0.95), 0 0 32px rgba(246, 201, 89, 0.65);
+      }
+    }
+
+    .ufo-tag {
+      background: rgba(15, 11, 20, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.75);
+      color: #e0f2fe;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    .ufo-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(6, 10, 22, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: calc(10px + var(--safe-top)) 10px calc(10px + var(--safe-bottom));
+    }
+
+    .ufo-overlay.open {
+      display: flex;
+    }
+
+    .ufo-window {
+      width: 100%;
+      max-width: 780px;
+      height: 100%;
+      max-height: 640px;
+      background: #0b132b;
+      border: 2px solid rgba(125, 211, 252, 0.6);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.8), 0 0 30px rgba(56, 189, 248, 0.22);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .ufo-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(125, 211, 252, 0.25);
+    }
+
+    .ufo-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #e0f2fe;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .ufo-close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #f8fafc;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ufo-close-btn:hover {
+      background: rgba(248, 113, 113, 0.28);
+      border-color: #f87171;
+    }
+
+    .ufo-stats-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px 10px;
+      padding: 8px 14px;
+      background: rgba(12, 19, 38, 0.9);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 12px;
+    }
+
+    .ufo-stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .ufo-stat strong {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .ufo-stat.global strong {
+      color: #7dd3fc;
+    }
+
+    .ufo-stat.speed strong {
+      color: #86efac;
+    }
+
+    .ufo-stat.lives strong {
+      color: #fda4af;
+    }
+
+    .ufo-stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+      background: #070d1f;
+      touch-action: none;
+    }
+
+    #ufoCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .ufo-center-banner {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 20px;
+      text-align: center;
+      background: rgba(7, 13, 31, 0.72);
+      backdrop-filter: blur(3px);
+    }
+
+    .ufo-center-banner.hidden {
+      display: none;
+    }
+
+    .ufo-banner-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #f0f9ff;
+      text-shadow: 0 2px 12px rgba(56, 189, 248, 0.55);
+    }
+
+    .ufo-banner-desc {
+      max-width: 400px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+
+    .ufo-banner-records {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .ufo-record-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(246, 201, 89, 0.45);
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .ufo-record-pill.global {
+      border-color: rgba(125, 211, 252, 0.55);
+      color: #bae6fd;
+    }
+
+    .ufo-start-btn {
+      padding: 11px 28px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      color: #f8fafc;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(2, 132, 199, 0.45);
+      transition: transform 0.15s ease;
+    }
+
+    .ufo-start-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .ufo-start-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (max-width: 640px) {
+      .ufo-overlay {
+        padding: 0;
+      }
+      .ufo-window {
+        max-height: 100%;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+      }
+      .ufo-title {
+        font-size: 13.5px;
+      }
+      .ufo-stats-bar {
+        font-size: 11px;
+        padding: 7px 10px;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -1108,6 +1389,41 @@
 
 <canvas id="roomCanvas"></canvas>
 <div class="gifts-layer" id="giftsLayer"></div>
+  <button class="ufo-tree-btn" id="ufoTreeBtn" type="button" aria-label="Открыть мини-игру Неопознанный объект">
+    <span class="ufo-ornament">🛸</span>
+    <span class="ufo-tag">Неопознанный объект</span>
+  </button>
+
+  <div class="ufo-overlay" id="ufoOverlay" role="dialog" aria-modal="true" aria-label="Мини-игра Неопознанный объект">
+    <div class="ufo-window">
+      <div class="ufo-topbar">
+        <div class="ufo-title">🛸 Неопознанный объект</div>
+        <button class="ufo-close-btn" id="ufoCloseBtn" type="button">Закрыть ✕</button>
+      </div>
+      <div class="ufo-stats-bar">
+        <div class="ufo-stat">Счёт: <strong id="ufoScoreEl">0</strong></div>
+        <div class="ufo-stat">Личный рекорд: <strong id="ufoPersonalBestEl">0</strong></div>
+        <div class="ufo-stat global">Общий рекорд: <strong id="ufoGlobalBestEl">0</strong></div>
+        <div class="ufo-stat speed">Скорость: <strong id="ufoSpeedEl">1.0x</strong></div>
+        <div class="ufo-stat lives">Пропущено: <strong id="ufoMissEl">0 / 5</strong></div>
+      </div>
+      <div class="ufo-stage" id="ufoStage">
+        <canvas id="ufoCanvas"></canvas>
+        <div class="ufo-center-banner" id="ufoBanner">
+          <div class="ufo-banner-title" id="ufoBannerTitle">🛸 Поймай всех оленей!</div>
+          <div class="ufo-banner-desc" id="ufoBannerDesc">
+            Наводи пушку и стреляй сетью (клик/тап или Пробел). Попав в летящего оленя, сеть накроет его — и он упадёт вниз! Со временем олени летят всё быстрее.
+          </div>
+          <div class="ufo-banner-records">
+            <span class="ufo-record-pill">Личный рекорд: <span id="ufoBannerPersonal">0</span></span>
+            <span class="ufo-record-pill global">Общий рекорд: <span id="ufoBannerGlobal">0</span></span>
+          </div>
+          <button class="ufo-start-btn" id="ufoStartBtn" type="button">Играть</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="door-hotspot" id="doorHotspot" role="button" tabindex="0" aria-label="Открыть дверь в другую комнату">
     <div class="door-tag">🚪 В гостиную</div>
   </div>
@@ -1303,6 +1619,12 @@ function initCloudSync() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (e) {}
+
+    if (cloud.ufoGame && typeof cloud.ufoGame.highScore === "number") {
+      if (typeof ufoSyncGlobalBest === "function") {
+        ufoSyncGlobalBest(cloud.ufoGame.highScore);
+      }
+    }
 
     if (typeof updateHUD === "function") {
       updateHUD();
@@ -5762,6 +6084,12 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       const positions = getGiftPositions(tp.treeX, tp.treeBaseY, tp.maxR);
       const unlockedCount = Math.min(GIFTS_DATA.length, Math.floor(state.globalTotal / STEP_PER_GIFT));
 
+      const ufoBtn = document.getElementById("ufoTreeBtn");
+      if (ufoBtn) {
+        ufoBtn.style.left = (tp.treeX + tp.maxR * 0.18) + "px";
+        ufoBtn.style.top = (tp.treeBaseY - tp.treeH * 0.50) + "px";
+      }
+
       const doorEl = document.getElementById("doorHotspot");
       if (doorEl) {
         const d = getBackDoorRect();
@@ -5827,6 +6155,8 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
   requestAnimationFrame(renderLoop);
   if (document.hidden) return;
   if (modalBackdrop && modalBackdrop.classList.contains("open")) return;
+  const _ufoOv = document.getElementById("ufoOverlay");
+  if (_ufoOv && _ufoOv.classList.contains("open")) return;
   // ... остальной код без изменений ...
 
 
@@ -6425,6 +6755,667 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       const boostedTime = nowPerf < edisonBoostUntil ? (time || 0) * 4.5 : (time || 0);
       _origDrawRealisticTree(boostedTime);
     };
+
+    /* ===== MINIGAME: НЕОПОЗНАННЫЙ ОБЪЕКТ ===== */
+    const UFO_PERSONAL_KEY = "ny_ufo_personal_best_v1";
+    const UFO_GLOBAL_KEY = "ny_ufo_global_best_v1";
+    const UFO_MAX_MISS = 5;
+    const UFO_FIRE_COOLDOWN = 0.5; // Задержка между выстрелами (сек) — защита от закликивания
+
+    const ufoOverlay = document.getElementById("ufoOverlay");
+    const ufoTreeBtn = document.getElementById("ufoTreeBtn");
+    const ufoCloseBtn = document.getElementById("ufoCloseBtn");
+    const ufoStartBtn = document.getElementById("ufoStartBtn");
+    const ufoBanner = document.getElementById("ufoBanner");
+    const ufoBannerTitle = document.getElementById("ufoBannerTitle");
+    const ufoBannerDesc = document.getElementById("ufoBannerDesc");
+    const ufoCanvas = document.getElementById("ufoCanvas");
+    const ufoStage = document.getElementById("ufoStage");
+    const ufoCtx = ufoCanvas.getContext("2d");
+
+    const ufoScoreEl = document.getElementById("ufoScoreEl");
+    const ufoPersonalBestEl = document.getElementById("ufoPersonalBestEl");
+    const ufoGlobalBestEl = document.getElementById("ufoGlobalBestEl");
+    const ufoSpeedEl = document.getElementById("ufoSpeedEl");
+    const ufoMissEl = document.getElementById("ufoMissEl");
+    const ufoBannerPersonal = document.getElementById("ufoBannerPersonal");
+    const ufoBannerGlobal = document.getElementById("ufoBannerGlobal");
+
+    let ufoPersonalBest = 0;
+    let ufoGlobalBest = 0;
+    try {
+      ufoPersonalBest = Math.max(0, Number(localStorage.getItem(UFO_PERSONAL_KEY)) || 0);
+      ufoGlobalBest = Math.max(0, Number(localStorage.getItem(UFO_GLOBAL_KEY)) || 0);
+    } catch (e) {}
+
+    let ufoRunning = false;
+    let ufoRafId = null;
+    let ufoW = 640;
+    let ufoH = 420;
+    let ufoDpr = 1;
+    let ufoLastTs = 0;
+    let ufoElapsed = 0;
+    let ufoScore = 0;
+    let ufoMissed = 0;
+    let ufoSpawnTimer = 0;
+    let ufoCooldown = 0;
+    let ufoAimAngle = -Math.PI / 2;
+
+    let ufoNets = [];
+    let ufoDeer = [];
+    let ufoParticles = [];
+    let ufoStars = [];
+    let ufoSnow = [];
+
+    function ufoSaveRecords() {
+      try {
+        localStorage.setItem(UFO_PERSONAL_KEY, String(ufoPersonalBest));
+        localStorage.setItem(UFO_GLOBAL_KEY, String(ufoGlobalBest));
+      } catch (e) {}
+    }
+
+    function ufoUpdateRecordUI() {
+      ufoScoreEl.textContent = String(ufoScore);
+      ufoPersonalBestEl.textContent = String(ufoPersonalBest);
+      ufoGlobalBestEl.textContent = String(ufoGlobalBest);
+      ufoBannerPersonal.textContent = String(ufoPersonalBest);
+      ufoBannerGlobal.textContent = String(ufoGlobalBest);
+      ufoMissEl.textContent = ufoMissed + " / " + UFO_MAX_MISS;
+      const mult = ufoGetSpeedMultiplier();
+      ufoSpeedEl.textContent = mult.toFixed(1) + "x";
+    }
+
+    function ufoSyncGlobalBest(val) {
+      const num = Math.max(0, Math.floor(Number(val) || 0));
+      if (num > ufoGlobalBest) {
+        ufoGlobalBest = num;
+        ufoSaveRecords();
+        ufoUpdateRecordUI();
+      }
+    }
+
+    function ufoPushGlobalBestToCloud(score) {
+      if (typeof dbRef === "undefined" || !dbRef) return;
+      try {
+        dbRef.child("ufoGame/highScore").transaction(function (curr) {
+          const prev = Number(curr) || 0;
+          return score > prev ? score : prev;
+        });
+      } catch (e) {}
+    }
+
+    function ufoGetSpeedMultiplier() {
+      return 1 + Math.min(2.6, ufoElapsed * 0.032 + ufoScore * 0.015);
+    }
+
+    function ufoResizeCanvas() {
+      const rect = ufoStage.getBoundingClientRect();
+      ufoW = Math.max(300, Math.round(rect.width || window.innerWidth));
+      ufoH = Math.max(260, Math.round(rect.height || 420));
+      ufoDpr = Math.min(window.devicePixelRatio || 1, 2);
+      ufoCanvas.width = Math.round(ufoW * ufoDpr);
+      ufoCanvas.height = Math.round(ufoH * ufoDpr);
+      ufoCtx.setTransform(ufoDpr, 0, 0, ufoDpr, 0, 0);
+
+      ufoStars = Array.from({ length: 58 }, function () {
+        return {
+          x: Math.random() * ufoW,
+          y: Math.random() * (ufoH * 0.75),
+          r: 0.7 + Math.random() * 1.6,
+          ph: Math.random() * Math.PI * 2
+        };
+      });
+      ufoSnow = Array.from({ length: 42 }, function () {
+        return {
+          x: Math.random() * ufoW,
+          y: Math.random() * ufoH,
+          r: 1 + Math.random() * 2,
+          vy: 18 + Math.random() * 28,
+          vx: -10 + Math.random() * 20
+        };
+      });
+    }
+
+    function ufoOpen() {
+      ufoOverlay.classList.add("open");
+      ufoResizeCanvas();
+      ufoUpdateRecordUI();
+      if (!ufoRunning) {
+        ufoBanner.classList.remove("hidden");
+        ufoDrawScene(0);
+      }
+      if (!ufoRafId) {
+        ufoLastTs = performance.now();
+        ufoRafId = requestAnimationFrame(ufoLoop);
+      }
+    }
+
+    function ufoClose() {
+      ufoRunning = false;
+      ufoOverlay.classList.remove("open");
+      if (ufoRafId) {
+        cancelAnimationFrame(ufoRafId);
+        ufoRafId = null;
+      }
+    }
+
+    function ufoStartGame() {
+      ufoScore = 0;
+      ufoMissed = 0;
+      ufoElapsed = 0;
+      ufoSpawnTimer = 0.25;
+      ufoCooldown = 0;
+      ufoNets = [];
+      ufoDeer = [];
+      ufoParticles = [];
+      ufoRunning = true;
+      ufoBanner.classList.add("hidden");
+      ufoUpdateRecordUI();
+    }
+
+    function ufoEndGame() {
+      ufoRunning = false;
+      let isNewPersonal = false;
+      let isNewGlobal = false;
+
+      if (ufoScore > ufoPersonalBest) {
+        ufoPersonalBest = ufoScore;
+        isNewPersonal = true;
+      }
+      if (ufoScore > ufoGlobalBest) {
+        ufoGlobalBest = ufoScore;
+        isNewGlobal = true;
+        ufoPushGlobalBestToCloud(ufoGlobalBest);
+      }
+      ufoSaveRecords();
+      ufoUpdateRecordUI();
+
+      if (isNewGlobal && ufoScore > 0) {
+        ufoBannerTitle.textContent = "🏆 Новый общий рекорд!";
+        ufoBannerDesc.textContent = "Ты поймал " + ufoScore + " оленей и установил лучший результат среди всех игроков!";
+      } else if (isNewPersonal && ufoScore > 0) {
+        ufoBannerTitle.textContent = "🎉 Новый личный рекорд!";
+        ufoBannerDesc.textContent = "Отличный результат: " + ufoScore + " оленей! Попробуй побить общий рекорд.";
+      } else {
+        ufoBannerTitle.textContent = "Олени улетели!";
+        ufoBannerDesc.textContent = "Ты поймал " + ufoScore + " оленей. Попробуй ещё раз — прицеливайся немного на опережение!";
+      }
+      ufoStartBtn.textContent = "Заново";
+      ufoBanner.classList.remove("hidden");
+    }
+
+    function ufoGetCannonOrigin() {
+      return { x: ufoW * 0.5, y: ufoH - 36 };
+    }
+
+    function ufoUpdateAim(clientX, clientY) {
+      const rect = ufoCanvas.getBoundingClientRect();
+      const px = clientX - rect.left;
+      const py = clientY - rect.top;
+      const origin = ufoGetCannonOrigin();
+      let ang = Math.atan2(py - origin.y, px - origin.x);
+      // Ограничиваем угол вверх, чтобы пушка не стреляла в пол
+      if (ang > -0.18 && ang <= Math.PI / 2) ang = -0.18;
+      if (ang > Math.PI / 2 || ang < -Math.PI + 0.18) ang = -Math.PI + 0.18;
+      ufoAimAngle = ang;
+    }
+
+    function ufoFireNet() {
+      if (!ufoRunning || ufoCooldown > 0) return;
+      const origin = ufoGetCannonOrigin();
+      const speed = 740;
+      ufoNets.push({
+        x: origin.x + Math.cos(ufoAimAngle) * 32,
+        y: origin.y + Math.sin(ufoAimAngle) * 32,
+        vx: Math.cos(ufoAimAngle) * speed,
+        vy: Math.sin(ufoAimAngle) * speed,
+        r: 22,
+        life: 2.2
+      });
+      ufoCooldown = UFO_FIRE_COOLDOWN;
+    }
+
+    function ufoSpawnDeer() {
+      const fromLeft = Math.random() < 0.5;
+      const mult = ufoGetSpeedMultiplier();
+      const baseSpeed = 95 + Math.random() * 65;
+      const yMin = 56;
+      const yMax = Math.max(yMin + 40, ufoH * 0.58);
+      const y = yMin + Math.random() * (yMax - yMin);
+
+      ufoDeer.push({
+        x: fromLeft ? -56 : ufoW + 56,
+        y: y,
+        vx: (fromLeft ? 1 : -1) * baseSpeed * mult,
+        vy: 0,
+        dir: fromLeft ? 1 : -1,
+        bobPhase: Math.random() * Math.PI * 2,
+        caught: false,
+        rot: 0,
+        vRot: (Math.random() < 0.5 ? -1 : 1) * (2.6 + Math.random() * 1.8),
+        rudolph: Math.random() < 0.28
+      });
+    }
+
+    function ufoSpawnBurst(x, y, text) {
+      for (let i = 0; i < 12; i++) {
+        const ang = (Math.PI * 2 * i) / 12 + Math.random() * 0.2;
+        const spd = 45 + Math.random() * 90;
+        ufoParticles.push({
+          x: x,
+          y: y,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd,
+          life: 0.55 + Math.random() * 0.25,
+          maxLife: 0.8,
+          r: 2 + Math.random() * 2.5,
+          color: i % 2 === 0 ? "#fde047" : "#7dd3fc",
+          text: null
+        });
+      }
+      if (text) {
+        ufoParticles.push({
+          x: x,
+          y: y - 10,
+          vx: 0,
+          vy: -42,
+          life: 0.85,
+          maxLife: 0.85,
+          text: text,
+          color: "#fef08a"
+        });
+      }
+    }
+
+    function ufoStep(dt) {
+      // Снег всегда идёт
+      ufoSnow.forEach(function (s) {
+        s.x += s.vx * dt;
+        s.y += s.vy * dt;
+        if (s.y > ufoH + 4) { s.y = -4; s.x = Math.random() * ufoW; }
+        if (s.x < -6) s.x = ufoW + 6;
+        if (s.x > ufoW + 6) s.x = -6;
+      });
+
+      if (!ufoRunning) return;
+
+      ufoElapsed += dt;
+      if (ufoCooldown > 0) ufoCooldown = Math.max(0, ufoCooldown - dt);
+
+      // Спавн оленей ускоряется со временем
+      ufoSpawnTimer -= dt;
+      if (ufoSpawnTimer <= 0) {
+        ufoSpawnDeer();
+        const mult = ufoGetSpeedMultiplier();
+        ufoSpawnTimer = Math.max(0.58, 1.55 / (0.65 + mult * 0.35)) * (0.85 + Math.random() * 0.3);
+      }
+
+      // Сети
+      for (let i = ufoNets.length - 1; i >= 0; i--) {
+        const n = ufoNets[i];
+        n.x += n.vx * dt;
+        n.y += n.vy * dt;
+        n.life -= dt;
+        n.r = Math.min(30, n.r + dt * 16);
+
+        let hit = false;
+        for (let j = 0; j < ufoDeer.length; j++) {
+          const d = ufoDeer[j];
+          if (d.caught) continue;
+          const dx = n.x - d.x;
+          const dy = n.y - d.y;
+          if (dx * dx + dy * dy <= (n.r + 24) * (n.r + 24)) {
+            d.caught = true;
+            d.vx *= 0.28;
+            d.vy = 60;
+            ufoScore += 1;
+            if (ufoScore > ufoPersonalBest) {
+              ufoPersonalBest = ufoScore;
+            }
+            if (ufoScore > ufoGlobalBest) {
+              ufoGlobalBest = ufoScore;
+            }
+            ufoSpawnBurst(d.x, d.y, "+1");
+            ufoUpdateRecordUI();
+            hit = true;
+            break;
+          }
+        }
+
+        if (hit || n.life <= 0 || n.x < -50 || n.x > ufoW + 50 || n.y < -50 || n.y > ufoH + 50) {
+          ufoNets.splice(i, 1);
+        }
+      }
+
+      // Олени
+      for (let i = ufoDeer.length - 1; i >= 0; i--) {
+        const d = ufoDeer[i];
+        if (d.caught) {
+          d.vy += 680 * dt;
+          d.x += d.vx * dt;
+          d.y += d.vy * dt;
+          d.rot += d.vRot * dt;
+          if (d.y > ufoH + 70) {
+            ufoDeer.splice(i, 1);
+          }
+        } else {
+          d.bobPhase += dt * 7.5;
+          d.x += d.vx * dt;
+          d.y += Math.sin(d.bobPhase) * 26 * dt;
+          if ((d.dir === 1 && d.x > ufoW + 70) || (d.dir === -1 && d.x < -70)) {
+            ufoDeer.splice(i, 1);
+            ufoMissed += 1;
+            ufoUpdateRecordUI();
+            if (ufoMissed >= UFO_MAX_MISS) {
+              ufoEndGame();
+              return;
+            }
+          }
+        }
+      }
+
+      // Частицы
+      for (let i = ufoParticles.length - 1; i >= 0; i--) {
+        const p = ufoParticles[i];
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.life -= dt;
+        if (p.life <= 0) ufoParticles.splice(i, 1);
+      }
+
+      ufoSpeedEl.textContent = ufoGetSpeedMultiplier().toFixed(1) + "x";
+    }
+
+    function ufoDrawDeer(d) {
+      const g = ufoCtx;
+      g.save();
+      g.translate(d.x, d.y);
+      g.rotate(d.rot);
+      g.scale(d.dir, 1);
+
+      const gallop = d.caught ? 0 : Math.sin(d.bobPhase * 1.6) * 0.45;
+
+      // Ноги
+      g.strokeStyle = "#5c3419";
+      g.lineWidth = 4;
+      g.lineCap = "round";
+      g.beginPath();
+      g.moveTo(-12, 6); g.lineTo(-18 - gallop * 10, 20);
+      g.moveTo(-4, 6);  g.lineTo(-8 + gallop * 8, 19);
+      g.moveTo(10, 6);  g.lineTo(15 + gallop * 11, 20);
+      g.moveTo(16, 6);  g.lineTo(22 - gallop * 8, 18);
+      g.stroke();
+
+      // Хвост
+      g.fillStyle = "#f8fafc";
+      g.beginPath();
+      g.ellipse(-24, -1, 5, 3.5, -0.3, 0, Math.PI * 2);
+      g.fill();
+
+      // Туловище
+      g.fillStyle = "#8d5524";
+      g.beginPath();
+      g.ellipse(0, 0, 22, 11, 0, 0, Math.PI * 2);
+      g.fill();
+
+      // Шея и голова
+      g.beginPath();
+      g.moveTo(14, -3);
+      g.lineTo(24, -18);
+      g.lineTo(32, -14);
+      g.lineTo(22, 3);
+      g.closePath();
+      g.fill();
+
+      g.fillStyle = "#a46431";
+      g.beginPath();
+      g.ellipse(27, -15, 11, 7, 0.15, 0, Math.PI * 2);
+      g.fill();
+
+      // Рога
+      g.strokeStyle = "#e3b878";
+      g.lineWidth = 2.6;
+      g.beginPath();
+      g.moveTo(23, -20); g.lineTo(18, -33);
+      g.moveTo(20, -27); g.lineTo(14, -29);
+      g.moveTo(25, -20); g.lineTo(28, -34);
+      g.moveTo(27, -27); g.lineTo(33, -30);
+      g.stroke();
+
+      // Глаз
+      g.fillStyle = "#0f172a";
+      g.beginPath();
+      g.arc(28, -16, 1.8, 0, Math.PI * 2);
+      g.fill();
+
+      // Нос
+      if (d.rudolph) {
+        g.fillStyle = "rgba(255, 77, 109, 0.5)";
+        g.beginPath();
+        g.arc(38, -13, 7, 0, Math.PI * 2);
+        g.fill();
+        g.fillStyle = "#ff2e4c";
+        g.beginPath();
+        g.arc(38, -13, 3.6, 0, Math.PI * 2);
+        g.fill();
+      } else {
+        g.fillStyle = "#2b190e";
+        g.beginPath();
+        g.arc(38, -13, 2.8, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      // Если пойман — рисуем сеть поверх оленя!
+      if (d.caught) {
+        g.strokeStyle = "rgba(224, 242, 254, 0.92)";
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.ellipse(4, -2, 34, 22, 0, 0, Math.PI * 2);
+        g.stroke();
+
+        for (let sx = -24; sx <= 30; sx += 10) {
+          g.beginPath();
+          g.moveTo(sx, -20);
+          g.lineTo(sx + 8, 18);
+          g.moveTo(sx + 8, -20);
+          g.lineTo(sx, 18);
+          g.stroke();
+        }
+      }
+
+      g.restore();
+    }
+
+    function ufoDrawNet(n) {
+      const g = ufoCtx;
+      g.save();
+      g.translate(n.x, n.y);
+
+      g.fillStyle = "rgba(186, 230, 253, 0.16)";
+      g.strokeStyle = "#e0f2fe";
+      g.lineWidth = 2;
+      g.beginPath();
+      g.arc(0, 0, n.r, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+
+      g.lineWidth = 1.1;
+      g.strokeStyle = "rgba(224, 242, 254, 0.78)";
+      for (let off = -n.r + 6; off < n.r; off += 7) {
+        const span = Math.sqrt(Math.max(0, n.r * n.r - off * off));
+        g.beginPath();
+        g.moveTo(off, -span); g.lineTo(off, span);
+        g.moveTo(-span, off); g.lineTo(span, off);
+        g.stroke();
+      }
+
+      g.restore();
+    }
+
+    function ufoDrawCannon() {
+      const g = ufoCtx;
+      const origin = ufoGetCannonOrigin();
+
+      // Платформа
+      g.fillStyle = "#1e293b";
+      g.beginPath();
+      g.ellipse(origin.x, ufoH - 12, 46, 12, 0, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "#f6c959";
+      g.lineWidth = 2;
+      g.stroke();
+
+      // Ствол пушки
+      g.save();
+      g.translate(origin.x, origin.y);
+      g.rotate(ufoAimAngle);
+
+      const barrel = g.createLinearGradient(0, -14, 0, 14);
+      barrel.addColorStop(0, "#475569");
+      barrel.addColorStop(0.5, "#1e293b");
+      barrel.addColorStop(1, "#0f172a");
+      g.fillStyle = barrel;
+      roundRectPath(g, -6, -12, 46, 24, 7);
+      g.fill();
+      g.strokeStyle = "#7dd3fc";
+      g.lineWidth = 2;
+      g.stroke();
+
+      // Золотой ободок дула
+      g.fillStyle = "#f6c959";
+      roundRectPath(g, 36, -14, 7, 28, 3);
+      g.fill();
+      g.restore();
+
+      // Ось-шарнир
+      g.fillStyle = "#334155";
+      g.beginPath();
+      g.arc(origin.x, origin.y, 16, 0, Math.PI * 2);
+      g.fill();
+      g.strokeStyle = "#f6c959";
+      g.lineWidth = 2.5;
+      g.stroke();
+    }
+
+    function ufoDrawScene(ts) {
+      const g = ufoCtx;
+      const sky = g.createLinearGradient(0, 0, 0, ufoH);
+      sky.addColorStop(0, "#050b1e");
+      sky.addColorStop(0.55, "#102145");
+      sky.addColorStop(1, "#1e3a5f");
+      g.fillStyle = sky;
+      g.fillRect(0, 0, ufoW, ufoH);
+
+      // Северное сияние
+      const aurora = g.createLinearGradient(0, ufoH * 0.1, ufoW, ufoH * 0.35);
+      aurora.addColorStop(0, "rgba(56, 189, 248, 0)");
+      aurora.addColorStop(0.5, "rgba(52, 211, 153, 0.16)");
+      aurora.addColorStop(1, "rgba(125, 211, 252, 0)");
+      g.fillStyle = aurora;
+      g.fillRect(0, ufoH * 0.05, ufoW, ufoH * 0.38);
+
+      // Звёзды
+      ufoStars.forEach(function (st) {
+        const a = 0.45 + 0.55 * Math.sin(ts * 0.002 + st.ph);
+        g.fillStyle = "rgba(255, 252, 230, " + a.toFixed(2) + ")";
+        g.beginPath();
+        g.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        g.fill();
+      });
+
+      // Луна
+      g.fillStyle = "rgba(255, 244, 196, 0.9)";
+      g.beginPath();
+      g.arc(ufoW - 76, 62, 24, 0, Math.PI * 2);
+      g.fill();
+
+      // Силуэт елового леса внизу
+      g.fillStyle = "#0b1e20";
+      g.fillRect(0, ufoH - 28, ufoW, 28);
+      for (let tx = 14; tx < ufoW; tx += 36) {
+        const th = 28 + (tx * 13) % 24;
+        g.beginPath();
+        g.moveTo(tx, ufoH - 26 - th);
+        g.lineTo(tx - 18, ufoH - 22);
+        g.lineTo(tx + 18, ufoH - 22);
+        g.closePath();
+        g.fill();
+      }
+
+      // Снег
+      g.fillStyle = "rgba(255, 255, 255, 0.72)";
+      ufoSnow.forEach(function (s) {
+        g.beginPath();
+        g.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        g.fill();
+      });
+
+      // Олени
+      ufoDeer.forEach(ufoDrawDeer);
+
+      // Сети
+      ufoNets.forEach(ufoDrawNet);
+
+      // Частицы
+      ufoParticles.forEach(function (p) {
+        const alpha = Math.max(0, p.life / p.maxLife);
+        g.save();
+        g.globalAlpha = alpha;
+        if (p.text) {
+          g.font = "800 18px 'Segoe UI', system-ui, sans-serif";
+          g.textAlign = "center";
+          g.fillStyle = p.color;
+          g.fillText(p.text, p.x, p.y);
+        } else {
+          g.fillStyle = p.color;
+          g.beginPath();
+          g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          g.fill();
+        }
+        g.restore();
+      });
+
+      // Пушка
+      ufoDrawCannon();
+    }
+
+    function ufoLoop(ts) {
+      if (!ufoOverlay.classList.contains("open")) {
+        ufoRafId = null;
+        return;
+      }
+      const dt = Math.min(0.05, Math.max(0, (ts - ufoLastTs) / 1000));
+      ufoLastTs = ts;
+      ufoStep(dt);
+      ufoDrawScene(ts);
+      ufoRafId = requestAnimationFrame(ufoLoop);
+    }
+
+    ufoTreeBtn.addEventListener("click", ufoOpen);
+    ufoCloseBtn.addEventListener("click", ufoClose);
+    ufoStartBtn.addEventListener("click", ufoStartGame);
+
+    ufoCanvas.addEventListener("pointermove", function (e) {
+      ufoUpdateAim(e.clientX, e.clientY);
+    });
+    ufoCanvas.addEventListener("pointerdown", function (e) {
+      ufoUpdateAim(e.clientX, e.clientY);
+      ufoFireNet();
+    });
+    window.addEventListener("keydown", function (e) {
+      if (e.code === "Space" && ufoOverlay.classList.contains("open") && ufoRunning) {
+        e.preventDefault();
+        ufoFireNet();
+      } else if (e.code === "Escape" && ufoOverlay.classList.contains("open")) {
+        ufoClose();
+      }
+    });
+    window.addEventListener("resize", function () {
+      if (ufoOverlay.classList.contains("open")) {
+        ufoResizeCanvas();
+      }
+    });
+
   </script>
 </body>
 </html>
