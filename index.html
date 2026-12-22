@@ -4076,7 +4076,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
   } else if (winner === "ded") {
     banner.textContent = "🎉 Победил Дед Мороз!";
   } else {
-    banner.textContent = "🤝 Ничья!";
+    banner.textContent = "🤝 Ничья! Оба волшебника празднуют!";
   }
 }
 
@@ -5580,6 +5580,49 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       ctx.arc(centerX + 16 * charScale, ty - 9.5, 4.5, 0, Math.PI * 2);
       ctx.fill();
 
+      function drawTableNameplate(cx, topEdgeY, label, accentColor, bgStart, bgEnd) {
+        ctx.save();
+        const isNarrow = W < 440;
+        const pScale = isNarrow ? 0.88 : Math.min(1.08, Math.max(0.92, charScale));
+        ctx.font = "800 " + Math.round(12 * pScale) + "px 'Segoe UI', system-ui, sans-serif";
+        const textW = ctx.measureText(label).width;
+        const pw = Math.max(Math.round(84 * pScale), textW + Math.round(20 * pScale));
+        const ph = Math.round(24 * pScale);
+        const px = cx - pw * 0.5;
+        const py = topEdgeY - ph + Math.round(5 * pScale);
+
+        // Тень на скатерти/столе
+        ctx.fillStyle = "rgba(0, 0, 0, 0.35)";
+        roundRectPath(ctx, px + 2, py + ph - 3, pw, 6, 3);
+        ctx.fill();
+
+        // Подставка
+        ctx.fillStyle = "#2b160a";
+        roundRectPath(ctx, px - 2, py + ph - 4, pw + 4, 5, 2);
+        ctx.fill();
+
+        // Сама табличка
+        const grad = ctx.createLinearGradient(px, py, px, py + ph);
+        grad.addColorStop(0, bgStart);
+        grad.addColorStop(1, bgEnd);
+        ctx.fillStyle = grad;
+        roundRectPath(ctx, px, py, pw, ph, 5);
+        ctx.fill();
+
+        // Рамка
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = 1.8;
+        roundRectPath(ctx, px, py, pw, ph, 5);
+        ctx.stroke();
+
+        // Надпись
+        ctx.fillStyle = "#fffaf0";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(label, cx, py + ph * 0.5 + 0.5);
+        ctx.restore();
+      }
+
       const aqScale = m.isPortrait ? Math.min(0.95, W / 410) : Math.min(1.18, W / 960);
       const aqX = tx + tw - 54 * aqScale;
       const aqY = ty;
@@ -5700,7 +5743,18 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       ctx.fill();
 
       ctx.restore();
+
+      ctx.fillStyle = "#d4a24c";
+      roundRectPath(ctx, -11, -4, 22, 4.5, 1.5);
+      ctx.fill();
+
+      ctx.restore();
+
+      // Перенесли сюда — теперь таблички рисуются поверх книг и аквариума
+      drawTableNameplate(dedX, ty, "Дед Мороз", "#6ec6ff", "#17426b", "#0d263d");
+      drawTableNameplate(santaX, ty, "Санта Клаус", "#ff6b6b", "#7a1616", "#4a0c0c");
     }
+
 
     function rebuildGiftHotspots() {
       if (!W || !H) return;
