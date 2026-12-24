@@ -1412,7 +1412,7 @@
         <div class="ufo-center-banner" id="ufoBanner">
           <div class="ufo-banner-title" id="ufoBannerTitle">🛸 Поймай всех оленей!</div>
           <div class="ufo-banner-desc" id="ufoBannerDesc">
-            Наводи пушку и стреляй сетью (клик/тап или Пробел). Попав в летящего оленя, сеть накроет его — и он упадёт вниз! Со временем олени летят всё быстрее.
+           Наводи пушку и стреляй сетью (клик/тап или Пробел). Попав в летящего оленя, сеть накроет его — и он упадёт вниз! Со временем олени летят всё быстрее.
           </div>
           <div class="ufo-banner-records">
             <span class="ufo-record-pill">Личный рекорд: <span id="ufoBannerPersonal">0</span></span>
@@ -1647,60 +1647,51 @@ function initCloudSync() {
       g.closePath();
     }
 
-    function checkUrlCode() {
-      const params = new URLSearchParams(window.location.search);
+    function countVisitInGlobalProgress() {
+      const SESSION_KEY = "ny_room_visit_counted_v1";
+      let alreadyCounted = false;
+      try {
+        alreadyCounted = sessionStorage.getItem(SESSION_KEY) === "1";
+      } catch (e) {}
 
-      const qrParam = params.get("qr");
-      if (qrParam === "event") {
-        let alreadyCounted = false;
-        try {
-          alreadyCounted = sessionStorage.getItem("ny_event_qr_counted") === "1";
-        } catch (e) {}
+      if (alreadyCounted) return;
 
-        if (!alreadyCounted) {
-          try {
-            sessionStorage.setItem("ny_event_qr_counted", "1");
-          } catch (e) {}
+      try {
+        sessionStorage.setItem(SESSION_KEY, "1");
+      } catch (e) {}
 
-          if (typeof dbRef !== "undefined" && dbRef) {
-            // Атомарно прибавляем +1 к реальному числу в Firebase
-            dbRef.child("globalTotal").transaction(function (currentVal) {
-              const curr = Number(currentVal) || 0;
-              return Math.min(MAX_GLOBAL, curr + 1);
-            }, function (error, committed, snapshot) {
-              if (!error && committed && snapshot) {
-                state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, Number(snapshot.val()) || 0));
-                try {
-                  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-                } catch (e) {}
-                if (typeof updateHUD === "function") updateHUD();
-                openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы увеличен на +1 (" + state.globalTotal + " / " + MAX_GLOBAL + ").");
-              } else {
-                // Запасной вариант, если вдруг нет сети
-                state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
-                saveState();
-                if (typeof updateHUD === "function") updateHUD();
-                openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы обновлён.");
-              }
-            });
+      if (typeof dbRef !== "undefined" && dbRef) {
+        dbRef.child("globalTotal").transaction(function (currentVal) {
+          const curr = Number(currentVal) || 0;
+          return Math.min(MAX_GLOBAL, curr + 1);
+        }, function (error, committed, snapshot) {
+          if (!error && committed && snapshot) {
+            state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, Number(snapshot.val()) || 0));
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+            if (typeof updateHUD === "function") updateHUD();
           } else {
             state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
             saveState();
             if (typeof updateHUD === "function") updateHUD();
-            openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы обновлён.");
           }
-        } else {
-          openModal("Уже засчитано", "Этот QR-код уже учтён", "Общий прогресс школы уже обновлён в этой сессии.");
-        }
+        });
+      } else {
+        state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
+        saveState();
+        if (typeof updateHUD === "function") updateHUD();
       }
+    }
 
+    function checkAdminParam() {
+      const params = new URLSearchParams(window.location.search);
       const adminParam = params.get("admin");
       if (adminParam === "rokki" && typeof devDock !== "undefined" && devDock) {
         devAuthorized = true;
         devDock.classList.add("open");
       }
-
-      if (qrParam || adminParam) {
+      if (params.get("qr") || adminParam) {
         try {
           window.history.replaceState({}, "", window.location.pathname);
         } catch (e) {}
@@ -6377,7 +6368,8 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
     } catch (e) {}
 
     if (typeof initCloudSync === "function") initCloudSync();
-    checkUrlCode();
+    checkAdminParam();
+    countVisitInGlobalProgress();
     updateHUD();
     resize();
     requestAnimationFrame(renderLoop);
