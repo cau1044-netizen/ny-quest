@@ -1376,7 +1376,6 @@
       <div class="hud-sub" id="globalHint">Каждые 8 активаций открывают подарок с фактом под ёлкой.</div>
     </div>
   </header>
-</div>
 
   <nav class="hud-pager" id="hudPager" aria-label="Переключение карточек прогресса">
     <button class="hud-arrow" id="hudPrevBtn" type="button" aria-label="Предыдущая карточка">‹</button>
@@ -1831,12 +1830,7 @@ document.getElementById("subGlobalBtn").addEventListener("click", function () {
   updateHUD();
 });
 
-document.getElementById("resetBtn").addEventListener("click", function () {
-  if (!window.confirm("Точно сбросить весь прогресс и голоса?")) return;
-  state = { globalTotal: 0, votes: { ded: 0, santa: 0, choice: null }, edisonSolved: false };
-  saveState();
-  updateHUD();
-});
+
 
 
     function updateHUD() {
@@ -6074,12 +6068,6 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       ctx.fillStyle = "#3b2313";
       roundRectPath(ctx, -aqW * 0.5 - 2, -4, aqW + 4, 5, 2);
       ctx.fill();
-
-      ctx.fillStyle = "#d4a24c";
-      roundRectPath(ctx, -11, -4, 22, 4.5, 1.5);
-      ctx.fill();
-
-      ctx.restore();
 
       ctx.fillStyle = "#d4a24c";
       roundRectPath(ctx, -11, -4, 22, 4.5, 1.5);
