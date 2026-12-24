@@ -6830,12 +6830,10 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
     }
 
     function ufoSyncGlobalBest(val) {
-      const num = Math.max(0, Math.floor(Number(val) || 0));
-      if (num > ufoGlobalBest) {
-        ufoGlobalBest = num;
-        ufoSaveRecords();
-        ufoUpdateRecordUI();
-      }
+     const num = Math.max(0, Math.floor(Number(val) || 0));
+     ufoGlobalBest = num;
+     ufoSaveRecords();
+     ufoUpdateRecordUI();
     }
 
     function ufoPushGlobalBestToCloud(score) {
