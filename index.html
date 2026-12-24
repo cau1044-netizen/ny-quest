@@ -1585,22 +1585,14 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {}
-
- if (typeof dbRef !== "undefined" && dbRef) {
-    try {
-      dbRef.update({
-        globalTotal: state.globalTotal
-      });
-    } catch (e) {}
-  }
 }
 function initCloudSync() {
   if (typeof dbRef === "undefined" || !dbRef) return;
 
   dbRef.on("value", function (snapshot) {
   const cloud = snapshot.val();
-  syncVoteTimerFromCloud(cloud);
   if (!cloud) return;
+  syncVoteTimerFromCloud(cloud);
 
     if (typeof cloud.globalTotal === "number") {
       state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, cloud.globalTotal));
@@ -4259,11 +4251,6 @@ function computeWinner() {
 }
 
 function ensureVoteTimerStartedInCloud() {
-  if (!voteTimerMeta.startedAt) {
-  voteTimerMeta.startedAt = Date.now();
-  voteTimerMeta.finished = false;
-  voteTimerMeta.winner = null;
-}
   if (typeof dbRef === "undefined" || !dbRef) {
     if (!voteTimerMeta.startedAt) {
       voteTimerMeta.startedAt = Date.now();
@@ -4315,7 +4302,10 @@ function syncVoteTimerFromCloud(cloud) {
   }
 }
 
+let voteFinishSent = false;
+
 function resetVotingState() {
+  voteFinishSent = false;
   state.votes = { ded: 0, santa: 0, choice: null };
   voteTimerMeta = {
     startedAt: null,
@@ -4375,6 +4365,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
   if (!pill || !banner) return;
 
   if (!voteTimerMeta.startedAt) {
+    voteFinishSent = false;
     pill.textContent = "⏱ Таймер запустится после 1-го голоса (01:30)";
     banner.textContent = "";
     banner.classList.remove("visible");
@@ -4392,7 +4383,8 @@ document.getElementById("resetBtn").addEventListener("click", function () {
   voteTimerMeta.winner = winner;
   voteTimerMeta.finished = true;
 
-  if (typeof dbRef !== "undefined" && dbRef && totalVotes > 0) {
+  if (typeof dbRef !== "undefined" && dbRef && totalVotes > 0 && !voteFinishSent) {
+    voteFinishSent = true;
     dbRef.child("voteTimer").update({ finished: true, winner: winner }).catch(function () {});
   }
 
@@ -4403,7 +4395,7 @@ document.getElementById("resetBtn").addEventListener("click", function () {
   pill.textContent = "🏁 Голосование завершено!";
   banner.classList.add("visible");
   if (winner === "santa") {
-    banner.textContent = "🎉 Победил Санта-Клаус !";
+    banner.textContent = "🎉 Победил Санта-Клаус!";
   } else if (winner === "ded") {
     banner.textContent = "🎉 Победил Дед Мороз!";
   } else {
