@@ -1648,40 +1648,64 @@ function initCloudSync() {
     }
 
     function checkUrlCode() {
-  const params = new URLSearchParams(window.location.search);
+      const params = new URLSearchParams(window.location.search);
 
-  const qrParam = params.get("qr");
-  if (qrParam === "event") {
-    let alreadyCounted = false;
-    try {
-      alreadyCounted = sessionStorage.getItem("ny_event_qr_counted") === "1";
-    } catch (e) {}
+      const qrParam = params.get("qr");
+      if (qrParam === "event") {
+        let alreadyCounted = false;
+        try {
+          alreadyCounted = sessionStorage.getItem("ny_event_qr_counted") === "1";
+        } catch (e) {}
 
-    if (!alreadyCounted) {
-      state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
-      try {
-        sessionStorage.setItem("ny_event_qr_counted", "1");
-      } catch (e) {}
-      saveState();
-      if (typeof updateHUD === "function") updateHUD();
-      openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы обновлён.");
-    } else {
-      openModal("Уже засчитано", "Этот QR-код уже учтён", "Общий прогресс школы уже обновлён в этой сессии.");
+        if (!alreadyCounted) {
+          try {
+            sessionStorage.setItem("ny_event_qr_counted", "1");
+          } catch (e) {}
+
+          if (typeof dbRef !== "undefined" && dbRef) {
+            // Атомарно прибавляем +1 к реальному числу в Firebase
+            dbRef.child("globalTotal").transaction(function (currentVal) {
+              const curr = Number(currentVal) || 0;
+              return Math.min(MAX_GLOBAL, curr + 1);
+            }, function (error, committed, snapshot) {
+              if (!error && committed && snapshot) {
+                state.globalTotal = Math.max(0, Math.min(MAX_GLOBAL, Number(snapshot.val()) || 0));
+                try {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                } catch (e) {}
+                if (typeof updateHUD === "function") updateHUD();
+                openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы увеличен на +1 (" + state.globalTotal + " / " + MAX_GLOBAL + ").");
+              } else {
+                // Запасной вариант, если вдруг нет сети
+                state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
+                saveState();
+                if (typeof updateHUD === "function") updateHUD();
+                openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы обновлён.");
+              }
+            });
+          } else {
+            state.globalTotal = Math.min(MAX_GLOBAL, state.globalTotal + 1);
+            saveState();
+            if (typeof updateHUD === "function") updateHUD();
+            openModal("QR-код засчитан!", "Спасибо, что заглянули!", "Общий прогресс школы обновлён.");
+          }
+        } else {
+          openModal("Уже засчитано", "Этот QR-код уже учтён", "Общий прогресс школы уже обновлён в этой сессии.");
+        }
+      }
+
+      const adminParam = params.get("admin");
+      if (adminParam === "rokki" && typeof devDock !== "undefined" && devDock) {
+        devAuthorized = true;
+        devDock.classList.add("open");
+      }
+
+      if (qrParam || adminParam) {
+        try {
+          window.history.replaceState({}, "", window.location.pathname);
+        } catch (e) {}
+      }
     }
-  }
-
-  const adminParam = params.get("admin");
-  if (adminParam === "rokki" && typeof devDock !== "undefined" && devDock) {
-    devAuthorized = true;
-    devDock.classList.add("open");
-  }
-
-  if (qrParam || adminParam) {
-    try {
-      window.history.replaceState({}, "", window.location.pathname);
-    } catch (e) {}
-  }
-}
 
     const modalBackdrop = document.getElementById("modalBackdrop");
     function openModal(badge, title, text) {
@@ -6352,8 +6376,8 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
       }
     } catch (e) {}
 
-    checkUrlCode();
     if (typeof initCloudSync === "function") initCloudSync();
+    checkUrlCode();
     updateHUD();
     resize();
     requestAnimationFrame(renderLoop);
@@ -7074,6 +7098,7 @@ function drawWavingArms(coatColor, cuffColor, phaseOffset) {
             }
             if (ufoScore > ufoGlobalBest) {
               ufoGlobalBest = ufoScore;
+              ufoPushGlobalBestToCloud(ufoGlobalBest);
             }
             ufoSpawnBurst(d.x, d.y, "+1");
             ufoUpdateRecordUI();
